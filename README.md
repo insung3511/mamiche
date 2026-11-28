@@ -1,80 +1,80 @@
-# mamiche — Weight Space Programming으로 엣지 기기용 LLM 경량화하기
+# mamiche: Weight-Space Programming for Edge LLM Compression
 
-> **연구자:** INSUNG BAHK ([@insung3511](https://github.com/insung3511))
-> **시작일:** 2026-11-27 (KST)
-> **상태:** 실험 1 Step 0 완료 (2026-11-27), Step 0b 진행 중 (2026-11-28~)
+> **Author:** INSUNG BAHK ([@insung3511](https://github.com/insung3511))
+> **Started:** 2026-11-27 (KST, UTC+9)
+> **Status:** Experiment 1 Step 0 done (2026-11-27). Step 0b in progress (2026-11-28 onward).
 
-이 저장소는 INSUNG이 2026년 11월 27일에 시작한 연구 프로젝트의 기록입니다. 질문은 하나입니다.
+This repository is the research record of a project INSUNG started on November 27, 2026. It asks one question:
 
-**"프론티어 LLM이 다른 모델의 가중치를 직접 읽고 쓸 수 있다면(Weight Space Programming), 그 능력으로 엣지 기기에 올릴 모델을 더 가볍게 만들 수 있는가?"**
+**If a frontier LLM can read and write another model's weights directly (weight-space programming), can that ability make models light enough for edge devices?**
 
-Weight Space Programming 자체는 Takehi 외(MIT CSAIL, 2026-11-02)가 제안한 개념입니다. 이 프로젝트는 그 개념을 **엣지 AI 경량화**에 연결하는 방향을 독자적으로 세우고, MacBook Pro M1(16GB)이라는 실제 엣지급 하드웨어에서 검증하는 작업입니다. 원 연구의 인용은 아래 [출처](#출처)에 있습니다.
+Weight-space programming itself was introduced by Takehi et al. (MIT CSAIL, 2026-11-02). This project's own contribution is to connect that idea to **edge AI compression** and to test it on real edge-class hardware: a MacBook Pro M1 with 16GB of RAM. Full citations are under [References](#references).
 
-## 연구 이력 한눈에 보기
+## Timeline
 
-| 날짜 (KST) | 내용 | 기록 |
+| Date (KST) | Milestone | Record |
 |---|---|---|
-| 2026-11-27 15:00 | 연구 질문 제기: "WSP가 가능하다면 경량화도 가능하다" | [연구 일지](docs/RESEARCH_LOG.md#2026-11-27) |
-| 2026-11-27 15:09 | 연구 설계 v1 완성 (가설 H1–H3, 실험 1·2, 대조군 조건) | [설계 문서](docs/DESIGN.md) |
-| 2026-11-27 15:13–15:58 | API 예산(OpenAI GPT 소량), 하네스(Orca + Pi), 모델명 설정값화 결정 | [연구 일지](docs/RESEARCH_LOG.md#2026-11-27) |
-| 2026-11-27 16:50 | 실험 1 Step 0 시작 (M1, MLX, API 호출 0회) | [실험 1 Step 0](experiments/exp1_step0/RESULTS.md) |
-| 2026-11-27 16:57 | 가중치 수준 결과: 4비트에서도 편집 방향 성분 99% 이상 유지 | 〃 |
-| 2026-11-27 20:37 | GSM8K 6개 조건 완료: 편집은 4비트에서 살아남지만 "thinking 끔" 대조군이 이김 | 〃 |
-| 2026-11-28 20:47 | Step 0b 시작: 짧은 예산, 8비트, LoRA 학습 비교. M1 LoRA 학습 가능 확인 | [연구 일지](docs/RESEARCH_LOG.md#2026-11-28) |
-| 2026-11-28 | 이 저장소에 지금까지의 기록 정리 | — |
+| 2026-11-27 15:00 | Research question posed: "if weight-space programming works, compression should too" | [Research log](docs/RESEARCH_LOG.md#2026-11-27) |
+| 2026-11-27 15:09 | Research design v1 finished (hypotheses H1–H3, Experiments 1 and 2, required controls) | [Design](docs/DESIGN.md) |
+| 2026-11-27 15:13–15:58 | API budget (small OpenAI credit), harness (Orca + Pi), model name made a config value | [Research log](docs/RESEARCH_LOG.md#2026-11-27) |
+| 2026-11-27 16:50 | Experiment 1 Step 0 started (M1, MLX, zero API calls) | [Exp 1 Step 0](experiments/exp1_step0/RESULTS.md) |
+| 2026-11-27 16:57 | Weight-level result: over 99% of the edit direction survives 4-bit quantization | 〃 |
+| 2026-11-27 20:37 | All 6 GSM8K conditions done: the edit survives 4-bit, but a "thinking off" control wins | 〃 |
+| 2026-11-28 20:47 | Step 0b started: short budgets, 8-bit, LoRA training. LoRA training confirmed to run on the M1 | [Research log](docs/RESEARCH_LOG.md#2026-11-28) |
+| 2026-11-28 | Record published to this repository | — |
 
-## 핵심 아이디어
+## Core idea
 
-"경량화"를 파라미터 수 줄이기가 아니라 **시스템 경량화**로 봅니다. 엣지에서 흔히 쓰는 "작은 base 모델 + 역할별 보조 에이전트/큰 모델" 구성을, 프론티어 모델이 가중치를 직접 고쳐 넣은 작은 모델 하나로 대체할 수 있는지 봅니다.
+"Compression" here means **system compression**, not only fewer parameters. A common edge setup is "a small base model plus helper agents or a larger model for specific roles". The question is whether one small model, with weights edited directly by a frontier model, can replace that whole setup.
 
-- **H1 (가려진 능력 풀기 = 경량화):** 작은 모델의 약점 상당수는 능력 부족이 아니라 장애물(루프, 형식 붕괴 등)이고, 가중치 0.1% 미만 편집으로 풀 수 있다.
-- **H2 (양자화 생존성):** 그 편집은 4비트 양자화 후에도 효과의 80% 이상을 유지한다.
-- **H3 (에이전트 역할 = 초소형 네트워크):** 좁은 범위의 에이전트 역할(예: 라우터)은 프론티어 모델이 명세만 보고 직접 쓴 수십 KB짜리 네트워크로 대체된다.
+- **H1 (unlocking hidden ability = compression):** Many weaknesses of small models are obstacles (loops, broken output format), not missing ability, and editing under 0.1% of the weights can remove them.
+- **H2 (quantization survival):** Such an edit keeps at least 80% of its effect after 4-bit quantization.
+- **H3 (an agent role = a tiny network):** A narrow agent role (for example, a router) can be replaced by a network of a few tens of KB that a frontier model writes directly from a specification.
 
-모든 실험은 **간단한 대조군(디코딩 설정 변경, 같은 크기의 랜덤 편집)을 이겨야** 성공으로 칩니다. 자세한 내용은 [설계 문서](docs/DESIGN.md)에 있습니다.
+Every experiment counts as a success only if it **beats simple controls** (decoding changes, a random edit of the same size). Details are in the [design document](docs/DESIGN.md).
 
-## 지금까지의 결과 (실험 1 Step 0, 2026-11-27)
+## Results so far (Experiment 1 Step 0, 2026-11-27)
 
-Qwen3.5-0.8B 원본과 RikiyaT의 공개 편집본을 M1에서 bf16·4비트로 비교했습니다(GSM8K 50문항, 8k 토큰).
+We compared the original Qwen3.5-0.8B with RikiyaT's public edited model on the M1, at bf16 and 4-bit (50 GSM8K questions, 8k token limit).
 
-| 조건 | 정답률 @8k |
+| Condition | Accuracy @8k |
 |---|---|
-| 원본 bf16, thinking | 18% |
-| 편집본 bf16, thinking | 36% |
-| 원본 4비트, thinking | 6% |
-| 편집본 4비트, thinking | 26% |
-| 랜덤 편집 4비트 | 2% |
-| 원본 4비트, thinking 끔 (대조군) | **40%** |
+| Original bf16, thinking | 18% |
+| Edited bf16, thinking | 36% |
+| Original 4-bit, thinking | 6% |
+| Edited 4-bit, thinking | 26% |
+| Random edit 4-bit | 2% |
+| Original 4-bit, thinking off (control) | **40%** |
 
-- **H2 지지:** 편집 효과(원본 대비 +18%p → +20%p)는 4비트에서도 유지됩니다. 가중치 수준에서도 편집 방향 성분이 99% 이상 남습니다.
-- **대조군이 이김:** 8k 예산에서는 thinking만 끈 원본이 편집본보다 정확하고 약 4배 짧습니다. 그래서 다음 단계는 "짧은 예산에서 편집이 대조군을 이기는가"입니다.
+- **H2 supported:** The edit's gain over the original (+18 points at bf16, +20 points at 4-bit) holds after 4-bit quantization. At the weight level, over 99% of the edit direction is preserved.
+- **The control wins:** Within an 8k budget, the original model with thinking turned off is more accurate than the edited model and uses about 4x fewer tokens. So the next question is whether the edit beats the control under short budgets.
 
-전체 표와 해석은 [실험 1 Step 0 결과](experiments/exp1_step0/RESULTS.md)에 있습니다.
+The full tables and analysis are in [Experiment 1 Step 0 results](experiments/exp1_step0/RESULTS.md).
 
-## 저장소 구조
+## Repository layout
 
 ```
-README.md                      이 문서
-docs/RESEARCH_LOG.md           날짜별 연구 일지
-docs/DESIGN.md                 연구 설계 v1 요약 (2026-11-27)
-experiments/exp1_step0/        실험 1 Step 0 결과와 요약 수치
-code/                          실험 코드 (config.yaml, scripts/)
+README.md                      this file
+docs/RESEARCH_LOG.md           dated research log
+docs/DESIGN.md                 research design v1 summary (2026-11-27)
+experiments/exp1_step0/        Exp 1 Step 0 results, summaries, per-question outputs
+code/                          experiment code (config.yaml, scripts/)
 ```
 
-모델 가중치, 가상환경, API 키는 올리지 않습니다. 공개 편집본은 Hugging Face에서 직접 받습니다(`code/scripts/fetch_edit.py`가 바뀐 텐서 2개만 받고 sha256을 검증합니다).
+Model weights, virtual environments and API keys are not included. The public edited model is downloaded from Hugging Face: `code/scripts/fetch_edit.py` fetches only the 2 changed tensors and checks their sha256.
 
-## 환경
+## Environment
 
 - MacBook Pro M1, 16GB RAM
 - MLX 0.32.5 / mlx-lm 0.32.2
-- 프로그래머(가중치를 쓰는 쪽) 후보: OpenAI GPT API (소량 크레딧), Codex CLI의 `gpt-6-astra` 확인 (2026-11-28)
+- Candidate "programmer" (the model that writes weights): OpenAI GPT API (small credit); `gpt-6-astra` via Codex CLI confirmed working on 2026-11-28
 
-## 출처
+## References
 
-이 프로젝트는 다음 연구와 공개 자료 위에 서 있습니다.
+This project builds on the following work and public resources.
 
 - Takehi, Teoh, Zhang, Khattab (MIT CSAIL). *Sparks of Weight-Space Programming.* 2026-11-02. https://rikiyat.github.io/blog/weight-space-programming/
-- RikiyaT. 공개 편집 모델 `RikiyaT/Qwen3.5-0.8B-weight-space-programming`. https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming (15·19층 `down_proj`의 일부 열만 원본과 다름). 이 저장소의 실험 1은 이 편집본을 그대로 평가했고, 편집 자체는 원 저자의 작업입니다.
-- 원본 모델: `Qwen/Qwen3.5-0.8B` (Qwen 팀).
-- Ahmed. *Can an LLM Actually Reason and Program about Neural Network's Weights...* arXiv:2611.08070v1, 2026-11-05. https://arxiv.org/html/2611.08070v1 (비판적 재검토. 이 프로젝트가 대조군을 필수로 둔 근거)
-- 로컬 재현 블로그: "Weight Space Programming 로컬 Qwen 27B로 재현", 2026-11-04. https://grow-up-by-coding.tistory.com/entry/Weight-Space-Programming-%EB%A1%9C%EC%BB%AC-Qwen-27B%EB%A1%9C-%EC%9E%AC%ED%98%84
+- RikiyaT. Public edited model `RikiyaT/Qwen3.5-0.8B-weight-space-programming`. https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming (only some columns of the layer 15 and 19 `down_proj` differ from the original). Experiment 1 evaluates this edited model as published. The edit itself is the original authors' work.
+- Base model: `Qwen/Qwen3.5-0.8B` (Qwen team).
+- Ahmed. *Can an LLM Actually Reason and Program about Neural Network's Weights...* arXiv:2611.08070v1, 2026-11-05. https://arxiv.org/html/2611.08070v1 (a critical re-examination, and the reason this project requires controls)
+- Local reproduction blog post (Korean): "Weight Space Programming reproduced with a local Qwen 27B", 2026-11-04. https://grow-up-by-coding.tistory.com/entry/Weight-Space-Programming-%EB%A1%9C%EC%BB%AC-Qwen-27B%EB%A1%9C-%EC%9E%AC%ED%98%84

@@ -1,10 +1,10 @@
 # code/
 
-Exp 1 실험 코드. Apple Silicon(M1, MLX)에서 돌렸습니다.
+Code for Experiment 1. It was run on Apple Silicon (M1, MLX).
 
-## 환경
+## Environment
 
-Python 3.11.14 기준.
+Tested with Python 3.11.14.
 
 ```bash
 cd code
@@ -13,31 +13,29 @@ python3.11 -m venv .venv
   huggingface_hub==2.5.0 safetensors==0.8.0 tokenizers==0.23.3 numpy==2.4.6 pyyaml==6.0.4
 ```
 
-실제 실험 venv의 주요 버전: mlx 0.32.5 (mlx-metal 0.32.5), mlx-lm 0.32.2, transformers 5.24.1,
-huggingface_hub 2.5.0, safetensors 0.8.0, tokenizers 0.23.3, numpy 2.4.6, PyYAML 6.0.4.
+Main package versions in the actual experiment venv: mlx 0.32.5 (mlx-metal 0.32.5), mlx-lm 0.32.2, transformers 5.24.1, huggingface_hub 2.5.0, safetensors 0.8.0, tokenizers 0.23.3, numpy 2.4.6, PyYAML 6.0.4.
 
-## 데이터 준비
+## Data
 
-스크립트는 `code/` 를 루트로 보고 다음 경로를 씁니다 (저장소에는 없음).
+The scripts treat `code/` as their root and use these paths (not included in the repository):
 
-- `data/gsm8k_test.jsonl`: GSM8K test split (한 줄에 문제 하나, jsonl).
-- `data/edit_tensors.safetensors`: `scripts/fetch_edit.py` 실행으로 생성. 공개 편집본에서 바뀐 텐서 2개만 받고 `config.yaml`의 sha256으로 검증합니다.
-- `hf_cache/`: 베이스 모델(Qwen/Qwen3.5-0.8B) 캐시. `HF_HOME` 기본값으로 자동 설정됩니다.
+- `data/gsm8k_test.jsonl`: the GSM8K test split (one question per line, jsonl).
+- `data/edit_tensors.safetensors`: created by running `scripts/fetch_edit.py`. It downloads only the 2 tensors that differ in the public edited model and checks them against the sha256 values in `config.yaml`.
+- `hf_cache/`: cache for the base model (Qwen/Qwen3.5-0.8B). Set automatically as the default `HF_HOME`.
 
 ```bash
 .venv/bin/python scripts/fetch_edit.py
 ```
 
-## 실행
+## Running
 
 ```bash
-.venv/bin/python scripts/weight_survival.py   # 양자화 후 편집 생존 분석 -> results/weight_survival.json
-bash scripts/run_step0.sh                       # Step 0 GSM8K 6개 조건 -> results/gsm8k/
+.venv/bin/python scripts/weight_survival.py   # edit survival after quantization -> results/weight_survival.json
+bash scripts/run_step0.sh                       # Step 0, 6 GSM8K conditions -> results/gsm8k/
 ```
 
-`run_step0b.sh`는 Step 0b(짧은 예산, 8-bit, LoRA 대조군)용이며 이 커밋 시점에 진행 중이었습니다.
+`run_step0b.sh` is for Step 0b (short budgets, 8-bit, LoRA baseline), which was still running when this was committed.
 
-## 참고
+## Notes
 
-`config.yaml`의 `programmer.model` (`gpt-5-mini`)은 자리표시 값입니다. Step 0에서는 API 호출이 없고(0회),
-이후 단계에서 계정에서 쓸 수 있는 모델로 바꿔야 합니다. API 키는 저장소에 넣지 않습니다.
+`programmer.model` in `config.yaml` (`gpt-5-mini`) is a placeholder. Step 0 makes no API calls; later steps need a model your account offers. API keys are never stored in the repository.

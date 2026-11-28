@@ -1,90 +1,90 @@
-# 연구 일지
+# Research log
 
-연구자: INSUNG BAHK ([@insung3511](https://github.com/insung3511)). 시각은 모두 한국 시간(KST, UTC+9)입니다. 각 항목은 당시 작업 기록(연구 설계 문서, 실험 로그, 결과 파일)을 바탕으로 정리했습니다.
+Author: INSUNG BAHK ([@insung3511](https://github.com/insung3511)). All times are Korea Standard Time (KST, UTC+9). Each entry is based on the working records from that time (the research design document, experiment logs and result files).
 
 ---
 
 ## 2026-11-27
 
-### 15:00 연구 질문 제기
+### 15:00 Research question
 
-*Sparks of Weight-Space Programming*(Takehi 외, MIT CSAIL, 2026-11-02)을 읽고, 이 개념을 엣지 AI와 연결하는 연구를 시작했다. 출발점이 된 생각은 다음과 같다.
+After reading *Sparks of Weight-Space Programming* (Takehi et al., MIT CSAIL, 2026-11-02), I started a project to connect the idea to edge AI. The starting point:
 
-> "Weight Space Programming의 개념이 가능하다면 모델의 경량화가 가능할 것이다. 프론티어 모델이 LLM을 수정하고 답을 보다 정확하게 만들 수 있다면, 다른 Agent를 필요로 하던 역할을 LLM 자체로 만들 수 있지 않을까."
+> "If weight-space programming is possible, model compression should be possible too. If a frontier model can edit an LLM and make its answers more accurate, maybe the LLM itself can take over roles that used to need other agents."
 
-조건: 실험은 개인 MacBook Pro M1(16GB RAM)에서 한다.
+Constraint: all experiments run on a personal MacBook Pro M1 (16GB RAM).
 
-### 15:07 참고 자료 추가
+### 15:07 More references
 
-- 로컬 재현 블로그 (Qwen 27B 로컬 재현, 2026-11-04)
-- arXiv:2611.08070 (Ahmed, 비판적 재검토, 2026-11-05)
-- Hugging Face 공개 편집본 `RikiyaT/Qwen3.5-0.8B-weight-space-programming` 모델 카드
+- A local reproduction blog post (Qwen 27B reproduced locally, 2026-11-04)
+- arXiv:2611.08070 (Ahmed, a critical re-examination, 2026-11-05)
+- The Hugging Face model card for the public edited model `RikiyaT/Qwen3.5-0.8B-weight-space-programming`
 
-이를 반영해 설계에 두 가지를 넣었다. (1) 모든 실험은 간단한 대조군(디코딩 설정, 랜덤 편집)을 이겨야 한다. (2) 정확도는 토큰 예산 2k/4k/8k별로 잰다.
+Two rules were added to the design as a result. (1) Every experiment must beat simple controls (decoding settings, random edits). (2) Accuracy is measured at token budgets of 2k, 4k and 8k.
 
-### 15:09 연구 설계 v1 완성
+### 15:09 Research design v1
 
-[설계 문서](DESIGN.md). 가설 H1(가려진 능력 풀기 = 경량화), H2(편집의 4비트 양자화 생존), H3(에이전트 역할 = 초소형 네트워크). 실험 1(공개 편집본 양자화), 실험 2(라우터 역할을 프론티어가 쓴 약 36KB 네트워크로 대체).
+See the [design document](DESIGN.md). Hypotheses: H1 (unlocking hidden ability = compression), H2 (the edit survives 4-bit quantization), H3 (an agent role = a tiny network). Experiment 1 quantizes the public edited model. Experiment 2 replaces a router role with a ~36KB network written by a frontier model.
 
-핵심 제약: 가중치를 쓰는 프로그래머 모델(27B급)은 M1에 올라가지 않으므로(4비트 파일만 16.8GB) **프로그래머는 API 모델, M1은 편집 대상과 평가만** 맡는다.
+Key constraint: the programmer model that writes weights (27B class) does not fit on the M1 (its 4-bit file alone is 16.8GB). So **the programmer is an API model, and the M1 only hosts the target model and the evaluation.**
 
-### 15:13 API 예산 결정
+### 15:13 API budget
 
-사용 가능한 프론티어 API는 OpenAI GPT 소량 크레딧. 호출 최소화 예산표를 만들었다.
+The available frontier API is a small amount of OpenAI GPT credit. I made a budget that keeps calls to a minimum:
 
-- 실험 1 Step 0–1: API 0회
-- 실험 2 조건 A: 3회, 조건 B: 10–20회 (GPT가 가중치 숫자 대신 가중치를 만드는 Python 코드를 쓰게 해서 호출당 토큰을 줄임)
+- Experiment 1 Steps 0–1: zero API calls
+- Experiment 2 condition A: 3 calls; condition B: 10–20 calls (GPT writes Python code that generates the weights rather than the raw numbers, which cuts tokens per call)
 
-### 15:16 실행 환경 결정
+### 15:16 Execution environment
 
-Orca(데스크톱 에이전트 워크스페이스) + Pi 에이전트 하네스 + GPT. 역할: GPT가 프로그래머, M1의 Python/MLX가 대상 모델과 평가. Pi에는 권한 제한이 없으므로 모델 접근은 호출 수를 세는 `forward.py` 하나로만 허용하기로 했다.
+Orca (a desktop agent workspace) + the Pi agent harness + GPT. Roles: GPT is the programmer; Python/MLX on the M1 runs the target model and the evaluation. Pi has no permission limits, so model access is allowed only through `forward.py`, which counts forward passes.
 
-### 15:58 모델 이름 설정값화
+### 15:58 Model name as a config value
 
-GPT 모델 이름은 코드에 넣지 않고 `config.yaml`의 `programmer.model`로 둔다. 비용은 토큰 수로 추정해 둔다.
+The GPT model name is not hard-coded. It lives in `config.yaml` under `programmer.model`, and costs are estimated in tokens.
 
-### 16:50 실험 1 Step 0 시작 (M1)
+### 16:50 Experiment 1 Step 0 starts (M1)
 
-- 작업 폴더 `~/Documents/wsp-edge`, Python venv, MLX 0.32.5 / mlx-lm 0.32.2
-- 원본 `Qwen/Qwen3.5-0.8B` @ 2fc0636 (약 1.6GB)
-- 편집본은 전체를 받지 않고 바뀐 텐서 2개(15·19층 `down_proj`)만 HTTP Range로 14MB 받음. 모델 카드 sha256과 일치 확인.
+- Working folder `~/Documents/wsp-edge`, Python venv, MLX 0.32.5 / mlx-lm 0.32.2
+- Original `Qwen/Qwen3.5-0.8B` @ 2fc0636 (about 1.6GB)
+- Instead of downloading the whole edited model, only the 2 changed tensors (layer 15 and 19 `down_proj`) were fetched with HTTP Range requests (14MB). Their sha256 matches the model card.
 
-### 16:57 가중치 수준 결과
+### 16:57 Weight-level result
 
-4비트(group size 64)로 양자화해도 편집 방향 성분이 99% 이상 유지된다(cos 0.94–0.96, 8비트는 0.9995 이상).
+After 4-bit quantization (group size 64), over 99% of the edit direction is preserved (cosine 0.94–0.96; 8-bit is 0.9995 or higher).
 
-### 17:33 첫 GSM8K 조건 완료
+### 17:33 First GSM8K condition done
 
-원본 4비트 thinking: 6%, 92%가 8k 토큰 한도에 도달 (논문의 원본 루프 비율 93%와 비슷).
+Original 4-bit with thinking: 6%, with 92% of answers hitting the 8k token limit (close to the 93% loop rate the paper reports for the original model).
 
-### 20:37 실험 1 Step 0 완료
+### 20:37 Experiment 1 Step 0 done
 
-[결과](../experiments/exp1_step0/RESULTS.md). 요약:
+See the [results](../experiments/exp1_step0/RESULTS.md). Summary:
 
-- H2 지지: 원본 대비 향상폭 bf16 +18%p, 4비트 +20%p. 랜덤 편집은 2%로 오히려 나빠짐 (효과는 크기가 아니라 방향에서 나옴).
-- 4비트에서 떨어지는 것은 편집이 아니라 전반적인 추론 품질.
-- **thinking 끈 원본 4비트(40%)가 편집본(26%)을 이김.** 평균 1.8k 토큰 대 7k 토큰.
+- H2 supported: the gain over the original is +18 points at bf16 and +20 points at 4-bit. A random edit drops to 2%, so the effect comes from the direction of the edit, not its size.
+- What degrades at 4-bit is overall reasoning quality, not the edit.
+- **The original 4-bit model with thinking off (40%) beats the edited model (26%),** with about 1.8k tokens per answer against 7k.
 
-다음 질문: 짧은 예산에서 편집이 대조군을 이기는가? 8비트에서는 어떤가?
+Next questions: does the edit beat the control under short budgets? What happens at 8-bit?
 
 ---
 
 ## 2026-11-28
 
-### 20:47 Step 0b 시작
+### 20:47 Step 0b starts
 
-- 편집본 thinking 끔, 생각 길이 2k 제한 후 답 강제(budget forcing)
-- 8비트 비교 (원본·편집, thinking / nothink)
-- **학습 비교 추가:** 작은 그래디언트 학습(LoRA)이 프론티어 편집보다 나은지 보는 기준선
+- Edited model with thinking off, and budget forcing (thinking capped at 2k tokens, then the answer is forced)
+- 8-bit comparison (original and edited, thinking on and off)
+- **Training comparison added:** a small gradient-based fine-tune (LoRA) as a baseline, to see whether it beats the frontier-written edit
 
-### 20:51 M1 학습 가능성 확인
+### 20:51 Training on the M1 confirmed
 
-mlx-lm LoRA를 GSM8K train으로 짧게 실행. 20스텝 만에 검증 손실 1.40 → 0.66. 배치 4는 메모리 부족, 배치 2 + gradient checkpointing으로 동작. 500스텝에 약 1시간 예상.
+A short mlx-lm LoRA run on GSM8K train: validation loss went from 1.40 to 0.66 in 20 steps. Batch size 4 ran out of memory; batch size 2 with gradient checkpointing works. 500 steps are expected to take about an hour.
 
-### 21:02 프로그래머 모델 확인
+### 21:02 Programmer model confirmed
 
-Codex CLI 0.172.0에서 `gpt-6-astra`가 OpenAI provider로 응답함을 확인 (`ASTRA_OK`). 한 줄 응답에 22,256 토큰이 들었으므로(하네스의 시스템 프롬프트·훅 포함), 실험용으로는 최소 하네스(직접 짠 API 루프 또는 훅을 뺀 `codex exec`)를 쓰고 토큰 사용량을 매번 기록하기로 했다.
+In Codex CLI 0.172.0, `gpt-6-astra` answered through the OpenAI provider (`ASTRA_OK`). A one-line reply used 22,256 tokens, because the harness's system prompt and hooks are included. For the experiments, I decided to use a minimal harness (a hand-written API loop, or `codex exec` without hooks) and to log token usage on every call.
 
-### 진행 중
+### In progress
 
-Step 0b 평가와 LoRA 학습이 M1에서 실행 중. 결과가 나오면 `experiments/exp1_step0b/`에 추가한다.
+The Step 0b evaluations and the LoRA training are running on the M1. Results will be added under `experiments/exp1_step0b/`.

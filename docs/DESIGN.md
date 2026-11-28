@@ -1,58 +1,58 @@
-# 연구 설계 v1 (2026-11-27)
+# Research design v1 (2026-11-27)
 
-연구자: INSUNG BAHK. 이 문서는 2026-11-27에 작성한 연구 설계 v1의 요약입니다.
+Author: INSUNG BAHK. This is a summary of research design v1, written on 2026-11-27.
 
-## 질문
+## Question
 
-Weight Space Programming(프론티어 LLM이 그래디언트 없이 다른 모델의 가중치를 직접 읽고 쓰는 것)이 가능하다면, 그것으로 엣지 기기용 모델을 더 가볍게 만들 수 있는가?
+If weight-space programming is possible (a frontier LLM reading and writing another model's weights directly, without gradients), can it make models lighter for edge devices?
 
-여기서 "경량화"는 파라미터 수를 줄이는 것이 아니라 **시스템 경량화**입니다. 엣지에서 흔히 쓰는 "작은 base 모델 + 역할별 보조 에이전트/더 큰 모델" 구성을, 프론티어 모델이 직접 고친(프로그래밍한) 작은 모델 하나로 대체하는 것을 목표로 합니다.
+"Compression" here means **system compression**, not only fewer parameters. A common edge setup is "a small base model plus helper agents or a larger model for specific roles". The goal is to replace that setup with one small model that a frontier model has edited (programmed) directly.
 
-## 출발점
+## Starting point
 
-*Sparks of Weight-Space Programming* (Takehi, Teoh, Zhang, Khattab, MIT CSAIL, 2026-11-02)의 결과 가운데 이 연구에 중요한 것:
+From *Sparks of Weight-Space Programming* (Takehi, Teoh, Zhang, Khattab, MIT CSAIL, 2026-11-02), the results that matter most here:
 
-- Qwen3.5-0.8B의 가중치 0.016%(15·19층 MLP의 일부 열)를 편집해 생각 루프를 없앴고, GSM8K가 13.8 → 67.1로 올랐다(forward pass 50회 예산).
-- Gemma 3 270M은 같은 방식으로 개선되지 않았다. 저자 해석은 "가려진 능력을 풀 수는 있어도 없는 능력을 더하지는 못한다".
+- Editing 0.016% of Qwen3.5-0.8B's weights (some columns of the layer 15 and 19 MLPs) removed its thinking loops, and GSM8K went from 13.8 to 67.1 (with a budget of 50 forward passes).
+- Gemma 3 270M could not be improved the same way. The authors' reading: you can unlock hidden ability, but you cannot add ability that is not there.
 
-반론도 반영했습니다. arXiv:2611.08070(Ahmed)은 프론티어 모델의 가중치 "읽기"가 국소 통계와 데이터셋 사전지식으로 설명될 수 있다고 지적합니다. 그래서 이 연구의 모든 실험은 **간단한 대조군을 이겨야 성공**으로 칩니다.
+The counter-argument is part of the design too. arXiv:2611.08070 (Ahmed) argues that a frontier model's "reading" of weights can be explained by local statistics and dataset priors. That is why every experiment here counts as a success **only if it beats simple controls**.
 
-## 기존 경량화 기법과의 관계
+## How this relates to existing compression methods
 
-| 계열 | 바꾸는 것 | 이 연구와의 차이 |
+| Family | What it changes | Difference from this project |
 |---|---|---|
-| 국소 모델 편집 (ROME, MEMIT, AlphaEdit) | MLP 한두 층의 rank-1 수정 | 사실(지식) 위주. 이 연구는 행동/역할 편집 |
-| Task arithmetic, 병합 | 파인튜닝 전후 차이 | 학습된 벡터가 필요. 이 연구는 학습 없이 프론티어가 직접 작성 |
-| LoRA | 저랭크 어댑터 학습 | 학습 필요. 실험 1 Step 0b에서 기준선으로 비교 |
-| Pruning, Quantization | 가중치 수, 비트 수 감소 | 이 연구는 양자화와 **겹쳐 쓸 수 있는지**(H2)를 확인 |
-| Distillation | 큰 모델의 출력으로 작은 모델 학습 | "프론티어가 작은 모델을 가르친다"의 표준 방법. 이 연구는 가중치를 직접 다룸 |
+| Local model editing (ROME, MEMIT, AlphaEdit) | Rank-1 changes to one or two MLP layers | Mostly facts (knowledge). This project edits behavior and roles |
+| Task arithmetic, model merging | The difference before and after fine-tuning | Needs a trained vector. Here a frontier model writes the edit without training |
+| LoRA | Trains low-rank adapters | Needs training. Used as a baseline in Experiment 1 Step 0b |
+| Pruning, quantization | Fewer weights or fewer bits | This project checks whether edits **stack** with quantization (H2) |
+| Distillation | Trains a small model on a large model's outputs | The standard way a big model "teaches" a small one. This project works on the weights directly |
 
-## 가설
+## Hypotheses
 
-1. **H1 (가려진 능력 풀기 = 경량화):** 작은 모델의 약점 상당수는 능력 부족이 아니라 장애물(루프, 형식 붕괴)이고, 가중치 0.1% 미만 편집으로 풀 수 있다. 판정: 편집한 작은 모델이 한 단계 큰 모델과 같은 점수에 도달하는가.
-2. **H2 (양자화 생존):** 그 편집은 4비트 양자화 후에도 효과의 80% 이상을 유지한다.
-3. **H3 (에이전트 역할 = 초소형 네트워크):** 좁은 범위의 에이전트 역할(예: 라우터)은 프론티어 모델이 명세만 보고 직접 쓴 소형 네트워크로 대체된다. 기준: 같은 구조를 그래디언트로 학습한 것의 90% 이상.
+1. **H1 (unlocking hidden ability = compression):** Many weaknesses of small models are obstacles (loops, broken output format), not missing ability, and editing under 0.1% of the weights can remove them. Test: does the edited small model reach the score of the next model size up?
+2. **H2 (quantization survival):** The edit keeps at least 80% of its effect after 4-bit quantization.
+3. **H3 (an agent role = a tiny network):** A narrow agent role (for example, a router) can be replaced by a small network that a frontier model writes directly from a specification. Bar: at least 90% of the same architecture trained with gradients.
 
-## 실험 1: 가려진 능력 풀기와 양자화 생존 (H1, H2)
+## Experiment 1: unlocking hidden ability and quantization survival (H1, H2)
 
-- **Step 0 (API 0회):** 원본 Qwen3.5-0.8B와 공개 편집본(RikiyaT)을 mlx-lm으로 bf16 / 8비트 / 4비트로 변환해 GSM8K로 비교. → 2026-11-27 완료, [결과](../experiments/exp1_step0/RESULTS.md)
-- **Step 1:** 4비트에서 손실이 크면, 편집 열만 fp16으로 남기는 혼합 정밀도 또는 양자화된 가중치 기준 재편집을 비교.
-- **Step 2 (재현):** 프로그래머 모델에 Python 커널과 forward pass 예산(10/25/50회)을 주고 같은 루프 원인을 찾아 편집하게 함. 이후 다른 장애물(한국어 형식 유지, JSON 형식 붕괴)로 확장.
+- **Step 0 (zero API calls):** Convert the original Qwen3.5-0.8B and the public edited model (RikiyaT) to bf16 / 8-bit / 4-bit with mlx-lm and compare them on GSM8K. Done on 2026-11-27, see [results](../experiments/exp1_step0/RESULTS.md).
+- **Step 1:** If 4-bit loses a lot, compare mixed precision (keeping only the edited columns in fp16) against re-editing on the quantized weights.
+- **Step 2 (reproduction):** Give the programmer model a Python kernel and a forward-pass budget (10 / 25 / 50) and have it find and edit the same loop cause. Then extend to other obstacles (keeping Korean output format, JSON format breakdown).
 
-대조군: (a) thinking 끄기, (b) repetition/presence penalty 강화, (c) 생각 길이 제한 후 답 강제, (d) 같은 열·같은 크기의 랜덤 편집.
+Controls: (a) thinking off, (b) stronger repetition / presence penalty, (c) cap thinking length and force an answer, (d) a random edit on the same columns with the same norm.
 
-지표: 토큰 예산 2k/4k/8k별 정답률, 평균 생성 토큰, 문항당 지연, 피크 메모리.
+Metrics: accuracy at token budgets of 2k / 4k / 8k, average generated tokens, latency per question, peak memory.
 
-## 실험 2: 에이전트 역할을 초소형 네트워크로 (H3)
+## Experiment 2: an agent role as a tiny network (H3)
 
-- 과제: 사용자 요청을 6개 의도(검색, 계산, 일정, 코드, 요약, 잡담) 중 하나로 라우팅. 평가용 요청 1,000개.
-- 입력: 해시된 문자 n-gram 512차원. 네트워크: 512→32→32→6, tanh, 약 1.8만 가중치(fp16 약 36KB).
-- 조건 A: 프론티어가 규칙·명세만 보고 한 번에 가중치 작성. B: A + 예제에 대한 forward pass 10/50회. C: 같은 구조를 Adam으로 학습(상한). D: Qwen3.5-0.8B 4비트 프롬프팅. E: 0.8B + LoRA. F: 프론티어 모델을 직접 호출(클라우드 상한).
-- 지표: 정확도·macro-F1, 모델 크기, M1 요청당 지연, 프론티어 사용 토큰.
+- Task: route user requests to one of 6 intents (search, calculation, calendar, code, summary, chit-chat). 1,000 evaluation requests.
+- Input: hashed character n-grams, 512 dimensions. Network: 512→32→32→6, tanh, about 18k weights (about 36KB in fp16).
+- Condition A: the frontier model writes the weights once from rules and a specification. B: A plus 10 / 50 forward passes on examples. C: the same architecture trained with Adam (upper bound). D: Qwen3.5-0.8B 4-bit with prompting. E: 0.8B + LoRA. F: calling the frontier model directly (cloud upper bound).
+- Metrics: accuracy and macro-F1, model size, per-request latency on the M1, frontier tokens used.
 
-## 제약과 결정
+## Constraints and decisions
 
-- **하드웨어:** MacBook Pro M1 16GB. 0.8B는 bf16 약 1.6GB, 4비트 약 0.5GB로 여유 있음. 속도가 병목.
-- **프로그래머는 API 모델:** 27B 로컬 모델은 4비트 파일만 16.8GB라 M1에 올라가지 않음.
-- **API 예산:** OpenAI GPT 소량 크레딧. 실험 1 Step 0–1은 0회, 실험 2 조건 A 3회, B 10–20회. 모델 이름은 `config.yaml`의 설정값.
-- **하네스:** Orca + Pi (+ 2026-11-28 Codex CLI 확인). 모델 접근은 호출 수를 세는 `forward.py`로만 허용하고 OpenAI 지출 한도를 걸어 둔다. 하네스가 결과에 섞이지 않도록 최소 하네스를 우선한다.
+- **Hardware:** MacBook Pro M1, 16GB. The 0.8B model is about 1.6GB at bf16 and about 0.5GB at 4-bit, so memory is fine. Speed is the bottleneck.
+- **The programmer is an API model:** a local 27B model's 4-bit file alone is 16.8GB and does not fit on the M1.
+- **API budget:** a small amount of OpenAI GPT credit. Experiment 1 Steps 0–1 use zero calls; Experiment 2 uses 3 calls for condition A and 10–20 for B. The model name is a value in `config.yaml`.
+- **Harness:** Orca + Pi (and Codex CLI, confirmed on 2026-11-28). Model access is allowed only through `forward.py`, which counts calls, and an OpenAI spending cap is set. A minimal harness is preferred so the harness does not get mixed into the results.
