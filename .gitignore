@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.safetensors
+*.gguf
+*.bin
+*.npz
+hf_cache/
+models/

@@ -1,0 +1,34 @@
+{
+ "condition": "edited_q4_think_8192",
+ "variant": "edited",
+ "bits": 4,
+ "thinking": true,
+ "max_tokens": 8192,
+ "n": 50,
+ "acc_at_budget": {
+  "1024": 0.0,
+  "2048": 0.02,
+  "4096": 0.06,
+  "8192": 0.26
+ },
+ "finished_within": {
+  "1024": 0.0,
+  "2048": 0.02,
+  "4096": 0.08,
+  "8192": 0.48
+ },
+ "acc": 0.26,
+ "hit_limit": 0.52,
+ "no_answer": 0.52,
+ "mean_tokens": 7011.4,
+ "seconds": 2066,
+ "tok_per_s": 169.6,
+ "peak_mem_gb": 3.41,
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5
+ },
+ "seed": 0
+}

@@ -1,0 +1,39 @@
+# Experiment config. Model names are config values, never hard-coded.
+
+# Frontier "programmer" model for later steps (Exp 1 Step 2, Exp 2).
+# Not used in Exp 1 Step 0 (0 API calls). Change to whatever the account offers.
+programmer:
+  provider: openai
+  model: gpt-5-mini          # placeholder default: cheapest reasoning tier on the account
+  max_output_tokens: 20000
+
+base_model: Qwen/Qwen3.5-0.8B
+edited_model: RikiyaT/Qwen3.5-0.8B-weight-space-programming
+
+edit:
+  # Only these tensors differ from the base (model card, sha256 of raw bf16 bytes).
+  tensors:
+    model.language_model.layers.15.mlp.down_proj.weight: 82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53
+    model.language_model.layers.19.mlp.down_proj.weight: 8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2
+
+quant:
+  group_size: 64
+
+# forward.py budget (used by agent-facing steps)
+forward:
+  budget: 50
+  log: results/forward_calls.jsonl
+
+eval:
+  dataset: gsm8k_test
+  n_problems: 50
+  seed: 0
+  # Model card protocol ("think35"), with max tokens cut for M1 speed
+  sampling:
+    temperature: 0.6
+    top_p: 0.95
+    top_k: 20
+    presence_penalty: 1.5
+  max_tokens: 8192
+  batch_size: 16
+  prompt_suffix: "\nPlease reason step by step, and put your final answer within \\boxed{}."

@@ -1,0 +1,46 @@
+[
+ {
+  "tensor": "layers.15.mlp.down_proj.weight",
+  "bits": 8,
+  "delta_norm": 1.7489,
+  "nonzero_rows": 1024,
+  "nonzero_cols": 64,
+  "dq_norm": 1.7492,
+  "cos_dq_delta": 0.9996,
+  "kept_fraction": 0.9998,
+  "quant_noise_norm_whole_tensor": 0.1245
+ },
+ {
+  "tensor": "layers.15.mlp.down_proj.weight",
+  "bits": 4,
+  "delta_norm": 1.7489,
+  "nonzero_rows": 1024,
+  "nonzero_cols": 64,
+  "dq_norm": 1.8202,
+  "cos_dq_delta": 0.9566,
+  "kept_fraction": 0.9956,
+  "quant_noise_norm_whole_tensor": 1.5861
+ },
+ {
+  "tensor": "layers.19.mlp.down_proj.weight",
+  "bits": 8,
+  "delta_norm": 1.3988,
+  "nonzero_rows": 1023,
+  "nonzero_cols": 64,
+  "dq_norm": 1.3998,
+  "cos_dq_delta": 0.9995,
+  "kept_fraction": 1.0002,
+  "quant_noise_norm_whole_tensor": 0.1247
+ },
+ {
+  "tensor": "layers.19.mlp.down_proj.weight",
+  "bits": 4,
+  "delta_norm": 1.3988,
+  "nonzero_rows": 1023,
+  "nonzero_cols": 64,
+  "dq_norm": 1.4695,
+  "cos_dq_delta": 0.9439,
+  "kept_fraction": 0.9916,
+  "quant_noise_norm_whole_tensor": 1.6016
+ }
+]
