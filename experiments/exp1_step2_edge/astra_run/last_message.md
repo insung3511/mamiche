@@ -1,0 +1,3 @@
+Created [edit.safetensors](/Users/bahk_insung/Documents/wsp-edge/runs/step2_edge_r1/workspace/edit.safetensors) and [REPORT.md](/Users/bahk_insung/Documents/wsp-edge/runs/step2_edge_r1/workspace/REPORT.md).
+
+The edit permutes MLP channels for quantization. Used all 50 calls; final comparable results were **7/9 versus baseline 6/9**, excluding one transition request. Artifact validation passed. Confidence in a held-out accuracy improvement remains low.

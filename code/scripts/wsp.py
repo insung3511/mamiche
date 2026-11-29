@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 os.environ.setdefault("HF_HOME", str(ROOT / "hf_cache"))
+os.environ.setdefault("HF_HUB_OFFLINE", "1")  # model is cached; no network needed (sandbox-safe)
 
 import mlx.core as mx  # noqa: E402
 import mlx.nn as nn  # noqa: E402
@@ -71,6 +72,9 @@ def load_variant(variant="base", bits=None, seed=0, extra_weights=None, adapter=
             lin.weight = new_w
     if extra_weights:
         for k, v in mx.load(str(extra_weights)).items():
+            # only 2-D projection weights: norms/conv get remapped in sanitize(), so
+            # replacing them post-load would silently be off by the +1 norm offset
+            assert v.ndim == 2 and k.endswith("proj.weight"), f"only *proj.weight edits allowed: {k}"
             lin = _get_linear(model, _hf_to_mlx(k))
             assert lin.weight.shape == v.shape, (k, v.shape)
             lin.weight = v.astype(lin.weight.dtype)

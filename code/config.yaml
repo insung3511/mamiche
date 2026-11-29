@@ -3,9 +3,16 @@
 # Frontier "programmer" model for later steps (Exp 1 Step 2, Exp 2).
 # Not used in Exp 1 Step 0 (0 API calls). Change to whatever the account offers.
 programmer:
+  runner: codex_exec         # codex_exec (ChatGPT login) | api (OpenAI API key)
   provider: openai
-  model: gpt-5-mini          # placeholder default: cheapest reasoning tier on the account
-  max_output_tokens: 20000
+  model: gpt-6-astra         # set explicitly; codex default may differ
+  reasoning_effort: high
+  # Token guard: every call is logged; the driver refuses to start a call
+  # once the running total reaches total_token_budget.
+  per_call_log: results/programmer_calls.jsonl
+  total_token_budget: 1500000     # all Astra calls in one experiment run
+  max_tokens_per_call: 200000     # stop/flag a call above this
+  overhead_tokens_per_call: 22256 # measured 2026-11-28: one-line reply via codex exec
 
 base_model: Qwen/Qwen3.5-0.8B
 edited_model: RikiyaT/Qwen3.5-0.8B-weight-space-programming
@@ -21,7 +28,8 @@ quant:
 
 # forward.py budget (used by agent-facing steps)
 forward:
-  budget: 50
+  budget: 20            # generation prompts per agent run
+  fidelity_budget: 100  # --fidelity calls per agent run
   log: results/forward_calls.jsonl
 
 eval:

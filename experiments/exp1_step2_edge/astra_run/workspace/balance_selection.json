@@ -1,0 +1,21 @@
+{
+  "selected": "mlp_channel_balance_layers_10_15",
+  "screen_scores": {
+    "base": 6,
+    "attention_up": 4,
+    "attention_down": 4
+  },
+  "plan_revision": "Both behavioral candidates regressed on screening. Reject both; use the remaining 20 calls for one fixed algebraic quantization-oriented candidate versus baseline on the untouched confirmation split.",
+  "formula": "c_j = RMS(down[:,j]); s_j = clip(sqrt(c_j / median(c)), 0.8, 1.25); up[j,:] *= s_j; down[:,j] /= s_j",
+  "layers": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "sha256": "0890fbbb82841d79b8b7f91301ed8b654e8c93bb5b50d561f8905aeb880135b5",
+  "frozen_before_confirmation": true,
+  "rationale": "CPU weight-only diagnostic identified layers 10-15 as having stronger potential reduction in a crude down-projection quantization-error proxy. No example/answer is used to compute any channel scale."
+}

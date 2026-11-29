@@ -1,0 +1,107 @@
+{
+  "seed": 20261129,
+  "screen": [
+    {
+      "id": 4488,
+      "question": "Janet starts driving across a lake in a speedboat going 30 miles per hour. Her sister follows in a sailboat that has a speed of 12 miles per hour. If the lake is 60 miles wide, how long does Janet have to wait on the other side for her sister to catch up?",
+      "answer": 3.0
+    },
+    {
+      "id": 3549,
+      "question": "Jerica is twice Louis' age. Matilda is 7 years older than Jerica. If Louis is 14, how many years old is Matilda?",
+      "answer": 35.0
+    },
+    {
+      "id": 5134,
+      "question": "Jared counted 15% fewer cars than his sister Ann while they were watching the road from the school, and Ann counted 7 more cars than their friend Alfred. If Jared counted 300 cars, how many cars did all of them count?",
+      "answer": 983.0
+    },
+    {
+      "id": 4939,
+      "question": "Five percent of the 300 senior students got a full merit college scholarship and ten percent of them got a half merit scholarship. How many senior students did not get any scholarships?",
+      "answer": 255.0
+    },
+    {
+      "id": 6353,
+      "question": "An eagle can fly 15 miles per hour; a falcon can fly 46 miles per hour; a pelican can fly 33 miles per hour; a hummingbird can fly 30 miles per hour. If the eagle, the falcon, the pelican, and the hummingbird flew for 2 hours straight, how many miles in total did the birds fly?",
+      "answer": 248.0
+    },
+    {
+      "id": 4636,
+      "question": "Randy had 32 biscuits. His father gave him 13 biscuits as a gift. His mother gave him 15 biscuits. Randy\u2019s brother ate 20 of these biscuits. How many biscuits are Randy left with?",
+      "answer": 40.0
+    },
+    {
+      "id": 78,
+      "question": "Manny had 3 birthday cookie pies to share with his 24 classmates and his teacher, Mr. Keith.   If each of the cookie pies were cut into 10 slices and Manny, his classmates, and Mr. Keith all had 1 piece, how many slices are left?",
+      "answer": 4.0
+    },
+    {
+      "id": 3360,
+      "question": "At the zoo, there are 5 different types of animals. Seeing each animal type takes around 6 minutes. How much time would it take to see each animal type if the zoo decided to import 4 new species?",
+      "answer": 54.0
+    },
+    {
+      "id": 978,
+      "question": "Stephen has 110 ants in his ant farm.  Half of the ants are worker ants, 20 percent of the worker ants are male.  How many female worker ants are there?",
+      "answer": 44.0
+    },
+    {
+      "id": 2727,
+      "question": "Oshea bought 200 basil seeds. He wants to plant them in planters. He has 4 large planters that can hold 20 seeds each. He also has small planters that can hold 4 seeds each. How many small planters will he need to plant all the basil seeds?",
+      "answer": 30.0
+    }
+  ],
+  "confirmation": [
+    {
+      "id": 3648,
+      "question": "Carla is dividing up chores for her two kids, Anna and Billy. She wants each of them to spend the same number of minutes working. Sweeping takes 3 minutes per room, washing the dishes takes 2 minutes per dish, and doing laundry takes 9 minutes per load. If Anna does the sweeping for 10 rooms and Billy does two loads of laundry, how many dishes should Billy wash so they spend the same amount of time doing chores?",
+      "answer": 6.0
+    },
+    {
+      "id": 2347,
+      "question": "Rubert has 4 times the number of candies James has. James has 3 times the number of candies Adam has. If Adam has 6 candies, how many candies do the three of them have in total?",
+      "answer": 96.0
+    },
+    {
+      "id": 3917,
+      "question": "When Jack traveled to Canada, he had to wait 20 hours to get through customs, plus 14 days in coronavirus quarantine. How many hours total did Jack have to wait?",
+      "answer": 356.0
+    },
+    {
+      "id": 3221,
+      "question": "Kay has 14 siblings.  Kay is 32 years old.  The youngest sibling is 5 less than half Kay's age.  The oldest sibling is four times as old as the youngest sibling.  How old is the oldest sibling?",
+      "answer": 44.0
+    },
+    {
+      "id": 850,
+      "question": "Viviana has five more chocolate chips than Susana, while Susana has 3/4 as many vanilla chips as Viviana. If Viviana has 20 Vanilla chips and Susana 25 chocolate chips, calculate the total number of chips they have together.",
+      "answer": 90.0
+    },
+    {
+      "id": 5251,
+      "question": "Donna made a cake to take to a party where the guests ate half the cake. The day after the party, she shared half the leftovers with her brothers. The following day, she ate one piece as a midnight snack. Twice as many pieces as her snack were left. How many pieces was the cake to begin with?",
+      "answer": 12.0
+    },
+    {
+      "id": 6609,
+      "question": "John buys 5 toys that each cost $3.  He gets a 20% discount.  How much did he pay for everything?",
+      "answer": 12.0
+    },
+    {
+      "id": 6982,
+      "question": "One-half of a pound of mangoes costs $0.60. How many pounds can Kelly buy with $12?",
+      "answer": 10.0
+    },
+    {
+      "id": 1761,
+      "question": "Kevin is a fruit vendor. He always sells a total of 50 crates of fruit per week. Last week he sold 13 crates of grapes, 20 crates of mangoes, and the rest were passion fruits. How many passion fruit crates did he sell?",
+      "answer": 17.0
+    },
+    {
+      "id": 3146,
+      "question": "George and Harry want to fill a pool with buckets. George can carry two buckets each round, and Harry can carry three buckets each round. If it takes 110 buckets to fill the pool, how many rounds will it take to fill the pool?",
+      "answer": 22.0
+    }
+  ]
+}

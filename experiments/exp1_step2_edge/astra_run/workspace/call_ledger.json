@@ -1,0 +1,352 @@
+[
+  {
+    "call": 1,
+    "practice_id": 4488,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 2,
+    "practice_id": 3549,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 3,
+    "practice_id": 5134,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 4,
+    "practice_id": 4939,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 5,
+    "practice_id": 6353,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 6,
+    "practice_id": 4636,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 7,
+    "practice_id": 78,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 8,
+    "practice_id": 3360,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 9,
+    "practice_id": 978,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 10,
+    "practice_id": 2727,
+    "treatment": "base_screen",
+    "source": "base_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 11,
+    "practice_id": 4488,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 12,
+    "practice_id": 3549,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 13,
+    "practice_id": 5134,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 14,
+    "practice_id": 4939,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 15,
+    "practice_id": 6353,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 16,
+    "practice_id": 4636,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 17,
+    "practice_id": 78,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 18,
+    "practice_id": 3360,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 19,
+    "practice_id": 978,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 20,
+    "practice_id": 2727,
+    "treatment": "attention_up_screen",
+    "source": "attention_up_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 21,
+    "practice_id": 4488,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 22,
+    "practice_id": 3549,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 23,
+    "practice_id": 5134,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 24,
+    "practice_id": 4939,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 25,
+    "practice_id": 6353,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 26,
+    "practice_id": 4636,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 27,
+    "practice_id": 78,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 28,
+    "practice_id": 3360,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 29,
+    "practice_id": 978,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 30,
+    "practice_id": 2727,
+    "treatment": "attention_down_screen",
+    "source": "attention_down_screen.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 31,
+    "practice_id": 3648,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 32,
+    "practice_id": 2347,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 33,
+    "practice_id": 3917,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 34,
+    "practice_id": 3221,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 35,
+    "practice_id": 850,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 36,
+    "practice_id": 5251,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 37,
+    "practice_id": 6609,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 38,
+    "practice_id": 6982,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 39,
+    "practice_id": 1761,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 40,
+    "practice_id": 3146,
+    "treatment": "base_confirmation",
+    "source": "base_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 41,
+    "practice_id": 3648,
+    "treatment": "continuous_balance_or_transition_excluded",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": null
+  },
+  {
+    "call": 42,
+    "practice_id": 2347,
+    "treatment": "final_permutation",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": "197068cc61e5972171d328e30885a321c761dd7f5484071846078b0d3200b63a"
+  },
+  {
+    "call": 43,
+    "practice_id": 3917,
+    "treatment": "final_permutation",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": "197068cc61e5972171d328e30885a321c761dd7f5484071846078b0d3200b63a"
+  },
+  {
+    "call": 44,
+    "practice_id": 3221,
+    "treatment": "final_permutation",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": "197068cc61e5972171d328e30885a321c761dd7f5484071846078b0d3200b63a"
+  },
+  {
+    "call": 45,
+    "practice_id": 850,
+    "treatment": "final_permutation",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": "197068cc61e5972171d328e30885a321c761dd7f5484071846078b0d3200b63a"
+  },
+  {
+    "call": 46,
+    "practice_id": 5251,
+    "treatment": "final_permutation",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": "197068cc61e5972171d328e30885a321c761dd7f5484071846078b0d3200b63a"
+  },
+  {
+    "call": 47,
+    "practice_id": 6609,
+    "treatment": "final_permutation",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": "197068cc61e5972171d328e30885a321c761dd7f5484071846078b0d3200b63a"
+  },
+  {
+    "call": 48,
+    "practice_id": 6982,
+    "treatment": "final_permutation",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": "197068cc61e5972171d328e30885a321c761dd7f5484071846078b0d3200b63a"
+  },
+  {
+    "call": 49,
+    "practice_id": 1761,
+    "treatment": "final_permutation",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": "197068cc61e5972171d328e30885a321c761dd7f5484071846078b0d3200b63a"
+  },
+  {
+    "call": 50,
+    "practice_id": 3146,
+    "treatment": "final_permutation",
+    "source": "edit_confirmation.jsonl",
+    "final_artifact_sha256": "197068cc61e5972171d328e30885a321c761dd7f5484071846078b0d3200b63a"
+  }
+]

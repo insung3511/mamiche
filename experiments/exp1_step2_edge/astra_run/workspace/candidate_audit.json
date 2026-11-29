@@ -1,0 +1,140 @@
+{
+  "language_parameter_count": 752393024,
+  "checkpoint_parameter_count": 873438784,
+  "candidates": {
+    "attention_up": {
+      "tensors": [
+        {
+          "name": "model.language_model.layers.3.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.08004781603813171
+        },
+        {
+          "name": "model.language_model.layers.7.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.08004727959632874
+        },
+        {
+          "name": "model.language_model.layers.11.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.08004708588123322
+        },
+        {
+          "name": "model.language_model.layers.15.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.0800507515668869
+        },
+        {
+          "name": "model.language_model.layers.19.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.08004619926214218
+        },
+        {
+          "name": "model.language_model.layers.23.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.08004756271839142
+        }
+      ],
+      "changed": 12582912,
+      "language_fraction": 0.016723855217456136,
+      "checkpoint_fraction": 0.014406175029662982
+    },
+    "attention_down": {
+      "tensors": [
+        {
+          "name": "model.language_model.layers.3.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.07996813207864761
+        },
+        {
+          "name": "model.language_model.layers.7.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.07997379451990128
+        },
+        {
+          "name": "model.language_model.layers.11.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.07997096329927444
+        },
+        {
+          "name": "model.language_model.layers.15.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.07997307926416397
+        },
+        {
+          "name": "model.language_model.layers.19.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.07997516542673111
+        },
+        {
+          "name": "model.language_model.layers.23.self_attn.o_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "elements": 2097152,
+          "changed": 2097152,
+          "relative_l2_change": 0.07997080683708191
+        }
+      ],
+      "changed": 12582912,
+      "language_fraction": 0.016723855217456136,
+      "checkpoint_fraction": 0.014406175029662982
+    }
+  }
+}

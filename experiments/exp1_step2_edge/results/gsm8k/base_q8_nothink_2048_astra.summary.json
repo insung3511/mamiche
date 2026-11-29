@@ -1,0 +1,32 @@
+{
+ "condition": "base_q8_nothink_2048_astra",
+ "think_budget": 0,
+ "adapter": null,
+ "variant": "base",
+ "bits": 8,
+ "thinking": false,
+ "max_tokens": 2048,
+ "n": 50,
+ "acc_at_budget": {
+  "1024": 0.64,
+  "2048": 0.66
+ },
+ "finished_within": {
+  "1024": 0.84,
+  "2048": 0.86
+ },
+ "acc": 0.66,
+ "hit_limit": 0.14,
+ "no_answer": 0.14,
+ "mean_tokens": 701.2,
+ "seconds": 219,
+ "tok_per_s": 159.9,
+ "peak_mem_gb": 2.07,
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5
+ },
+ "seed": 0
+}

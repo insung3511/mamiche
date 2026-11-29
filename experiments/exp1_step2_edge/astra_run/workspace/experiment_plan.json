@@ -1,0 +1,25 @@
+{
+  "candidate_family": "Uniform residual gain on the six full-attention output projections",
+  "layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23
+  ],
+  "scales": [
+    1.08,
+    0.92
+  ],
+  "rationale": "Probe the balance between contextual attention contributions and the residual stream, preserving learned directions. Weight statistics do not establish the favorable direction.",
+  "screen": "10 random fixed practice problems: baseline and both candidates (30 calls)",
+  "confirmation": "Selected candidate and baseline on 10 disjoint problems (20 calls)",
+  "selection": "Choose the higher screen accuracy candidate; ties favor 1.08. Freeze its tensors before confirmation; do not tune further.",
+  "risk": "Small stochastic sample; candidate selection biases screening gains. Confirmation can reveal but cannot exclude regressions.",
+  "alternatives_rejected": [
+    "Outlier clipping: no weight-only evidence of damaged channels",
+    "Function-preserving MLP balancing: plausible quantization improvement but 8-bit error is already small; prioritizing a modest behavioral intervention"
+  ],
+  "status": "Original screening plan superseded after both behavioral candidates regressed; final method and transition accounting are in REPORT.md."
+}

@@ -39,3 +39,20 @@ bash scripts/run_step0.sh                       # Step 0, 6 GSM8K conditions -> 
 ## Notes
 
 `programmer.model` in `config.yaml` (`gpt-5-mini`) is a placeholder. Step 0 makes no API calls; later steps need a model your account offers. API keys are never stored in the repository.
+
+
+## Programmer (Astra) runs, added 2026-11-29
+
+The Codex sandbox has no Metal GPU, so the model runs in a server outside the sandbox.
+
+```bash
+.venv/bin/python scripts/forward_server.py --reset   # leave running; enforces forward.budget / fidelity_budget
+.venv/bin/python scripts/programmer.py --name step2_q4_r1 --prompt-file prompts/step2_q4.md
+```
+
+- `scripts/forward.py`: stdlib client used by the agent (generation, `--fidelity`, `--status`).
+- `scripts/weights.py`: numpy read/write of bf16 weights for the agent.
+- `scripts/programmer.py`: minimal `codex exec` driver; logs tokens per call and refuses calls past `programmer.total_token_budget`.
+- `scripts/quant_fidelity.py`, `scripts/quant_fidelity_one.py`: held-out KL vs bf16.
+- `scripts/random_perm_control.py`, `scripts/random_control.py`: controls.
+- `scripts/gen_selfdistill.py`: self-distillation data for LoRA.

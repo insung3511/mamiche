@@ -1,0 +1,14 @@
+{
+ "edit_q4": {
+  "mean_kl": 0.12195,
+  "top1_agree": 0.90361
+ },
+ "edit_q8": {
+  "mean_kl": 0.00301,
+  "top1_agree": 0.9838
+ },
+ "edit_bf16": {
+  "mean_kl": 0.002318,
+  "top1_agree": 0.98577
+ }
+}

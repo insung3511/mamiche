@@ -1,0 +1,442 @@
+{
+  "mode": "energy",
+  "source": "weighted.safetensors",
+  "base_alpha": 0.5,
+  "strength": 1.0,
+  "include": ".mlp.",
+  "weighted": true,
+  "details": [
+    {
+      "name": "model.language_model.layers.0.mlp.down_proj.weight",
+      "min": 1.0021320581436157,
+      "max": 1.0061739683151245,
+      "mean": 1.0036146640777588
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.gate_proj.weight",
+      "min": 1.0001367330551147,
+      "max": 1.0081603527069092,
+      "mean": 1.0037634372711182
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.up_proj.weight",
+      "min": 0.999631404876709,
+      "max": 1.0084600448608398,
+      "mean": 1.0037851333618164
+    },
+    {
+      "name": "model.language_model.layers.1.mlp.down_proj.weight",
+      "min": 1.0020138025283813,
+      "max": 1.0056216716766357,
+      "mean": 1.0036730766296387
+    },
+    {
+      "name": "model.language_model.layers.1.mlp.gate_proj.weight",
+      "min": 1.0004922151565552,
+      "max": 1.0075007677078247,
+      "mean": 1.0036929845809937
+    },
+    {
+      "name": "model.language_model.layers.1.mlp.up_proj.weight",
+      "min": 0.999848484992981,
+      "max": 1.0079106092453003,
+      "mean": 1.0037425756454468
+    },
+    {
+      "name": "model.language_model.layers.2.mlp.down_proj.weight",
+      "min": 1.0022062063217163,
+      "max": 1.0060263872146606,
+      "mean": 1.003615140914917
+    },
+    {
+      "name": "model.language_model.layers.2.mlp.gate_proj.weight",
+      "min": 1.0004057884216309,
+      "max": 1.0080697536468506,
+      "mean": 1.0037020444869995
+    },
+    {
+      "name": "model.language_model.layers.2.mlp.up_proj.weight",
+      "min": 1.000367283821106,
+      "max": 1.0074843168258667,
+      "mean": 1.0037076473236084
+    },
+    {
+      "name": "model.language_model.layers.3.mlp.down_proj.weight",
+      "min": 1.0018839836120605,
+      "max": 1.0062923431396484,
+      "mean": 1.0036671161651611
+    },
+    {
+      "name": "model.language_model.layers.3.mlp.gate_proj.weight",
+      "min": 0.9989480972290039,
+      "max": 1.0067249536514282,
+      "mean": 1.0037362575531006
+    },
+    {
+      "name": "model.language_model.layers.3.mlp.up_proj.weight",
+      "min": 1.0000946521759033,
+      "max": 1.0074381828308105,
+      "mean": 1.0038230419158936
+    },
+    {
+      "name": "model.language_model.layers.4.mlp.down_proj.weight",
+      "min": 1.001729130744934,
+      "max": 1.0066300630569458,
+      "mean": 1.003733515739441
+    },
+    {
+      "name": "model.language_model.layers.4.mlp.gate_proj.weight",
+      "min": 0.9987874627113342,
+      "max": 1.0075567960739136,
+      "mean": 1.0037612915039062
+    },
+    {
+      "name": "model.language_model.layers.4.mlp.up_proj.weight",
+      "min": 1.0000131130218506,
+      "max": 1.0077039003372192,
+      "mean": 1.0038652420043945
+    },
+    {
+      "name": "model.language_model.layers.5.mlp.down_proj.weight",
+      "min": 1.0021134614944458,
+      "max": 1.0060913562774658,
+      "mean": 1.0036823749542236
+    },
+    {
+      "name": "model.language_model.layers.5.mlp.gate_proj.weight",
+      "min": 0.997504472732544,
+      "max": 1.0073188543319702,
+      "mean": 1.0038584470748901
+    },
+    {
+      "name": "model.language_model.layers.5.mlp.up_proj.weight",
+      "min": 0.9997256398200989,
+      "max": 1.0086393356323242,
+      "mean": 1.0039852857589722
+    },
+    {
+      "name": "model.language_model.layers.6.mlp.down_proj.weight",
+      "min": 1.0020619630813599,
+      "max": 1.0057011842727661,
+      "mean": 1.0037442445755005
+    },
+    {
+      "name": "model.language_model.layers.6.mlp.gate_proj.weight",
+      "min": 0.9968335628509521,
+      "max": 1.0083999633789062,
+      "mean": 1.0038938522338867
+    },
+    {
+      "name": "model.language_model.layers.6.mlp.up_proj.weight",
+      "min": 0.9986798763275146,
+      "max": 1.0088841915130615,
+      "mean": 1.0040193796157837
+    },
+    {
+      "name": "model.language_model.layers.7.mlp.down_proj.weight",
+      "min": 1.0022262334823608,
+      "max": 1.0061646699905396,
+      "mean": 1.003733515739441
+    },
+    {
+      "name": "model.language_model.layers.7.mlp.gate_proj.weight",
+      "min": 0.9996435046195984,
+      "max": 1.0084047317504883,
+      "mean": 1.0039554834365845
+    },
+    {
+      "name": "model.language_model.layers.7.mlp.up_proj.weight",
+      "min": 1.0005521774291992,
+      "max": 1.0083049535751343,
+      "mean": 1.004069209098816
+    },
+    {
+      "name": "model.language_model.layers.8.mlp.down_proj.weight",
+      "min": 1.0020490884780884,
+      "max": 1.0075407028198242,
+      "mean": 1.003749132156372
+    },
+    {
+      "name": "model.language_model.layers.8.mlp.gate_proj.weight",
+      "min": 0.9996474981307983,
+      "max": 1.008296251296997,
+      "mean": 1.0040309429168701
+    },
+    {
+      "name": "model.language_model.layers.8.mlp.up_proj.weight",
+      "min": 0.9980620741844177,
+      "max": 1.00890052318573,
+      "mean": 1.004158616065979
+    },
+    {
+      "name": "model.language_model.layers.9.mlp.down_proj.weight",
+      "min": 1.002535104751587,
+      "max": 1.0085629224777222,
+      "mean": 1.003872275352478
+    },
+    {
+      "name": "model.language_model.layers.9.mlp.gate_proj.weight",
+      "min": 0.9947977662086487,
+      "max": 1.007761001586914,
+      "mean": 1.0040513277053833
+    },
+    {
+      "name": "model.language_model.layers.9.mlp.up_proj.weight",
+      "min": 0.9973886609077454,
+      "max": 1.0084599256515503,
+      "mean": 1.0041624307632446
+    },
+    {
+      "name": "model.language_model.layers.10.mlp.down_proj.weight",
+      "min": 1.0020934343338013,
+      "max": 1.0068854093551636,
+      "mean": 1.003839373588562
+    },
+    {
+      "name": "model.language_model.layers.10.mlp.gate_proj.weight",
+      "min": 0.9916295409202576,
+      "max": 1.0084612369537354,
+      "mean": 1.003986120223999
+    },
+    {
+      "name": "model.language_model.layers.10.mlp.up_proj.weight",
+      "min": 0.9943794012069702,
+      "max": 1.0097227096557617,
+      "mean": 1.0041086673736572
+    },
+    {
+      "name": "model.language_model.layers.11.mlp.down_proj.weight",
+      "min": 1.0020307302474976,
+      "max": 1.0068854093551636,
+      "mean": 1.0037665367126465
+    },
+    {
+      "name": "model.language_model.layers.11.mlp.gate_proj.weight",
+      "min": 0.9994192123413086,
+      "max": 1.008232593536377,
+      "mean": 1.0039366483688354
+    },
+    {
+      "name": "model.language_model.layers.11.mlp.up_proj.weight",
+      "min": 0.9995309710502625,
+      "max": 1.007830262184143,
+      "mean": 1.003978967666626
+    },
+    {
+      "name": "model.language_model.layers.12.mlp.down_proj.weight",
+      "min": 1.0023343563079834,
+      "max": 1.0060254335403442,
+      "mean": 1.003804087638855
+    },
+    {
+      "name": "model.language_model.layers.12.mlp.gate_proj.weight",
+      "min": 0.9989457726478577,
+      "max": 1.0077264308929443,
+      "mean": 1.0038199424743652
+    },
+    {
+      "name": "model.language_model.layers.12.mlp.up_proj.weight",
+      "min": 0.9990953803062439,
+      "max": 1.0180940628051758,
+      "mean": 1.0039036273956299
+    },
+    {
+      "name": "model.language_model.layers.13.mlp.down_proj.weight",
+      "min": 1.0021898746490479,
+      "max": 1.0062605142593384,
+      "mean": 1.0037822723388672
+    },
+    {
+      "name": "model.language_model.layers.13.mlp.gate_proj.weight",
+      "min": 0.9991864562034607,
+      "max": 1.0094811916351318,
+      "mean": 1.0038009881973267
+    },
+    {
+      "name": "model.language_model.layers.13.mlp.up_proj.weight",
+      "min": 0.9994783401489258,
+      "max": 1.0081089735031128,
+      "mean": 1.0037988424301147
+    },
+    {
+      "name": "model.language_model.layers.14.mlp.down_proj.weight",
+      "min": 1.0021487474441528,
+      "max": 1.007656455039978,
+      "mean": 1.0038291215896606
+    },
+    {
+      "name": "model.language_model.layers.14.mlp.gate_proj.weight",
+      "min": 1.0004973411560059,
+      "max": 1.0127654075622559,
+      "mean": 1.0038950443267822
+    },
+    {
+      "name": "model.language_model.layers.14.mlp.up_proj.weight",
+      "min": 1.0001276731491089,
+      "max": 1.0126802921295166,
+      "mean": 1.0037825107574463
+    },
+    {
+      "name": "model.language_model.layers.15.mlp.down_proj.weight",
+      "min": 1.0006988048553467,
+      "max": 1.0097179412841797,
+      "mean": 1.0038833618164062
+    },
+    {
+      "name": "model.language_model.layers.15.mlp.gate_proj.weight",
+      "min": 0.9988315105438232,
+      "max": 1.0104539394378662,
+      "mean": 1.0039693117141724
+    },
+    {
+      "name": "model.language_model.layers.15.mlp.up_proj.weight",
+      "min": 1.000522255897522,
+      "max": 1.0126924514770508,
+      "mean": 1.0038107633590698
+    },
+    {
+      "name": "model.language_model.layers.16.mlp.down_proj.weight",
+      "min": 1.0018463134765625,
+      "max": 1.0059260129928589,
+      "mean": 1.0036765336990356
+    },
+    {
+      "name": "model.language_model.layers.16.mlp.gate_proj.weight",
+      "min": 0.9989452362060547,
+      "max": 1.0079104900360107,
+      "mean": 1.0038145780563354
+    },
+    {
+      "name": "model.language_model.layers.16.mlp.up_proj.weight",
+      "min": 1.0005189180374146,
+      "max": 1.008298397064209,
+      "mean": 1.003725528717041
+    },
+    {
+      "name": "model.language_model.layers.17.mlp.down_proj.weight",
+      "min": 1.001909613609314,
+      "max": 1.0052634477615356,
+      "mean": 1.0036466121673584
+    },
+    {
+      "name": "model.language_model.layers.17.mlp.gate_proj.weight",
+      "min": 1.0000022649765015,
+      "max": 1.0076005458831787,
+      "mean": 1.003764271736145
+    },
+    {
+      "name": "model.language_model.layers.17.mlp.up_proj.weight",
+      "min": 0.9998898506164551,
+      "max": 1.0077393054962158,
+      "mean": 1.0037328004837036
+    },
+    {
+      "name": "model.language_model.layers.18.mlp.down_proj.weight",
+      "min": 1.0021086931228638,
+      "max": 1.0060393810272217,
+      "mean": 1.003604769706726
+    },
+    {
+      "name": "model.language_model.layers.18.mlp.gate_proj.weight",
+      "min": 1.0003163814544678,
+      "max": 1.0073552131652832,
+      "mean": 1.0037182569503784
+    },
+    {
+      "name": "model.language_model.layers.18.mlp.up_proj.weight",
+      "min": 1.0002273321151733,
+      "max": 1.007068395614624,
+      "mean": 1.0036622285842896
+    },
+    {
+      "name": "model.language_model.layers.19.mlp.down_proj.weight",
+      "min": 1.0021857023239136,
+      "max": 1.0054422616958618,
+      "mean": 1.0035955905914307
+    },
+    {
+      "name": "model.language_model.layers.19.mlp.gate_proj.weight",
+      "min": 0.9992551207542419,
+      "max": 1.0092074871063232,
+      "mean": 1.0036782026290894
+    },
+    {
+      "name": "model.language_model.layers.19.mlp.up_proj.weight",
+      "min": 1.0007108449935913,
+      "max": 1.007915735244751,
+      "mean": 1.003667950630188
+    },
+    {
+      "name": "model.language_model.layers.20.mlp.down_proj.weight",
+      "min": 1.0021854639053345,
+      "max": 1.0054621696472168,
+      "mean": 1.0035789012908936
+    },
+    {
+      "name": "model.language_model.layers.20.mlp.gate_proj.weight",
+      "min": 1.0006057024002075,
+      "max": 1.0089746713638306,
+      "mean": 1.0036588907241821
+    },
+    {
+      "name": "model.language_model.layers.20.mlp.up_proj.weight",
+      "min": 1.0003430843353271,
+      "max": 1.0073328018188477,
+      "mean": 1.0036728382110596
+    },
+    {
+      "name": "model.language_model.layers.21.mlp.down_proj.weight",
+      "min": 1.001961350440979,
+      "max": 1.0060163736343384,
+      "mean": 1.0035903453826904
+    },
+    {
+      "name": "model.language_model.layers.21.mlp.gate_proj.weight",
+      "min": 0.9999207854270935,
+      "max": 1.008890151977539,
+      "mean": 1.003678321838379
+    },
+    {
+      "name": "model.language_model.layers.21.mlp.up_proj.weight",
+      "min": 1.000506043434143,
+      "max": 1.0095852613449097,
+      "mean": 1.0036548376083374
+    },
+    {
+      "name": "model.language_model.layers.22.mlp.down_proj.weight",
+      "min": 1.0021156072616577,
+      "max": 1.005089521408081,
+      "mean": 1.0035550594329834
+    },
+    {
+      "name": "model.language_model.layers.22.mlp.gate_proj.weight",
+      "min": 1.0003013610839844,
+      "max": 1.0089727640151978,
+      "mean": 1.0037230253219604
+    },
+    {
+      "name": "model.language_model.layers.22.mlp.up_proj.weight",
+      "min": 1.0000053644180298,
+      "max": 1.0092300176620483,
+      "mean": 1.0036602020263672
+    },
+    {
+      "name": "model.language_model.layers.23.mlp.down_proj.weight",
+      "min": 1.0019593238830566,
+      "max": 1.0071226358413696,
+      "mean": 1.0037086009979248
+    },
+    {
+      "name": "model.language_model.layers.23.mlp.gate_proj.weight",
+      "min": 1.0004899501800537,
+      "max": 1.0109907388687134,
+      "mean": 1.0037319660186768
+    },
+    {
+      "name": "model.language_model.layers.23.mlp.up_proj.weight",
+      "min": 1.0003553628921509,
+      "max": 1.0146756172180176,
+      "mean": 1.0040262937545776
+    }
+  ]
+}

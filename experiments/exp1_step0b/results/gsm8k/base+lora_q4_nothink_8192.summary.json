@@ -1,0 +1,36 @@
+{
+ "condition": "base+lora_q4_nothink_8192",
+ "think_budget": 0,
+ "adapter": "../results/lora_gsm8k",
+ "variant": "base",
+ "bits": 4,
+ "thinking": false,
+ "max_tokens": 8192,
+ "n": 50,
+ "acc_at_budget": {
+  "1024": 0.02,
+  "2048": 0.02,
+  "4096": 0.02,
+  "8192": 0.02
+ },
+ "finished_within": {
+  "1024": 0.86,
+  "2048": 0.86,
+  "4096": 0.86,
+  "8192": 0.9
+ },
+ "acc": 0.02,
+ "hit_limit": 0.1,
+ "no_answer": 0.1,
+ "mean_tokens": 1123.4,
+ "seconds": 444,
+ "tok_per_s": 126.6,
+ "peak_mem_gb": 1.77,
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5
+ },
+ "seed": 0
+}

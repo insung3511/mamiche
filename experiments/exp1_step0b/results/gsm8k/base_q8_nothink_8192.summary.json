@@ -1,0 +1,36 @@
+{
+ "condition": "base_q8_nothink_8192",
+ "think_budget": 0,
+ "adapter": null,
+ "variant": "base",
+ "bits": 8,
+ "thinking": false,
+ "max_tokens": 8192,
+ "n": 50,
+ "acc_at_budget": {
+  "1024": 0.44,
+  "2048": 0.52,
+  "4096": 0.56,
+  "8192": 0.56
+ },
+ "finished_within": {
+  "1024": 0.7,
+  "2048": 0.82,
+  "4096": 0.86,
+  "8192": 0.9
+ },
+ "acc": 0.56,
+ "hit_limit": 0.1,
+ "no_answer": 0.08,
+ "mean_tokens": 1708.4,
+ "seconds": 747,
+ "tok_per_s": 114.4,
+ "peak_mem_gb": 2.07,
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5
+ },
+ "seed": 0
+}

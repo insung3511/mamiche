@@ -1,0 +1,54 @@
+{
+  "warning": "Min/max quantization surrogate, not exact MLX. Rank-one factor statistic omits gate quantization, nonlinear activation distributions, and cross-channel correlations; not a predicted accuracy measure.",
+  "layers": [
+    {
+      "layer": 10,
+      "base_quantized_factor_error": 0.00011493061409151856,
+      "edit_quantized_factor_error": 0.00012120969912047143,
+      "reference_factor_energy": 1.8911063410577476,
+      "bf16_rounding_factor_error": 1.0085449754815719e-05,
+      "relative_reduction": -0.05463370293969616
+    },
+    {
+      "layer": 11,
+      "base_quantized_factor_error": 0.000122292291342843,
+      "edit_quantized_factor_error": 0.00012964024675962162,
+      "reference_factor_energy": 2.0450970287927754,
+      "bf16_rounding_factor_error": 1.0903904070561344e-05,
+      "relative_reduction": -0.060085188821745295
+    },
+    {
+      "layer": 12,
+      "base_quantized_factor_error": 0.00012874008438862653,
+      "edit_quantized_factor_error": 0.00013554537968423259,
+      "reference_factor_energy": 2.1319324592006828,
+      "bf16_rounding_factor_error": 1.1263379185395418e-05,
+      "relative_reduction": -0.05286073353084797
+    },
+    {
+      "layer": 13,
+      "base_quantized_factor_error": 0.00014299228712492712,
+      "edit_quantized_factor_error": 0.00014998661756638598,
+      "reference_factor_energy": 2.3676975498893214,
+      "bf16_rounding_factor_error": 1.251920506699166e-05,
+      "relative_reduction": -0.0489140399254413
+    },
+    {
+      "layer": 14,
+      "base_quantized_factor_error": 0.00017176255584873607,
+      "edit_quantized_factor_error": 0.0001758560606484863,
+      "reference_factor_energy": 2.6540848761948634,
+      "bf16_rounding_factor_error": 1.4185215152232751e-05,
+      "relative_reduction": -0.02383234680878399
+    },
+    {
+      "layer": 15,
+      "base_quantized_factor_error": 0.0002707870985931339,
+      "edit_quantized_factor_error": 0.0002853068048848718,
+      "reference_factor_energy": 4.454214843815706,
+      "bf16_rounding_factor_error": 2.3788073048107707e-05,
+      "relative_reduction": -0.05362037692037247
+    }
+  ],
+  "aggregate_relative_reduction": -0.04838637799494938
+}

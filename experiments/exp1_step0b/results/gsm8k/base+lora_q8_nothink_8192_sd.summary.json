@@ -1,0 +1,36 @@
+{
+ "condition": "base+lora_q8_nothink_8192_sd",
+ "think_budget": 0,
+ "adapter": "../results/lora_selfdistill",
+ "variant": "base",
+ "bits": 8,
+ "thinking": false,
+ "max_tokens": 8192,
+ "n": 50,
+ "acc_at_budget": {
+  "1024": 0.46,
+  "2048": 0.48,
+  "4096": 0.52,
+  "8192": 0.52
+ },
+ "finished_within": {
+  "1024": 0.76,
+  "2048": 0.86,
+  "4096": 0.94,
+  "8192": 0.98
+ },
+ "acc": 0.52,
+ "hit_limit": 0.02,
+ "no_answer": 0.02,
+ "mean_tokens": 1142.7,
+ "seconds": 543,
+ "tok_per_s": 105.1,
+ "peak_mem_gb": 2.07,
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5
+ },
+ "seed": 0
+}

@@ -85,6 +85,49 @@ A short mlx-lm LoRA run on GSM8K train: validation loss went from 1.40 to 0.66 i
 
 In Codex CLI 0.172.0, `gpt-6-astra` answered through the OpenAI provider (`ASTRA_OK`). A one-line reply used 22,256 tokens, because the harness's system prompt and hooks are included. For the experiments, I decided to use a minimal harness (a hand-written API loop, or `codex exec` without hooks) and to log token usage on every call.
 
-### In progress
+### 21:04–23:08 Short budgets and 8-bit
 
-The Step 0b evaluations and the LoRA training are running on the M1. Results will be added under `experiments/exp1_step0b/`.
+- Edited model with thinking off: 42% (original 40%). The edit only fixes thinking loops.
+- Budget forcing (2k thinking tokens, then a forced answer): original 34%, edited 22%.
+- 8-bit: thinking on, original 16% / edited 40%; thinking off, original 56% / edited 50%. The edit survives 8-bit, and 8-bit is clearly better than 4-bit.
+
+### 21:10 Harness decision
+
+Pi or Codex adds its own system prompt and tools, which would mix "what Astra did" with "what the harness did". Decision: keep the programmer's harness minimal and fixed, log every call's tokens, and set a total token cap in `config.yaml` (1.5M per experiment).
+
+---
+
+## 2026-11-29
+
+### 00:25–01:02 Naive LoRA baseline collapses
+
+LoRA on GSM8K gold solutions (600 steps): validation loss 1.41 → 0.78, but accuracy fell to 2%. The model copies the terse human solution style and makes arithmetic errors.
+
+### 08:20–11:07 Self-distillation LoRA
+
+1,000 train problems answered by the 8-bit original; 520 correct answers kept as training data. LoRA runs with 16 layers ran out of memory on the M1 at sequence length ≥1k; the 8-layer run stopped after 100–200 steps. The 100-step checkpoint: no collapse, no gain (52% vs 56% at 8-bit). Results: [Step 0b/0c](../experiments/exp1_step0b/RESULTS.md).
+
+### 08:20–11:45 Getting Astra to run inside Codex
+
+- The user fixed `~/.codex/config.toml` (a local Ollama URL had been routing to another model; later the Orca LLM router also rewrote it). The driver now uses `--ignore-user-config`.
+- Root cause of the failed smoke tests: **the Codex sandbox has no Metal GPU**, so `mlx` crashed on import. Fix: `forward_server.py` runs the model outside the sandbox and enforces the call budget; `forward.py` became a stdlib client that talks to it through a file queue. Smoke test passed at 11:46 (`forward_calls: 1`).
+
+### 11:51–12:55 Step 2-edge: Astra's first edit
+
+Task: raise GSM8K accuracy at 8-bit, thinking off, 2k tokens, with 50 forward calls. Astra proposed a function-preserving MLP channel permutation to make 4/8-bit groups more uniform. Accuracy on 50 problems looked better, but a noise-free KL check showed no real effect (a random permutation did as well). Results: [Step 2-edge](../experiments/exp1_step2_edge/RESULTS.md).
+
+### 13:13 Fidelity tool
+
+Added `forward.py --fidelity`: the server returns KL against bf16 and top-1 agreement on fixed texts (no answers). Held-out texts for the final check are kept separate.
+
+### 16:29–16:58 Step 2-q4: Astra programs 4-bit robustness
+
+With 15 fidelity calls and 112k tokens, Astra estimated MLP activation statistics analytically from the weights (no data), then applied activation-aware reciprocal scaling and per-group range fitting to all 24 MLP layers.
+
+### 17:03–17:47 Step 2-q4 evaluation
+
+- Held-out 4-bit KL 0.157 → **0.122 (−22%)**, top-1 89.75% → 90.36%. Astra had predicted 10–25% and +0 to +0.5 points.
+- GSM8K test, 200 problems, 4-bit thinking off: 34.5% vs 33.0% (p = 0.79, not significant). Token-limit hits 22.5% → 14.0%.
+- The edit slightly hurts 8-bit (KL 0.0012 → 0.0030): it is a 4-bit-specific edit.
+
+Results: [Step 2-q4](../experiments/exp1_step2_q4/RESULTS.md).

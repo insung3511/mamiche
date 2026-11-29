@@ -1,0 +1,126 @@
+[
+ {
+  "t": 1795908090.565551,
+  "name": "smoke",
+  "model_requested": "gpt-6-astra",
+  "models_seen": [],
+  "exit": 0,
+  "seconds": 10,
+  "total_tokens": 49228,
+  "input_tokens": 49122,
+  "cached_input_tokens": 24320,
+  "output_tokens": 106,
+  "reasoning_output_tokens": 16
+ },
+ {
+  "t": 1795908210.5115032,
+  "name": "smoke_default",
+  "harness": "default",
+  "tool_calls": 0,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [],
+  "exit": 0,
+  "seconds": 13,
+  "total_tokens": 59929,
+  "input_tokens": 59824,
+  "cached_input_tokens": 36736,
+  "output_tokens": 105,
+  "reasoning_output_tokens": 15
+ },
+ {
+  "t": 1795908297.8866491,
+  "name": "smoke2",
+  "harness": "minimal",
+  "tool_calls": 0,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [],
+  "exit": 0,
+  "seconds": 9,
+  "total_tokens": 49243,
+  "input_tokens": 49139,
+  "cached_input_tokens": 31104,
+  "output_tokens": 104,
+  "reasoning_output_tokens": 16
+ },
+ {
+  "t": 1795910689.8891032,
+  "name": "smoke3",
+  "harness": "minimal",
+  "tool_calls": 0,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [
+   "gpt-6-astra"
+  ],
+  "exit": 0,
+  "seconds": 14,
+  "total_tokens": 18141
+ },
+ {
+  "t": 1795910746.1791391,
+  "name": "smoke4",
+  "harness": "default",
+  "tool_calls": 0,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [
+   "gpt-6-astra"
+  ],
+  "exit": 0,
+  "seconds": 14,
+  "total_tokens": 15130
+ },
+ {
+  "t": 1795920193.608018,
+  "name": "smoke5",
+  "harness": "minimal",
+  "tool_calls": 0,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [
+   "gpt-6-astra"
+  ],
+  "exit": 0,
+  "seconds": 11,
+  "total_tokens": 11267
+ },
+ {
+  "t": 1795920376.7896268,
+  "name": "smoke6",
+  "harness": "minimal",
+  "tool_calls": 2,
+  "forward_calls": 1,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [
+   "gpt-6-astra"
+  ],
+  "exit": 0,
+  "seconds": 21,
+  "total_tokens": 18600
+ },
+ {
+  "t": 1795921762.007564,
+  "name": "step2_edge_r1",
+  "harness": "minimal",
+  "tool_calls": 43,
+  "forward_calls": 50,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [
+   "gpt-6-astra"
+  ],
+  "exit": 0,
+  "seconds": 1153,
+  "total_tokens": 85177
+ },
+ {
+  "t": 1795939135.332969,
+  "name": "step2_q4_r1",
+  "harness": "minimal",
+  "tool_calls": 99,
+  "forward_calls": 18,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [
+   "gpt-6-astra"
+  ],
+  "exit": 0,
+  "seconds": 1787,
+  "total_tokens": 112342
+ }
+]

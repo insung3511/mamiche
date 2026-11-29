@@ -1,0 +1,49 @@
+{
+  "surrogate": "CPU float32 group-64 affine min/max with 255 intervals; not an exact MLX emulator",
+  "importance_proxy": "column squared error weighted by squared up-row norm times squared gate-row norm",
+  "layers": [
+    {
+      "layer": 10,
+      "up_gate_quantization_invariant": true,
+      "base_proxy": 5.881270772079006e-05,
+      "edit_proxy": 5.4928765166550875e-05,
+      "relative_proxy_reduction": 0.06603917256586755
+    },
+    {
+      "layer": 11,
+      "up_gate_quantization_invariant": true,
+      "base_proxy": 6.168699474073946e-05,
+      "edit_proxy": 5.880089884158224e-05,
+      "relative_proxy_reduction": 0.04678613233286888
+    },
+    {
+      "layer": 12,
+      "up_gate_quantization_invariant": true,
+      "base_proxy": 6.596122693736106e-05,
+      "edit_proxy": 6.108244997449219e-05,
+      "relative_proxy_reduction": 0.07396431493765143
+    },
+    {
+      "layer": 13,
+      "up_gate_quantization_invariant": true,
+      "base_proxy": 7.366375939454883e-05,
+      "edit_proxy": 6.783708522561938e-05,
+      "relative_proxy_reduction": 0.07909824609576788
+    },
+    {
+      "layer": 14,
+      "up_gate_quantization_invariant": true,
+      "base_proxy": 9.248628339264542e-05,
+      "edit_proxy": 8.225427882280201e-05,
+      "relative_proxy_reduction": 0.11063267107841279
+    },
+    {
+      "layer": 15,
+      "up_gate_quantization_invariant": true,
+      "base_proxy": 0.00013738087727688253,
+      "edit_proxy": 0.0001329257502220571,
+      "relative_proxy_reduction": 0.03242901882076643
+    }
+  ],
+  "aggregate_proxy_reduction": 0.06563909429333148
+}

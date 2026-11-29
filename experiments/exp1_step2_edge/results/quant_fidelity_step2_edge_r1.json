@@ -1,0 +1,37 @@
+{
+ "base_q8": {
+  "mean_kl": 0.001165,
+  "top1_agree": 0.99136,
+  "tokens": 20376
+ },
+ "astra_q8": {
+  "mean_kl": 0.001196,
+  "top1_agree": 0.99053,
+  "tokens": 20376
+ },
+ "randperm_q8": {
+  "mean_kl": 0.001223,
+  "top1_agree": 0.99082,
+  "tokens": 20376
+ },
+ "base_q4": {
+  "mean_kl": 0.157281,
+  "top1_agree": 0.89753,
+  "tokens": 20376
+ },
+ "astra_q4": {
+  "mean_kl": 0.153944,
+  "top1_agree": 0.89959,
+  "tokens": 20376
+ },
+ "randperm_q4": {
+  "mean_kl": 0.148779,
+  "top1_agree": 0.89807,
+  "tokens": 20376
+ },
+ "astra_bf16": {
+  "mean_kl": 0.000351,
+  "top1_agree": 0.99499,
+  "tokens": 20376
+ }
+}

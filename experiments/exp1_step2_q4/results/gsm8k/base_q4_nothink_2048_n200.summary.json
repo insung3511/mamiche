@@ -1,0 +1,32 @@
+{
+ "condition": "base_q4_nothink_2048_n200",
+ "think_budget": 0,
+ "adapter": null,
+ "variant": "base",
+ "bits": 4,
+ "thinking": false,
+ "max_tokens": 2048,
+ "n": 200,
+ "acc_at_budget": {
+  "1024": 0.325,
+  "2048": 0.33
+ },
+ "finished_within": {
+  "1024": 0.75,
+  "2048": 0.775
+ },
+ "acc": 0.33,
+ "hit_limit": 0.225,
+ "no_answer": 0.22,
+ "mean_tokens": 802.3,
+ "seconds": 867,
+ "tok_per_s": 185.0,
+ "peak_mem_gb": 1.83,
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5
+ },
+ "seed": 0
+}

@@ -2,7 +2,7 @@
 
 > **Author:** INSUNG BAHK ([@insung3511](https://github.com/insung3511))
 > **Started:** 2026-11-27 (KST, UTC+9)
-> **Status:** Experiment 1 Step 0 done (2026-11-27). Step 0b in progress (2026-11-28 onward).
+> **Status:** Experiment 1 Steps 0, 0b/0c, 2-edge and 2-q4 done (2026-11-27 – 2026-11-29). A frontier model (GPT-6 Astra) has edited Qwen3.5-0.8B weights directly for edge deployment.
 
 This repository is the research record of a project INSUNG started on November 27, 2026. It asks one question:
 
@@ -21,7 +21,13 @@ Weight-space programming itself was introduced by Takehi et al. (MIT CSAIL, 2026
 | 2026-11-27 16:57 | Weight-level result: over 99% of the edit direction survives 4-bit quantization | 〃 |
 | 2026-11-27 20:37 | All 6 GSM8K conditions done: the edit survives 4-bit, but a "thinking off" control wins | 〃 |
 | 2026-11-28 20:47 | Step 0b started: short budgets, 8-bit, LoRA training. LoRA training confirmed to run on the M1 | [Research log](docs/RESEARCH_LOG.md#2026-11-28) |
+| 2026-11-28 21:04–23:08 | Short budgets and 8-bit: the public edit only helps with thinking on; thinking off wins at ≤2k tokens; 8-bit ≫ 4-bit | [Exp 1 Step 0b](experiments/exp1_step0b/RESULTS.md) |
 | 2026-11-28 | Record published to this repository | — |
+| 2026-11-29 01:02 | Naive LoRA on GSM8K solutions collapses to 2% | [Exp 1 Step 0b](experiments/exp1_step0b/RESULTS.md) |
+| 2026-11-29 11:07 | Self-distillation LoRA: no collapse, no gain; M1 memory limits LoRA | 〃 |
+| 2026-11-29 11:46 | Astra runs inside Codex with a GPU server outside the sandbox (`forward_server.py`) | [Research log](docs/RESEARCH_LOG.md#2026-11-29) |
+| 2026-11-29 12:55 | Step 2-edge: Astra's channel-permutation edit; no real effect under a noise-free KL check | [Exp 1 Step 2-edge](experiments/exp1_step2_edge/RESULTS.md) |
+| 2026-11-29 17:47 | **Step 2-q4: Astra's data-free, gradient-free edit cuts held-out 4-bit quantization error by 22%** | [Exp 1 Step 2-q4](experiments/exp1_step2_q4/RESULTS.md) |
 
 ## Core idea
 
@@ -51,6 +57,12 @@ We compared the original Qwen3.5-0.8B with RikiyaT's public edited model on the 
 
 The full tables and analysis are in [Experiment 1 Step 0 results](experiments/exp1_step0/RESULTS.md).
 
+## Results so far (Steps 0b–2, 2026-11-28 – 2026-11-29)
+
+- **Step 0b/0c ([results](experiments/exp1_step0b/RESULTS.md)):** the public edit helps only with thinking on, at every bit width. Under ≤2k-token edge budgets, the original with thinking off is best; 8-bit (56%) ≫ 4-bit (40%). Naive LoRA on GSM8K solutions collapses to 2%; self-distillation LoRA neither collapses nor helps.
+- **Step 2-edge ([results](experiments/exp1_step2_edge/RESULTS.md)):** GPT-6 Astra, given 50 forward passes, proposed a function-preserving MLP channel permutation to make quantization groups more uniform. A noise-free KL check showed no real effect.
+- **Step 2-q4 ([results](experiments/exp1_step2_q4/RESULTS.md)):** given a KL-vs-bf16 feedback tool, Astra estimated MLP activation statistics **analytically from the weights alone** and applied activation-aware scaling plus per-group range fitting. **Held-out 4-bit KL fell 22% (0.157 → 0.122)** with no data and no gradients, in 15 feedback calls and 112k tokens. GSM8K accuracy on 200 problems: 34.5% vs 33.0% (not significant).
+
 ## Repository layout
 
 ```
@@ -58,7 +70,11 @@ README.md                      this file
 docs/RESEARCH_LOG.md           dated research log
 docs/DESIGN.md                 research design v1 summary (2026-11-27)
 experiments/exp1_step0/        Exp 1 Step 0 results, summaries, per-question outputs
-code/                          experiment code (config.yaml, scripts/)
+experiments/exp1_step0b/       short budgets, 8-bit, LoRA baselines (Step 0b/0c)
+experiments/exp1_step2_edge/   Astra edit #1 (8-bit accuracy target) + Astra's own run record
+experiments/exp1_step2_q4/     Astra edit #2 (4-bit fidelity target) + Astra's own run record
+experiments/programmer_calls.json  token usage of every Astra call
+code/                          experiment code (config.yaml, scripts/, prompts/)
 ```
 
 Model weights, virtual environments and API keys are not included. The public edited model is downloaded from Hugging Face: `code/scripts/fetch_edit.py` fetches only the 2 changed tensors and checks their sha256.

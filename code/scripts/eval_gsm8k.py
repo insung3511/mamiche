@@ -27,6 +27,7 @@ p.add_argument("--tag", default="")
 p.add_argument("--think-budget", type=int, default=0,
                help="budget forcing: think at most K tokens, then force </think> and answer")
 p.add_argument("--answer-tokens", type=int, default=1024)
+p.add_argument("--weights", help="replacement tensors (HF names), e.g. an agent edit")
 p.add_argument("--adapter", help="LoRA adapter dir, fused before quantization")
 a = p.parse_args()
 
@@ -57,7 +58,7 @@ def pred(text):
 
 
 mx.random.seed(a.seed)
-model, tok = load_variant(a.variant, a.bits or None, seed=a.seed, adapter=a.adapter)
+model, tok = load_variant(a.variant, a.bits or None, seed=a.seed, adapter=a.adapter, extra_weights=a.weights)
 FORCE = tok.encode("\n\nConsidering the limited time, I have to give the solution based on the thinking directly now.\n</think>\n\n", add_special_tokens=False)
 S = E["sampling"]
 sampler = make_sampler(temp=S["temperature"], top_p=S["top_p"], top_k=S["top_k"])

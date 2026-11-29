@@ -1,0 +1,432 @@
+{
+  "attention_down_screen": {
+    "correct": 4,
+    "n": 10,
+    "records": [
+      {
+        "id": 4488,
+        "answer": 3.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 7864,
+        "boxed": false
+      },
+      {
+        "id": 3549,
+        "answer": 35.0,
+        "prediction": 35.0,
+        "correct": true,
+        "characters": 655,
+        "boxed": true
+      },
+      {
+        "id": 5134,
+        "answer": 983.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 6325,
+        "boxed": false
+      },
+      {
+        "id": 4939,
+        "answer": 255.0,
+        "prediction": 13.5,
+        "correct": false,
+        "characters": 1497,
+        "boxed": true
+      },
+      {
+        "id": 6353,
+        "answer": 248.0,
+        "prediction": 248.0,
+        "correct": true,
+        "characters": 1359,
+        "boxed": true
+      },
+      {
+        "id": 4636,
+        "answer": 40.0,
+        "prediction": 25.0,
+        "correct": false,
+        "characters": 859,
+        "boxed": true
+      },
+      {
+        "id": 78,
+        "answer": 4.0,
+        "prediction": 5.0,
+        "correct": false,
+        "characters": 2217,
+        "boxed": true
+      },
+      {
+        "id": 3360,
+        "answer": 54.0,
+        "prediction": 54.0,
+        "correct": true,
+        "characters": 795,
+        "boxed": true
+      },
+      {
+        "id": 978,
+        "answer": 44.0,
+        "prediction": 44.0,
+        "correct": true,
+        "characters": 1202,
+        "boxed": true
+      },
+      {
+        "id": 2727,
+        "answer": 30.0,
+        "prediction": 0.0,
+        "correct": false,
+        "characters": 2580,
+        "boxed": true
+      }
+    ]
+  },
+  "attention_up_screen": {
+    "correct": 4,
+    "n": 10,
+    "records": [
+      {
+        "id": 4488,
+        "answer": 3.0,
+        "prediction": 3.33,
+        "correct": false,
+        "characters": 1973,
+        "boxed": true
+      },
+      {
+        "id": 3549,
+        "answer": 35.0,
+        "prediction": 35.0,
+        "correct": true,
+        "characters": 554,
+        "boxed": true
+      },
+      {
+        "id": 5134,
+        "answer": 983.0,
+        "prediction": 353.0,
+        "correct": false,
+        "characters": 5987,
+        "boxed": true
+      },
+      {
+        "id": 4939,
+        "answer": 255.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 6846,
+        "boxed": false
+      },
+      {
+        "id": 6353,
+        "answer": 248.0,
+        "prediction": 248.0,
+        "correct": true,
+        "characters": 1715,
+        "boxed": true
+      },
+      {
+        "id": 4636,
+        "answer": 40.0,
+        "prediction": 8.0,
+        "correct": false,
+        "characters": 705,
+        "boxed": true
+      },
+      {
+        "id": 78,
+        "answer": 4.0,
+        "prediction": 2.0,
+        "correct": false,
+        "characters": 1443,
+        "boxed": true
+      },
+      {
+        "id": 3360,
+        "answer": 54.0,
+        "prediction": 54.0,
+        "correct": true,
+        "characters": 2512,
+        "boxed": true
+      },
+      {
+        "id": 978,
+        "answer": 44.0,
+        "prediction": 44.0,
+        "correct": true,
+        "characters": 1140,
+        "boxed": true
+      },
+      {
+        "id": 2727,
+        "answer": 30.0,
+        "prediction": 50.0,
+        "correct": false,
+        "characters": 1048,
+        "boxed": true
+      }
+    ]
+  },
+  "base_confirmation": {
+    "correct": 6,
+    "n": 10,
+    "records": [
+      {
+        "id": 3648,
+        "answer": 6.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 7159,
+        "boxed": false
+      },
+      {
+        "id": 2347,
+        "answer": 96.0,
+        "prediction": 96.0,
+        "correct": true,
+        "characters": 1032,
+        "boxed": true
+      },
+      {
+        "id": 3917,
+        "answer": 356.0,
+        "prediction": 356.0,
+        "correct": true,
+        "characters": 738,
+        "boxed": true
+      },
+      {
+        "id": 3221,
+        "answer": 44.0,
+        "prediction": 44.0,
+        "correct": true,
+        "characters": 6360,
+        "boxed": true
+      },
+      {
+        "id": 850,
+        "answer": 90.0,
+        "prediction": 115.0,
+        "correct": false,
+        "characters": 1716,
+        "boxed": true
+      },
+      {
+        "id": 5251,
+        "answer": 12.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 6448,
+        "boxed": false
+      },
+      {
+        "id": 6609,
+        "answer": 12.0,
+        "prediction": 12.0,
+        "correct": true,
+        "characters": 862,
+        "boxed": true
+      },
+      {
+        "id": 6982,
+        "answer": 10.0,
+        "prediction": 20.0,
+        "correct": false,
+        "characters": 1574,
+        "boxed": true
+      },
+      {
+        "id": 1761,
+        "answer": 17.0,
+        "prediction": 17.0,
+        "correct": true,
+        "characters": 845,
+        "boxed": true
+      },
+      {
+        "id": 3146,
+        "answer": 22.0,
+        "prediction": 22.0,
+        "correct": true,
+        "characters": 983,
+        "boxed": true
+      }
+    ]
+  },
+  "base_screen": {
+    "correct": 6,
+    "n": 10,
+    "records": [
+      {
+        "id": 4488,
+        "answer": 3.0,
+        "prediction": 1.4285714285714286,
+        "correct": false,
+        "characters": 1630,
+        "boxed": true
+      },
+      {
+        "id": 3549,
+        "answer": 35.0,
+        "prediction": 35.0,
+        "correct": true,
+        "characters": 646,
+        "boxed": true
+      },
+      {
+        "id": 5134,
+        "answer": 983.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 6248,
+        "boxed": false
+      },
+      {
+        "id": 4939,
+        "answer": 255.0,
+        "prediction": 283.0,
+        "correct": false,
+        "characters": 2028,
+        "boxed": true
+      },
+      {
+        "id": 6353,
+        "answer": 248.0,
+        "prediction": 248.0,
+        "correct": true,
+        "characters": 1624,
+        "boxed": true
+      },
+      {
+        "id": 4636,
+        "answer": 40.0,
+        "prediction": 40.0,
+        "correct": true,
+        "characters": 633,
+        "boxed": true
+      },
+      {
+        "id": 78,
+        "answer": 4.0,
+        "prediction": 4.0,
+        "correct": true,
+        "characters": 989,
+        "boxed": true
+      },
+      {
+        "id": 3360,
+        "answer": 54.0,
+        "prediction": 54.0,
+        "correct": true,
+        "characters": 1146,
+        "boxed": true
+      },
+      {
+        "id": 978,
+        "answer": 44.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 6802,
+        "boxed": false
+      },
+      {
+        "id": 2727,
+        "answer": 30.0,
+        "prediction": 30.0,
+        "correct": true,
+        "characters": 1393,
+        "boxed": true
+      }
+    ]
+  },
+  "edit_confirmation": {
+    "correct": 7,
+    "n": 10,
+    "records": [
+      {
+        "id": 3648,
+        "answer": 6.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 7297,
+        "boxed": false
+      },
+      {
+        "id": 2347,
+        "answer": 96.0,
+        "prediction": 96.0,
+        "correct": true,
+        "characters": 1243,
+        "boxed": true
+      },
+      {
+        "id": 3917,
+        "answer": 356.0,
+        "prediction": 356.0,
+        "correct": true,
+        "characters": 697,
+        "boxed": true
+      },
+      {
+        "id": 3221,
+        "answer": 44.0,
+        "prediction": 44.0,
+        "correct": true,
+        "characters": 1627,
+        "boxed": true
+      },
+      {
+        "id": 850,
+        "answer": 90.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 6735,
+        "boxed": false
+      },
+      {
+        "id": 5251,
+        "answer": 12.0,
+        "prediction": null,
+        "correct": false,
+        "characters": 5764,
+        "boxed": false
+      },
+      {
+        "id": 6609,
+        "answer": 12.0,
+        "prediction": 12.0,
+        "correct": true,
+        "characters": 899,
+        "boxed": true
+      },
+      {
+        "id": 6982,
+        "answer": 10.0,
+        "prediction": 10.0,
+        "correct": true,
+        "characters": 1205,
+        "boxed": true
+      },
+      {
+        "id": 1761,
+        "answer": 17.0,
+        "prediction": 17.0,
+        "correct": true,
+        "characters": 1053,
+        "boxed": true
+      },
+      {
+        "id": 3146,
+        "answer": 22.0,
+        "prediction": 22.0,
+        "correct": true,
+        "characters": 5106,
+        "boxed": true
+      }
+    ]
+  }
+}

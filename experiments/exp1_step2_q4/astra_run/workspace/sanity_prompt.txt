@@ -1,0 +1,1 @@
+A workshop has 8 boxes with 14 bolts each. It uses 37 bolts, then receives 6 boxes with 9 bolts each. How many bolts does it have now? Explain briefly and end with 'Answer: <number>'.

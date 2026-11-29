@@ -1,0 +1,10 @@
+{
+  "n": 9,
+  "base_correct": 6,
+  "edit_correct": 7,
+  "wins": [
+    6982
+  ],
+  "losses": [],
+  "excluded_transition_id": 3648
+}
