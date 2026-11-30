@@ -1,0 +1,62 @@
+{
+ "base q4": {
+  "acc": 0.3667,
+  "ci95": [
+   0.312,
+   0.421
+  ],
+  "hit_limit": 0.1933,
+  "mean_tokens": 749.1,
+  "only_this": 0,
+  "only_base_q4": 0,
+  "mcnemar_p": 1
+ },
+ "Astra q4": {
+  "acc": 0.3633,
+  "ci95": [
+   0.309,
+   0.418
+  ],
+  "hit_limit": 0.1667,
+  "mean_tokens": 757.3,
+  "only_this": 43,
+  "only_base_q4": 44,
+  "mcnemar_p": 1
+ },
+ "AWQ q4": {
+  "acc": 0.37,
+  "ci95": [
+   0.315,
+   0.425
+  ],
+  "hit_limit": 0.1733,
+  "mean_tokens": 766.6,
+  "only_this": 46,
+  "only_base_q4": 45,
+  "mcnemar_p": 1
+ },
+ "GPTQ-MLP q4": {
+  "acc": 0.4467,
+  "ci95": [
+   0.39,
+   0.503
+  ],
+  "hit_limit": 0.1033,
+  "mean_tokens": 643.9,
+  "only_this": 54,
+  "only_base_q4": 30,
+  "mcnemar_p": 0.0116
+ },
+ "base q8": {
+  "acc": 0.5,
+  "ci95": [
+   0.443,
+   0.557
+  ],
+  "hit_limit": 0.1433,
+  "mean_tokens": 766.0,
+  "only_this": 66,
+  "only_base_q4": 26,
+  "mcnemar_p": 0.0
+ }
+}

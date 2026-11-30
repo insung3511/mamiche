@@ -1,0 +1,32 @@
+{
+ "condition": "base_q4_nothink_2048_gptqmlp_n300",
+ "think_budget": 0,
+ "adapter": null,
+ "variant": "base",
+ "bits": 4,
+ "thinking": false,
+ "max_tokens": 2048,
+ "n": 300,
+ "acc_at_budget": {
+  "1024": 0.4233,
+  "2048": 0.4467
+ },
+ "finished_within": {
+  "1024": 0.84,
+  "2048": 0.8967
+ },
+ "acc": 0.4467,
+ "hit_limit": 0.1033,
+ "no_answer": 0.0967,
+ "mean_tokens": 643.9,
+ "seconds": 1176,
+ "tok_per_s": 164.3,
+ "peak_mem_gb": 1.83,
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5
+ },
+ "seed": 0
+}

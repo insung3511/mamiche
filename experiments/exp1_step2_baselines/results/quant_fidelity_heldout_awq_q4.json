@@ -1,0 +1,6 @@
+{
+ "method": "awq",
+ "mean_kl": 0.068474,
+ "top1_agree": 0.92153,
+ "tokens": 20376
+}

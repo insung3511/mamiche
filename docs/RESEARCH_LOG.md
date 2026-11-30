@@ -131,3 +131,15 @@ With 15 fidelity calls and 112k tokens, Astra estimated MLP activation statistic
 - The edit slightly hurts 8-bit (KL 0.0012 → 0.0030): it is a 4-bit-specific edit.
 
 Results: [Step 2-q4](../experiments/exp1_step2_q4/RESULTS.md).
+
+### 19:00–20:30 Baselines: AWQ and GPTQ (MLX built-in)
+
+Same 4-bit, group 64 setting, with in-domain calibration data. Held-out KL: original 0.157, Astra 0.122, GPTQ (MLP only) 0.0996, AWQ 0.068. MLX's full-model GPTQ broke Qwen3.5 (linear-attention layers), and AWQ needed a mask patch.
+
+---
+
+## 2026-11-30
+
+### Baselines on 300 GSM8K problems
+
+Original 4-bit 36.7%, Astra 36.3%, AWQ 37.0%, **GPTQ-MLP 44.7% (p = 0.012)**, original 8-bit 50.0%. KL on teacher-forced texts did not predict accuracy: AWQ had the lowest KL but no gain. Results: [Step 2 baselines](../experiments/exp1_step2_baselines/RESULTS.md).
