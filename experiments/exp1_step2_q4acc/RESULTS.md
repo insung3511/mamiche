@@ -1,6 +1,6 @@
 # Experiment 1 Step 2-q4acc: Astra edits for 4-bit *accuracy* (data-free), scored by practice accuracy
 
-- Dates: 2026-11-30 20:50 – 2026-12-01 (KST), MacBook Pro M1 16GB
+- Dates: 2026-11-30 20:51 – 2026-12-01 (KST), MacBook Pro M1 16GB
 - Programmer: `gpt-6-astra` (Codex CLI 0.172.0, minimal harness). The run stopped at 44 minutes on a ChatGPT usage limit and was resumed in the same Codex session after a reset (`programmer.py --resume`).
 - Task: [`prompt.md`](astra_run/prompt.md). Maximize 4-bit GSM8K accuracy (thinking off, ≤2,048 tokens), no data, no gradients, any `*proj.weight`. The prompt included the Step 2 baseline results and the lesson that teacher-forced KL does not predict accuracy.
 - New tool: `forward.py --accuracy`: aggregate accuracy on 100 fixed GSM8K **train** problems (unedited 4-bit: 41%), about 7 minutes per call, budget 8. Also KL (budget 50) and generation (budget 20).

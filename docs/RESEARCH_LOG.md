@@ -144,7 +144,7 @@ Same 4-bit, group 64 setting, with in-domain calibration data. Held-out KL: orig
 
 Original 4-bit 36.7%, Astra 36.3%, AWQ 37.0%, **GPTQ-MLP 44.7% (p = 0.012)**, original 8-bit 50.0%. KL on teacher-forced texts did not predict accuracy: AWQ had the lowest KL but no gain. Results: [Step 2 baselines](../experiments/exp1_step2_baselines/RESULTS.md).
 
-### 20:50–22:55 Step 2-q4acc: Astra scored by practice accuracy
+### 20:51–22:26 Step 2-q4acc: Astra scored by practice accuracy
 
 New tool: `forward.py --accuracy` (100 GSM8K train problems per call, ~7 min, budget 8). The run stopped at 44 minutes on a ChatGPT usage limit and was resumed in the same Codex session after a reset. Eight candidates, including analytic (data-free) imitations of GPTQ; the final pick was "every MLP `down_proj` × 0.95" (47% on practice vs 41%).
 
