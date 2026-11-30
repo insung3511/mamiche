@@ -1,0 +1,187 @@
+{
+  "args": {
+    "output": "candidate2.safetensors",
+    "fit": false,
+    "compensate": false,
+    "ridge": 0.05,
+    "correlation": 1.0,
+    "mean_factor": 1.0,
+    "prior": null,
+    "prior_strength": 0.5,
+    "input_gptq": false,
+    "fit_down": false
+  },
+  "stats": [
+    {
+      "layer": 0,
+      "seconds": 6.4,
+      "target_change": 0.0,
+      "before_proxy": 0.010451706126332283,
+      "after_proxy": 0.010306872427463531
+    },
+    {
+      "layer": 1,
+      "seconds": 5.57,
+      "target_change": 0.0,
+      "before_proxy": 0.01768246293067932,
+      "after_proxy": 0.017433233559131622
+    },
+    {
+      "layer": 2,
+      "seconds": 5.57,
+      "target_change": 0.0,
+      "before_proxy": 0.03165532648563385,
+      "after_proxy": 0.0307175163179636
+    },
+    {
+      "layer": 3,
+      "seconds": 4.58,
+      "target_change": 0.0,
+      "before_proxy": 0.027684930711984634,
+      "after_proxy": 0.026927758008241653
+    },
+    {
+      "layer": 4,
+      "seconds": 5.48,
+      "target_change": 0.0,
+      "before_proxy": 0.02527216263115406,
+      "after_proxy": 0.02465933933854103
+    },
+    {
+      "layer": 5,
+      "seconds": 6.15,
+      "target_change": 0.0,
+      "before_proxy": 0.021937094628810883,
+      "after_proxy": 0.021454710513353348
+    },
+    {
+      "layer": 6,
+      "seconds": 5.38,
+      "target_change": 0.0,
+      "before_proxy": 0.01748337596654892,
+      "after_proxy": 0.016960447654128075
+    },
+    {
+      "layer": 7,
+      "seconds": 8.37,
+      "target_change": 0.0,
+      "before_proxy": 0.013858676888048649,
+      "after_proxy": 0.013428540900349617
+    },
+    {
+      "layer": 8,
+      "seconds": 4.07,
+      "target_change": 0.0,
+      "before_proxy": 0.010560691356658936,
+      "after_proxy": 0.010242564603686333
+    },
+    {
+      "layer": 9,
+      "seconds": 4.46,
+      "target_change": 0.0,
+      "before_proxy": 0.008910983800888062,
+      "after_proxy": 0.008604598231613636
+    },
+    {
+      "layer": 10,
+      "seconds": 4.84,
+      "target_change": 0.0,
+      "before_proxy": 0.007882061414420605,
+      "after_proxy": 0.007560743018984795
+    },
+    {
+      "layer": 11,
+      "seconds": 4.72,
+      "target_change": 0.0,
+      "before_proxy": 0.008962150663137436,
+      "after_proxy": 0.008669541217386723
+    },
+    {
+      "layer": 12,
+      "seconds": 5.21,
+      "target_change": 0.0,
+      "before_proxy": 0.010613630525767803,
+      "after_proxy": 0.010256749577820301
+    },
+    {
+      "layer": 13,
+      "seconds": 5.13,
+      "target_change": 0.0,
+      "before_proxy": 0.01265745796263218,
+      "after_proxy": 0.012207490392029285
+    },
+    {
+      "layer": 14,
+      "seconds": 3.32,
+      "target_change": 0.0,
+      "before_proxy": 0.01848636567592621,
+      "after_proxy": 0.017330829054117203
+    },
+    {
+      "layer": 15,
+      "seconds": 4.01,
+      "target_change": 0.0,
+      "before_proxy": 0.031876783818006516,
+      "after_proxy": 0.03053242340683937
+    },
+    {
+      "layer": 16,
+      "seconds": 3.77,
+      "target_change": 0.0,
+      "before_proxy": 0.045624665915966034,
+      "after_proxy": 0.04356762766838074
+    },
+    {
+      "layer": 17,
+      "seconds": 3.71,
+      "target_change": 0.0,
+      "before_proxy": 0.06699301302433014,
+      "after_proxy": 0.06399843096733093
+    },
+    {
+      "layer": 18,
+      "seconds": 3.63,
+      "target_change": 0.0,
+      "before_proxy": 0.09256446361541748,
+      "after_proxy": 0.0879281759262085
+    },
+    {
+      "layer": 19,
+      "seconds": 3.65,
+      "target_change": 0.0,
+      "before_proxy": 0.08434930443763733,
+      "after_proxy": 0.08067823946475983
+    },
+    {
+      "layer": 20,
+      "seconds": 3.75,
+      "target_change": 0.0,
+      "before_proxy": 0.09624353051185608,
+      "after_proxy": 0.09222675859928131
+    },
+    {
+      "layer": 21,
+      "seconds": 3.81,
+      "target_change": 0.0,
+      "before_proxy": 0.11569491028785706,
+      "after_proxy": 0.11020403355360031
+    },
+    {
+      "layer": 22,
+      "seconds": 3.61,
+      "target_change": 0.0,
+      "before_proxy": 0.12524127960205078,
+      "after_proxy": 0.11755222082138062
+    },
+    {
+      "layer": 23,
+      "seconds": 3.8,
+      "target_change": 0.0,
+      "before_proxy": 0.12090322375297546,
+      "after_proxy": 0.11086951941251755
+    }
+  ],
+  "tensors": 24,
+  "weights": 88080384,
+  "changed": 84215154
+}

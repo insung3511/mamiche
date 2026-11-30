@@ -36,11 +36,28 @@ p.add_argument("--no-think", action="store_true")
 p.add_argument("--status", action="store_true")
 p.add_argument("--fidelity", action="store_true",
                help="no generation: mean KL(bf16 base || this model) + top-1 agreement on fixed texts")
+p.add_argument("--accuracy", action="store_true",
+               help="practice accuracy on 100 fixed GSM8K train problems (no-think, 2k tokens); ~6-8 min")
+p.add_argument("--no-wait", action="store_true", help="submit and print a request id; fetch later with --result")
+p.add_argument("--result", help="request id from --no-wait; prints the answer or PENDING")
 p.add_argument("--timeout", type=int, default=3600)
 a = p.parse_args()
 
+if a.result:
+    rp = Q / f"{a.result}.resp.json"
+    if not rp.exists():
+        print("PENDING")
+        sys.exit(0)
+    resp = json.loads(rp.read_text())
+    rp.unlink()
+    print(json.dumps({k: v for k, v in resp.items() if k != "outputs"} | (
+        {"outputs": resp["outputs"]} if "outputs" in resp else {}), ensure_ascii=False))
+    sys.exit(0)
 if a.status:
     req = {"status": True}
+elif a.accuracy:
+    req = dict(accuracy=True, variant=a.variant, bits=a.bits,
+               weights=str(Path(a.weights).resolve()) if a.weights else None)
 elif a.fidelity:
     req = dict(fidelity=True, variant=a.variant, bits=a.bits,
                weights=str(Path(a.weights).resolve()) if a.weights else None)
@@ -57,6 +74,9 @@ tmp.write_text(json.dumps(req))
 os.replace(tmp, Q / f"{rid}.req.json")
 
 resp_path = Q / f"{rid}.resp.json"
+if a.no_wait:
+    print(json.dumps({"request_id": rid}))
+    sys.exit(0)
 t0 = time.time()
 while not resp_path.exists():
     if time.time() - t0 > a.timeout:
@@ -68,6 +88,8 @@ if "error" in resp:
     sys.exit(resp["error"])
 if "fidelity" in resp:
     print(json.dumps(resp["fidelity"]))
+if "accuracy" in resp:
+    print(json.dumps(resp["accuracy"]))
 for item in resp.get("outputs", []):
     print(json.dumps(item, ensure_ascii=False))
 print(json.dumps(resp["budget"]), file=sys.stderr)

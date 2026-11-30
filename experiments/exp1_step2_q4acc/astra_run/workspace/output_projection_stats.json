@@ -1,0 +1,290 @@
+[
+  {
+    "name": "model.language_model.layers.0.linear_attn.out_proj.weight",
+    "relative_mse": 0.00869306642562151,
+    "q_energy_ratio": 1.0097969770431519,
+    "isotropic_optimal_gain": 0.9908446669578552
+  },
+  {
+    "name": "model.language_model.layers.0.mlp.down_proj.weight",
+    "relative_mse": 0.008276454173028469,
+    "q_energy_ratio": 1.0092504024505615,
+    "isotropic_optimal_gain": 0.9913169145584106
+  },
+  {
+    "name": "model.language_model.layers.1.linear_attn.out_proj.weight",
+    "relative_mse": 0.008463901467621326,
+    "q_energy_ratio": 1.0094760656356812,
+    "isotropic_optimal_gain": 0.9911141991615295
+  },
+  {
+    "name": "model.language_model.layers.1.mlp.down_proj.weight",
+    "relative_mse": 0.008365239948034286,
+    "q_energy_ratio": 1.009597897529602,
+    "isotropic_optimal_gain": 0.9911037683486938
+  },
+  {
+    "name": "model.language_model.layers.10.linear_attn.out_proj.weight",
+    "relative_mse": 0.00848659873008728,
+    "q_energy_ratio": 1.0095021724700928,
+    "isotropic_optimal_gain": 0.9910903573036194
+  },
+  {
+    "name": "model.language_model.layers.10.mlp.down_proj.weight",
+    "relative_mse": 0.008819032460451126,
+    "q_energy_ratio": 1.0098012685775757,
+    "isotropic_optimal_gain": 0.990780234336853
+  },
+  {
+    "name": "model.language_model.layers.11.mlp.down_proj.weight",
+    "relative_mse": 0.008678149431943893,
+    "q_energy_ratio": 1.0097301006317139,
+    "isotropic_optimal_gain": 0.9908846020698547
+  },
+  {
+    "name": "model.language_model.layers.11.self_attn.o_proj.weight",
+    "relative_mse": 0.008823434822261333,
+    "q_energy_ratio": 1.009984016418457,
+    "isotropic_optimal_gain": 0.9906892776489258
+  },
+  {
+    "name": "model.language_model.layers.12.linear_attn.out_proj.weight",
+    "relative_mse": 0.008667274378240108,
+    "q_energy_ratio": 1.0095893144607544,
+    "isotropic_optimal_gain": 0.990958571434021
+  },
+  {
+    "name": "model.language_model.layers.12.mlp.down_proj.weight",
+    "relative_mse": 0.008665019646286964,
+    "q_energy_ratio": 1.0096352100372314,
+    "isotropic_optimal_gain": 0.9909372329711914
+  },
+  {
+    "name": "model.language_model.layers.13.linear_attn.out_proj.weight",
+    "relative_mse": 0.008676438592374325,
+    "q_energy_ratio": 1.0097001791000366,
+    "isotropic_optimal_gain": 0.990899920463562
+  },
+  {
+    "name": "model.language_model.layers.13.mlp.down_proj.weight",
+    "relative_mse": 0.008679418824613094,
+    "q_energy_ratio": 1.0097465515136719,
+    "isotropic_optimal_gain": 0.9908759593963623
+  },
+  {
+    "name": "model.language_model.layers.14.linear_attn.out_proj.weight",
+    "relative_mse": 0.009077000431716442,
+    "q_energy_ratio": 1.009920597076416,
+    "isotropic_optimal_gain": 0.9905945658683777
+  },
+  {
+    "name": "model.language_model.layers.14.mlp.down_proj.weight",
+    "relative_mse": 0.009236663579940796,
+    "q_energy_ratio": 1.0102026462554932,
+    "isotropic_optimal_gain": 0.9903784990310669
+  },
+  {
+    "name": "model.language_model.layers.15.mlp.down_proj.weight",
+    "relative_mse": 0.009041350334882736,
+    "q_energy_ratio": 1.0102583169937134,
+    "isotropic_optimal_gain": 0.9904482960700989
+  },
+  {
+    "name": "model.language_model.layers.15.self_attn.o_proj.weight",
+    "relative_mse": 0.00939079187810421,
+    "q_energy_ratio": 1.0105887651443481,
+    "isotropic_optimal_gain": 0.9901148080825806
+  },
+  {
+    "name": "model.language_model.layers.16.linear_attn.out_proj.weight",
+    "relative_mse": 0.009411182254552841,
+    "q_energy_ratio": 1.0104154348373413,
+    "isotropic_optimal_gain": 0.9901888966560364
+  },
+  {
+    "name": "model.language_model.layers.16.mlp.down_proj.weight",
+    "relative_mse": 0.008510762825608253,
+    "q_energy_ratio": 1.0095747709274292,
+    "isotropic_optimal_gain": 0.9910430312156677
+  },
+  {
+    "name": "model.language_model.layers.17.linear_attn.out_proj.weight",
+    "relative_mse": 0.00982739683240652,
+    "q_energy_ratio": 1.0106492042541504,
+    "isotropic_optimal_gain": 0.9898695349693298
+  },
+  {
+    "name": "model.language_model.layers.17.mlp.down_proj.weight",
+    "relative_mse": 0.008384807966649532,
+    "q_energy_ratio": 1.009635329246521,
+    "isotropic_optimal_gain": 0.9910759329795837
+  },
+  {
+    "name": "model.language_model.layers.18.linear_attn.out_proj.weight",
+    "relative_mse": 0.009746571071445942,
+    "q_energy_ratio": 1.0109343528747559,
+    "isotropic_optimal_gain": 0.9897714257240295
+  },
+  {
+    "name": "model.language_model.layers.18.mlp.down_proj.weight",
+    "relative_mse": 0.008341360837221146,
+    "q_energy_ratio": 1.009467363357544,
+    "isotropic_optimal_gain": 0.9911791086196899
+  },
+  {
+    "name": "model.language_model.layers.19.mlp.down_proj.weight",
+    "relative_mse": 0.008352028205990791,
+    "q_energy_ratio": 1.0095598697662354,
+    "isotropic_optimal_gain": 0.9911288619041443
+  },
+  {
+    "name": "model.language_model.layers.19.self_attn.o_proj.weight",
+    "relative_mse": 0.009009186178445816,
+    "q_energy_ratio": 1.010026454925537,
+    "isotropic_optimal_gain": 0.9905767440795898
+  },
+  {
+    "name": "model.language_model.layers.2.linear_attn.out_proj.weight",
+    "relative_mse": 0.00863180123269558,
+    "q_energy_ratio": 1.0098944902420044,
+    "isotropic_optimal_gain": 0.9908276200294495
+  },
+  {
+    "name": "model.language_model.layers.2.mlp.down_proj.weight",
+    "relative_mse": 0.008291464298963547,
+    "q_energy_ratio": 1.0093226432800293,
+    "isotropic_optimal_gain": 0.9912742972373962
+  },
+  {
+    "name": "model.language_model.layers.20.linear_attn.out_proj.weight",
+    "relative_mse": 0.009645489975810051,
+    "q_energy_ratio": 1.0102754831314087,
+    "isotropic_optimal_gain": 0.9901407957077026
+  },
+  {
+    "name": "model.language_model.layers.20.mlp.down_proj.weight",
+    "relative_mse": 0.00825140904635191,
+    "q_energy_ratio": 1.0093481540679932,
+    "isotropic_optimal_gain": 0.9912817478179932
+  },
+  {
+    "name": "model.language_model.layers.21.linear_attn.out_proj.weight",
+    "relative_mse": 0.00927116721868515,
+    "q_energy_ratio": 1.0102754831314087,
+    "isotropic_optimal_gain": 0.9903261065483093
+  },
+  {
+    "name": "model.language_model.layers.21.mlp.down_proj.weight",
+    "relative_mse": 0.008372407406568527,
+    "q_energy_ratio": 1.0094337463378906,
+    "isotropic_optimal_gain": 0.9911801218986511
+  },
+  {
+    "name": "model.language_model.layers.22.linear_attn.out_proj.weight",
+    "relative_mse": 0.009387604892253876,
+    "q_energy_ratio": 1.0104440450668335,
+    "isotropic_optimal_gain": 0.9901866912841797
+  },
+  {
+    "name": "model.language_model.layers.22.mlp.down_proj.weight",
+    "relative_mse": 0.008495357818901539,
+    "q_energy_ratio": 1.0094815492630005,
+    "isotropic_optimal_gain": 0.9910960793495178
+  },
+  {
+    "name": "model.language_model.layers.23.mlp.down_proj.weight",
+    "relative_mse": 0.009102742187678814,
+    "q_energy_ratio": 1.01016366481781,
+    "isotropic_optimal_gain": 0.9904636740684509
+  },
+  {
+    "name": "model.language_model.layers.23.self_attn.o_proj.weight",
+    "relative_mse": 0.011435271240770817,
+    "q_energy_ratio": 1.01241135597229,
+    "isotropic_optimal_gain": 0.9882228374481201
+  },
+  {
+    "name": "model.language_model.layers.3.mlp.down_proj.weight",
+    "relative_mse": 0.008281179703772068,
+    "q_energy_ratio": 1.0094467401504517,
+    "isotropic_optimal_gain": 0.9912191033363342
+  },
+  {
+    "name": "model.language_model.layers.3.self_attn.o_proj.weight",
+    "relative_mse": 0.009145951829850674,
+    "q_energy_ratio": 1.0100207328796387,
+    "isotropic_optimal_gain": 0.9905117154121399
+  },
+  {
+    "name": "model.language_model.layers.4.linear_attn.out_proj.weight",
+    "relative_mse": 0.008917287923395634,
+    "q_energy_ratio": 1.0099278688430786,
+    "isotropic_optimal_gain": 0.9906700253486633
+  },
+  {
+    "name": "model.language_model.layers.4.mlp.down_proj.weight",
+    "relative_mse": 0.008452367968857288,
+    "q_energy_ratio": 1.0094510316848755,
+    "isotropic_optimal_gain": 0.9911321401596069
+  },
+  {
+    "name": "model.language_model.layers.5.linear_attn.out_proj.weight",
+    "relative_mse": 0.008795042522251606,
+    "q_energy_ratio": 1.0097625255584717,
+    "isotropic_optimal_gain": 0.9908110499382019
+  },
+  {
+    "name": "model.language_model.layers.5.mlp.down_proj.weight",
+    "relative_mse": 0.008425620384514332,
+    "q_energy_ratio": 1.0092681646347046,
+    "isotropic_optimal_gain": 0.9912344217300415
+  },
+  {
+    "name": "model.language_model.layers.6.linear_attn.out_proj.weight",
+    "relative_mse": 0.008626819588243961,
+    "q_energy_ratio": 1.0094842910766602,
+    "isotropic_optimal_gain": 0.9910294413566589
+  },
+  {
+    "name": "model.language_model.layers.6.mlp.down_proj.weight",
+    "relative_mse": 0.008634932339191437,
+    "q_energy_ratio": 1.0096707344055176,
+    "isotropic_optimal_gain": 0.9909348487854004
+  },
+  {
+    "name": "model.language_model.layers.7.mlp.down_proj.weight",
+    "relative_mse": 0.008532892912626266,
+    "q_energy_ratio": 1.009625792503357,
+    "isotropic_optimal_gain": 0.9910073280334473
+  },
+  {
+    "name": "model.language_model.layers.7.self_attn.o_proj.weight",
+    "relative_mse": 0.008711647242307663,
+    "q_energy_ratio": 1.00979745388031,
+    "isotropic_optimal_gain": 0.9908351302146912
+  },
+  {
+    "name": "model.language_model.layers.8.linear_attn.out_proj.weight",
+    "relative_mse": 0.00859858375042677,
+    "q_energy_ratio": 1.009759545326233,
+    "isotropic_optimal_gain": 0.9909096956253052
+  },
+  {
+    "name": "model.language_model.layers.8.mlp.down_proj.weight",
+    "relative_mse": 0.008564302697777748,
+    "q_energy_ratio": 1.0097261667251587,
+    "isotropic_optimal_gain": 0.9909428358078003
+  },
+  {
+    "name": "model.language_model.layers.9.linear_attn.out_proj.weight",
+    "relative_mse": 0.008421671576797962,
+    "q_energy_ratio": 1.0094588994979858,
+    "isotropic_optimal_gain": 0.991143524646759
+  },
+  {
+    "name": "model.language_model.layers.9.mlp.down_proj.weight",
+    "relative_mse": 0.008761444129049778,
+    "q_energy_ratio": 1.009779691696167,
+    "isotropic_optimal_gain": 0.9908193349838257
+  }
+]

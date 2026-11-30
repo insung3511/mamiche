@@ -1,0 +1,1 @@
+{"args": {"source": "base.safetensors", "output": "candidate.safetensors", "attention_fit": false, "mlp_scale": 1.0, "attn_scale": 1.0, "linear_attn_scale": 0.9, "start_layer": 0, "end_layer": 24, "only_down": false}, "tensors": 18, "weights": 37748736, "changed": 37748736}

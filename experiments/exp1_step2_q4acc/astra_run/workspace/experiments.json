@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "description": "Analytical cross-moment MLP compensation and correlated down rounding; gate/up grid LS",
+    "build": "experiment.py --fit --compensate --output candidate.safetensors",
+    "accuracy_request": "1796040024.591_04daed3d",
+    "fidelity_request": "1796040024.669_500e74b3",
+    "sha256": "38157bd45d29c6019a019a65c83dc86bc137d99f90b4c8fb3fda377d4f220eac",
+    "accuracy": {
+      "accuracy": 0.36,
+      "hit_limit": 0.19,
+      "mean_tokens": 786.31,
+      "n": 100
+    },
+    "fidelity": {
+      "mean_kl": 0.18345370987357165,
+      "top1_agree": 0.8784184814865543,
+      "tokens": 21903
+    }
+  },
+  {
+    "id": 2,
+    "description": "Candidate 1 plus grid LS for all 42 permitted attention projection tensors",
+    "build": "variant.py --source candidate.safetensors --output candidate2.safetensors --attention-fit",
+    "accuracy_request": "1796040200.056_e33ac9fd",
+    "sha256": "ae816ec769025681adf4a16c135f398af5f95e9bdbf590cd6b4b117259dbceac",
+    "accuracy": {
+      "accuracy": 0.34,
+      "hit_limit": 0.14,
+      "mean_tokens": 619.3,
+      "n": 100
+    }
+  },
+  {
+    "id": 3,
+    "description": "Centered/capped embedding covariance prior at strength 0.5; GPTQ gate/up; cross-compensated GPTQ down",
+    "build": "experiment.py --fit --compensate --prior embedding_prior.npy --input-gptq --output candidate.safetensors",
+    "fidelity_request": "1796041073.311_071ea32e",
+    "accuracy_request": "1796041073.414_137fdabd",
+    "sha256": "0b98dc55bf1f17dd23b03ac2a171133f5bd9cd97d73f7aada658c88457e12ade",
+    "fidelity": {
+      "mean_kl": 0.17458502342726756,
+      "top1_agree": 0.8810208647217276,
+      "tokens": 21903
+    },
+    "accuracy": {
+      "accuracy": 0.41,
+      "hit_limit": 0.22,
+      "mean_tokens": 801.18,
+      "n": 100
+    }
+  },
+  {
+    "id": 4,
+    "description": "Down-only correlated rounding, original gates/up, no endpoint fitting or cross compensation",
+    "build": "experiment.py --output candidate2.safetensors",
+    "accuracy_request": "1796041309.399_aa0563f9",
+    "sha256": "b2da415e183ca17ccec24330b07c6afa01562a96660dfcaf89e419473d7a00c4",
+    "accuracy": {
+      "accuracy": 0.42,
+      "hit_limit": 0.29,
+      "mean_tokens": 938.83,
+      "n": 100
+    },
+    "fidelity_request": "1796043698.792_8c6bb7f2",
+    "fidelity": {
+      "mean_kl": 0.19473025629315013,
+      "top1_agree": 0.8838058713418253,
+      "tokens": 21903
+    }
+  },
+  {
+    "id": 5,
+    "description": "Original recurrent-attention output projections scaled by 0.9 (18 layers)",
+    "build": "variant.py --source base.safetensors --output candidate.safetensors --linear-attn-scale 0.9",
+    "accuracy_request": "1796041783.038_2b5c91e5",
+    "sha256": "9d403bb5a0fedce3be7616d4df713be84bf1b1eeaa8d38c051f9ea2607eef57f",
+    "accuracy": {
+      "accuracy": 0.37,
+      "hit_limit": 0.24,
+      "mean_tokens": 807.21,
+      "n": 100
+    }
+  },
+  {
+    "id": 6,
+    "description": "Original MLP down projections scaled by 1.05 (all 24 layers)",
+    "build": "variant.py --source base.safetensors --output candidate.safetensors --mlp-scale 1.05",
+    "accuracy_request": "1796043140.174_e8b87f42",
+    "sha256": "b0e74d7fb1721d2364c15a67b6a8cd5b3bd44886eeb21db732a27edc95aaec65",
+    "accuracy": {
+      "accuracy": 0.36,
+      "hit_limit": 0.22,
+      "mean_tokens": 779.53,
+      "n": 100
+    }
+  },
+  {
+    "id": 7,
+    "description": "Down-only correlated rounding with weighted affine-grid fitting; original gates/up; no cross compensation",
+    "build": "experiment.py --fit-down --output candidate.safetensors",
+    "accuracy_request": "1796043930.750_1174a9cd",
+    "sha256": "2edcc2675283234a1eb28d4b75eb3de4f4bc079c1a698b860727561a30a2f845",
+    "accuracy": {
+      "accuracy": 0.31,
+      "hit_limit": 0.22,
+      "mean_tokens": 851.99,
+      "n": 100
+    }
+  },
+  {
+    "id": 8,
+    "description": "Original MLP down projections scaled by 0.95 (all 24 layers)",
+    "build": "variant.py --source base.safetensors --output candidate.safetensors --mlp-scale 0.95",
+    "accuracy_request": "1796044549.366_ea13b54e",
+    "sha256": "767479edd5a1c646f8658a3fcbca5cc217d14532d8bd123975307ca69417d9f8",
+    "accuracy": {
+      "accuracy": 0.47,
+      "hit_limit": 0.16,
+      "mean_tokens": 696.94,
+      "n": 100
+    },
+    "fidelity_request": "1796045004.537_ef523870",
+    "fidelity": {
+      "mean_kl": 0.17299094916598273,
+      "top1_agree": 0.8900607222754874,
+      "tokens": 21903
+    }
+  }
+]

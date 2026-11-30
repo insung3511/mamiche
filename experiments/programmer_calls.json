@@ -122,5 +122,33 @@
   "exit": 0,
   "seconds": 1787,
   "total_tokens": 112342
+ },
+ {
+  "t": 1796042148.481863,
+  "name": "step2_q4acc_r1",
+  "harness": "minimal",
+  "tool_calls": 97,
+  "forward_calls": 7,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [
+   "gpt-6-astra"
+  ],
+  "exit": 1,
+  "seconds": 2636,
+  "total_tokens": 109416
+ },
+ {
+  "t": 1796045187.4088871,
+  "name": "step2_q4acc_r1+resume1796043086",
+  "harness": "minimal",
+  "tool_calls": 64,
+  "forward_calls": 5,
+  "model_requested": "gpt-6-astra",
+  "models_seen": [
+   "gpt-6-astra"
+  ],
+  "exit": 0,
+  "seconds": 2100,
+  "total_tokens": 160955
  }
 ]

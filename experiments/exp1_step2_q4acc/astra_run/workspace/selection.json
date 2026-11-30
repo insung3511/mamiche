@@ -1,0 +1,12 @@
+{
+  "winner": 8,
+  "rule": "Highest observed aggregate accuracy; lower token-limit rate breaks equal-accuracy ties",
+  "baseline_accuracy": 0.41,
+  "selected_accuracy": 0.47,
+  "confidence": "low",
+  "held_out_estimate": 0.39,
+  "subjective_plausible_range": [
+    0.31,
+    0.47
+  ]
+}

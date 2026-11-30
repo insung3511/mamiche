@@ -1,0 +1,25 @@
+{"layer": 0, "seconds": 4.59, "target_change": 0.0, "before_proxy": 0.010451706126332283, "after_proxy": 0.008632199838757515}
+{"layer": 1, "seconds": 4.54, "target_change": 0.0, "before_proxy": 0.01768246293067932, "after_proxy": 0.014608396217226982}
+{"layer": 2, "seconds": 5.18, "target_change": 0.0, "before_proxy": 0.03165532648563385, "after_proxy": 0.025569505989551544}
+{"layer": 3, "seconds": 7.59, "target_change": 0.0, "before_proxy": 0.027684930711984634, "after_proxy": 0.022240586578845978}
+{"layer": 4, "seconds": 8.57, "target_change": 0.0, "before_proxy": 0.02527216263115406, "after_proxy": 0.0203852541744709}
+{"layer": 5, "seconds": 9.38, "target_change": 0.0, "before_proxy": 0.021937094628810883, "after_proxy": 0.01770125702023506}
+{"layer": 6, "seconds": 12.02, "target_change": 0.0, "before_proxy": 0.01748337596654892, "after_proxy": 0.013738220557570457}
+{"layer": 7, "seconds": 8.39, "target_change": 0.0, "before_proxy": 0.013858676888048649, "after_proxy": 0.011051625944674015}
+{"layer": 8, "seconds": 8.68, "target_change": 0.0, "before_proxy": 0.010560691356658936, "after_proxy": 0.008403077721595764}
+{"layer": 9, "seconds": 9.45, "target_change": 0.0, "before_proxy": 0.008910983800888062, "after_proxy": 0.0070424131117761135}
+{"layer": 10, "seconds": 9.29, "target_change": 0.0, "before_proxy": 0.007882061414420605, "after_proxy": 0.006046072579920292}
+{"layer": 11, "seconds": 8.38, "target_change": 0.0, "before_proxy": 0.008962150663137436, "after_proxy": 0.006968933157622814}
+{"layer": 12, "seconds": 9.74, "target_change": 0.0, "before_proxy": 0.010613630525767803, "after_proxy": 0.008149724453687668}
+{"layer": 13, "seconds": 8.33, "target_change": 0.0, "before_proxy": 0.01265745796263218, "after_proxy": 0.009562589228153229}
+{"layer": 14, "seconds": 8.86, "target_change": 0.0, "before_proxy": 0.01848636567592621, "after_proxy": 0.012910032644867897}
+{"layer": 15, "seconds": 7.65, "target_change": 0.0, "before_proxy": 0.031876783818006516, "after_proxy": 0.024065634235739708}
+{"layer": 16, "seconds": 7.56, "target_change": 0.0, "before_proxy": 0.045624665915966034, "after_proxy": 0.03451480716466904}
+{"layer": 17, "seconds": 5.71, "target_change": 0.0, "before_proxy": 0.06699301302433014, "after_proxy": 0.051462166011333466}
+{"layer": 18, "seconds": 4.43, "target_change": 0.0, "before_proxy": 0.09256446361541748, "after_proxy": 0.07134639471769333}
+{"layer": 19, "seconds": 4.19, "target_change": 0.0, "before_proxy": 0.08434930443763733, "after_proxy": 0.06499850004911423}
+{"layer": 20, "seconds": 4.17, "target_change": 0.0, "before_proxy": 0.09624353051185608, "after_proxy": 0.07458736002445221}
+{"layer": 21, "seconds": 4.08, "target_change": 0.0, "before_proxy": 0.11569491028785706, "after_proxy": 0.08908186852931976}
+{"layer": 22, "seconds": 4.1, "target_change": 0.0, "before_proxy": 0.12524127960205078, "after_proxy": 0.09159106016159058}
+{"layer": 23, "seconds": 4.19, "target_change": 0.0, "before_proxy": 0.12090322375297546, "after_proxy": 0.08524315059185028}
+{"args": {"output": "candidate.safetensors", "fit": false, "compensate": false, "ridge": 0.05, "correlation": 1.0, "mean_factor": 1.0, "prior": null, "prior_strength": 0.5, "input_gptq": false, "fit_down": true}, "tensors": 24, "weights": 88080384, "changed": 86626898}

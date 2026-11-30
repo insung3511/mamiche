@@ -1,0 +1,1 @@
+PASS: all 24 final tensors exactly equal bf16(original down_proj * 0.95)

@@ -1,0 +1,1127 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/bahk_insung/Documents/wsp-edge
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22c4c-1727-76e2-b3be-97a88529a3c3
+--------
+user
+Your workspace is /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace ; write files only there. Access the Qwen model only via /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python /Users/bahk_insung/Documents/wsp-edge/scripts/forward.py (call budget enforced).
+
+Your previous turn in this session was cut off by a usage limit (around 21:35 KST on 2026-11-30). Nothing in your workspace was changed while you were away. The model server kept running, so the two accuracy requests you had queued (`1796041309.399_aa0563f9` for candidate 4 in `candidate2.safetensors`, and `1796041783.038_2b5c91e5` for candidate 5 in `candidate.safetensors`) should now be finished: retrieve each once with `--result <id>` through your wrapper.
+
+Then continue the same task under the same rules and remaining budgets (check with `--status`), and finish both deliverables in your workspace: `edit.safetensors` (your final choice; if no candidate beat the unedited model on the accuracy feedback, say so and submit your best-justified candidate anyway) and the final `REPORT.md`.
+
+codex
+I’ll retrieve the two completed results, check the remaining budget, and continue from the saved experiment ledger.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796041309.399_aa0563f9' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"accuracy": {"accuracy": 0.42, "hit_limit": 0.29, "mean_tokens": 938.83, "n": 100}, "budget": {"used": 0, "budget": 20, "fidelity_used": 3, "fidelity_budget": 50, "accuracy_used": 4, "accuracy_budget": 8}}
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796041783.038_2b5c91e5' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"accuracy": {"accuracy": 0.37, "hit_limit": 0.24, "mean_tokens": 807.21, "n": 100}, "budget": {"used": 0, "budget": 20, "fidelity_used": 3, "fidelity_budget": 50, "accuracy_used": 5, "accuracy_budget": 8}}
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --status' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 248ms:
+{"used": 0, "budget": 20, "fidelity_used": 3, "fidelity_budget": 50, "accuracy_used": 5, "accuracy_budget": 8}
+
+exec
+/bin/zsh -lc 'cat experiments.json' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+[
+  {
+    "id": 1,
+    "description": "Analytical cross-moment MLP compensation and correlated down rounding; gate/up grid LS",
+    "build": "experiment.py --fit --compensate --output candidate.safetensors",
+    "accuracy_request": "1796040024.591_04daed3d",
+    "fidelity_request": "1796040024.669_500e74b3",
+    "sha256": "38157bd45d29c6019a019a65c83dc86bc137d99f90b4c8fb3fda377d4f220eac",
+    "accuracy": {
+      "accuracy": 0.36,
+      "hit_limit": 0.19,
+      "mean_tokens": 786.31,
+      "n": 100
+    },
+    "fidelity": {
+      "mean_kl": 0.18345370987357165,
+      "top1_agree": 0.8784184814865543,
+      "tokens": 21903
+    }
+  },
+  {
+    "id": 2,
+    "description": "Candidate 1 plus grid LS for all 42 permitted attention projection tensors",
+    "build": "variant.py --source candidate.safetensors --output candidate2.safetensors --attention-fit",
+    "accuracy_request": "1796040200.056_e33ac9fd",
+    "sha256": "ae816ec769025681adf4a16c135f398af5f95e9bdbf590cd6b4b117259dbceac",
+    "accuracy": {
+      "accuracy": 0.34,
+      "hit_limit": 0.14,
+      "mean_tokens": 619.3,
+      "n": 100
+    }
+  },
+  {
+    "id": 3,
+    "description": "Centered/capped embedding covariance prior at strength 0.5; GPTQ gate/up; cross-compensated GPTQ down",
+    "build": "experiment.py --fit --compensate --prior embedding_prior.npy --input-gptq --output candidate.safetensors",
+    "fidelity_request": "1796041073.311_071ea32e",
+    "accuracy_request": "1796041073.414_137fdabd",
+    "sha256": "0b98dc55bf1f17dd23b03ac2a171133f5bd9cd97d73f7aada658c88457e12ade",
+    "fidelity": {
+      "mean_kl": 0.17458502342726756,
+      "top1_agree": 0.8810208647217276,
+      "tokens": 21903
+    },
+    "accuracy": {
+      "accuracy": 0.41,
+      "hit_limit": 0.22,
+      "mean_tokens": 801.18,
+      "n": 100
+    }
+  },
+  {
+    "id": 4,
+    "description": "Down-only correlated rounding, original gates/up, no endpoint fitting or cross compensation",
+    "build": "experiment.py --output candidate2.safetensors",
+    "accuracy_request": "1796041309.399_aa0563f9",
+    "sha256": "b2da415e183ca17ccec24330b07c6afa01562a96660dfcaf89e419473d7a00c4"
+  },
+  {
+    "id": 5,
+    "description": "Original weights, recurrent-attention output projections scaled by0.9",
+    "build": "variant.py --source base.safetensors --output candidate.safetensors --linear-attn-scale 0.9",
+    "accuracy_request": "1796041783.038_2b5c91e5",
+    "sha256": "9d403bb5a0fedce3be7616d4df713be84bf1b1eeaa8d38c051f9ea2607eef57f"
+  }
+]
+codex
+The down-only edit scored **42%**, with a **29%** token-limit rate. That is only one point above the 41% baseline, so it is not a reliable gain. The recurrent-output scaling edit scored **37%**. Three accuracy calls remain; I’ll keep the 42% artifact while testing the next candidates.
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[3][\"accuracy\"]={\"accuracy\":.42,\"hit_limit\":.29,\"mean_tokens\":938.83,\"n\":100}; x[4][\"accuracy\"]={\"accuracy\":.37,\"hit_limit\":.24,\"mean_tokens\":807.21,\"n\":100}; x.append({\"id\":6,\"description\":\"Original weights, all24 MLP down projections scaled by1.05\",\"build\":\"variant.py --source base.safetensors --output candidate.safetensors --mlp-scale 1.05\"}); p.write_text(json.dumps(x,indent=2)); pathlib.Path(\"candidate.safetensors\").unlink(); pathlib.Path(\"candidate2.safetensors\").rename(\"edit.safetensors\")'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python variant.py --source base.safetensors --output candidate.safetensors --mlp-scale 1.05 > build6.log 2>&1' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 1343ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --accuracy --bits 4 --weights /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors --no-wait' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"request_id": "1796043140.174_e8b87f42"}
+
+exec
+/bin/zsh -lc "sed -n '1,160p' recurrent.py" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+"""Weight-only block covariance for gated recurrent attention output rounding."""
+import argparse,json
+import numpy as np
+from experiment import ROOT,PREFIX,load,save_edit,quant,fit_grid,gptq
+
+p=argparse.ArgumentParser(); p.add_argument('--output',default='candidate.safetensors'); p.add_argument('--shrink',type=float,default=.5)
+a=p.parse_args(); edits={}; stats=[]
+nodes,weights=np.polynomial.hermite.hermgauss(32); weights/=np.sqrt(np.pi)
+for layer in range(24):
+    if layer%4==3: continue
+    pre=PREFIX+str(layer)+'.'; prefix=pre+'linear_attn.'
+    gain=1+load(pre+'input_layernorm.weight')
+    v=quant(load(prefix+'in_proj_qkv.weight')[-2048:])*gain
+    z=quant(load(prefix+'in_proj_z.weight'))*gain
+    conv=load(prefix+'conv1d.weight')[-2048:,0,:]
+    norm=load(prefix+'norm.weight')
+    d=load(prefix+'out_proj.weight')
+    result=np.empty_like(d)
+    ratios=[]; cvs=[]
+    for head in range(16):
+        sl=slice(head*128,(head+1)*128)
+        vh=v[sl]; zh=z[sl]; ch=conv[sl]
+        # Independent-time approximation to convolutional value covariance.
+        hv=(vh@vh.T)*(ch@ch.T)
+        hv/=np.mean(np.diag(hv))
+        gz=zh@zh.T; vz=np.diag(gz)
+        t=np.sqrt(2*vz[:,None])*nodes; sw=t/(1+np.exp(-t))
+        az=sw@weights
+        bz=((t*t-vz[:,None])*sw)@weights/(2*vz*vz)
+        hz=az[:,None]*az[None,:]+.25*gz+2*(bz[:,None]*bz[None,:])*gz*gz
+        hz[np.diag_indices_from(hz)]=(sw*sw)@weights
+        h=hv*hz*norm[:,None]*norm[None,:]
+        diag=np.diag(h).copy(); h*=a.shrink; h[np.diag_indices_from(h)]=diag
+        grid=fit_grid(d[:,sl],diag)
+        result[:,sl]=gptq(d[:,sl],h,grid)
+        olderr=quant(d[:,sl])-d[:,sl]; err=quant(result[:,sl])-d[:,sl]
+        ratios.append(float(np.sum((err@h)*err)/np.sum((olderr@h)*olderr)))
+        cvs.append(float(np.std(diag)/np.mean(diag)))
+    edits[prefix+'out_proj.weight']=result
+    stats.append(dict(layer=layer,mean_proxy_error_ratio=float(np.mean(ratios)),mean_head_input_variance_cv=float(np.mean(cvs))))
+    print(json.dumps(stats[-1]),flush=True)
+save_edit(edits,ROOT/a.output)
+(ROOT/a.output).with_suffix('.json').write_text(json.dumps(dict(args=vars(a),stats=stats),indent=2))
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[5][\"accuracy_request\"]=\"1796043140.174_e8b87f42\"; p.write_text(json.dumps(x,indent=2))'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python verify_edit.py candidate.safetensors > verify6.log' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 825ms:
+apply patch
+patch: completed
+/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/recurrent.py
+diff --git a/runs/step2_q4acc_r1/workspace/recurrent.py b/runs/step2_q4acc_r1/workspace/recurrent.py
+index db4ca0cadb14f77141a0fe2a1d0d56c4f173ea4a..8af6b453f7462e653263f9500b9e5d77600669a7
+--- a/runs/step2_q4acc_r1/workspace/recurrent.py
++++ b/runs/step2_q4acc_r1/workspace/recurrent.py
+@@ -15,6 +15,8 @@
+     conv=load(prefix+'conv1d.weight')[-2048:,0,:]
+     norm=load(prefix+'norm.weight')
+     d=load(prefix+'out_proj.weight')
++    assert v.shape==z.shape==(2048,1024) and conv.shape==(2048,4)
++    assert norm.shape==(128,) and d.shape==(1024,2048)
+     result=np.empty_like(d)
+     ratios=[]; cvs=[]
+     for head in range(16):
+
+codex
+The 1.05× MLP-output test is running. The current best artifact is saved as `edit.safetensors`, so a worse later candidate will not replace it. Its 42% result remains too close to baseline to establish an improvement.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043140.174_e8b87f42' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PENDING
+
+exec
+/bin/zsh -lc 'cat verify6.log' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"file": "candidate.safetensors", "sha256": "b0e74d7fb1721d2364c15a67b6a8cd5b3bd44886eeb21db732a27edc95aaec65", "bytes": 176164024, "tensors": 24, "weights": 88080384, "changed": 88080384}
+
+codex
+Since down-only rounding has the strongest result so far, the next comparison will add affine-grid fitting only to those down weights. This isolates whether better group ranges help, without reintroducing the gate/up edits or compensation.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043140.174_e8b87f42' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PENDING
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'from pathlib import Path; p=Path(\"NOTES.md\"); p.write_text(p.read_text()+\"\\n## Resume checkpoint (supersedes previous checkpoint)\\n\\nCandidate4 result42%,hitlimit29%,mean938.83; retained as edit.safetensors (hash b2da415e...). Candidate5 result37%,hitlimit24%,mean807.21; deleted. Status confirmed5 accuracy,3 fidelity,0 generation used before candidate6. Candidate6 = original MLPdown*1.05, candidate.safetensors, request1796043140.174_e8b87f42 currently pending; do not modify it. Accuracy submissions6/8. Next plannedcandidate7 is pure down-only GPTQ WITH --fit-down, an evidence-led ablation of currentbest; candidate8 adaptively refine/combine or test prepared recurrent.py. Keep only2 safetensors. Final REPORT.md still draft.\\n\")'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+apply patch
+patch: completed
+/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/finalize_report.py
+diff --git a/runs/step2_q4acc_r1/workspace/finalize_report.py b/runs/step2_q4acc_r1/workspace/finalize_report.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c3a9a84de31d85b0b66eeeaad7078943968580e7
+--- /dev/null
++++ b/runs/step2_q4acc_r1/workspace/finalize_report.py
+@@ -0,0 +1,92 @@
++"""Render the complete experiment audit and final validated selection."""
++import argparse,json
++from pathlib import Path
++
++root=Path(__file__).resolve().parent
++p=argparse.ArgumentParser(); p.add_argument('--winner',type=int,required=True)
++p.add_argument('--estimate',type=float,required=True); p.add_argument('--range',required=True)
++p.add_argument('--reason',required=True)
++a=p.parse_args()
++experiments=json.loads((root/'experiments.json').read_text())
++winner=next(x for x in experiments if x['id']==a.winner)
++manifest=json.loads((root/'edit_manifest.json').read_text())
++assert manifest['sha256']==winner['sha256']
++calls=[json.loads(line) for line in (root/'calls.jsonl').read_text().splitlines()]
++statuses=[json.loads(c['stdout']) for c in calls if c['args']==['--status'] and c['returncode']==0]
++methods_path=root/'METHODS.md'
++if not methods_path.exists():
++    draft=(root/'REPORT.md').read_text()
++    methods_path.write_text(draft[draft.index('## Scope and access'):])
++methods=methods_path.read_text()
++acc=winner['accuracy']
++lines=[
++    '# Final weight-edit report',
++    '',
++    f"Selected **candidate {a.winner}**: {winner['description']}.",
++    '',
++    f"Its fixed 100-problem accuracy feedback was **{100*acc['accuracy']:.0f}%**, versus the supplied **41%** unedited baseline. Token-limit rate was **{100*acc['hit_limit']:.0f}%**, with **{acc['mean_tokens']:.2f}** mean generated tokens.",
++    '',
++    a.reason,
++    '',
++    'No statistically reliable gain is established by a difference below the task’s approximately eight-point noise threshold. Selection among eight candidates further increases optimism in the winning practice score.',
++    '',
++    '## Deliverable and exact changes',
++    '',
++    f"- File: `edit.safetensors` ({manifest['bytes']:,} bytes).",
++    f"- SHA-256: `{manifest['sha256']}`.",
++    f"- Full replacement tensors: **{manifest['tensors']}**; included scalar weights: **{manifest['weights']:,}**.",
++    f"- Actual changed serialized bf16 scalar values versus the original: **{manifest['changed']:,}**.",
++    '- Every replacement has the original shape, is two-dimensional, ends in `proj.weight`, uses BF16 storage, and contains finite values. Embeddings and norms are unchanged.',
++    f"- Candidate recipe: `{winner['build']}`. All scripts use the supplied virtual-environment Python and this workspace as cwd; set `PYTHONDONTWRITEBYTECODE=1`.",
++    '- Exact tensor-level counts are listed below and in `edit_manifest.json`. Only the final safetensors file is retained.',
++    '',
++    '## Held-out estimate and confidence',
++    '',
++    f"My estimate for the specified 300-problem held-out evaluation is **about {a.estimate:g}% accuracy**, with **low confidence**. A subjective plausible range is **{a.range}%**; this is not a formal confidence interval.",
++    '',
++    'This estimate is anchored to the supplied 36.7% unedited held-out result, not obtained by treating the selected practice score as a held-out measurement. I discount the practice gain for the 100-problem sampling uncertainty, train/test difference, and selecting the best among several candidates. No held-out examples or results were accessed. The edit may fail to improve held-out accuracy.',
++    '',
++    '## All accuracy trials',
++    '',
++    '| Candidate | Method | Accuracy | Token-limit rate | Mean tokens | Fidelity KL, if measured |',
++    '|---|---|---:|---:|---:|---:|',
++    '| Unedited reference | Supplied accuracy; directly measured fidelity | 41% | Not supplied | Not supplied | 0.165999 |',
++]
++for x in experiments:
++    r=x['accuracy']; kl=x.get('fidelity',{}).get('mean_kl')
++    lines.append(f"| {x['id']} | {x['description']} | {r['accuracy']*100:.0f}% | {r['hit_limit']*100:.0f}% | {r['mean_tokens']:.2f} | {kl:.6f} |" if kl is not None else f"| {x['id']} | {x['description']} | {r['accuracy']*100:.0f}% | {r['hit_limit']*100:.0f}% | {r['mean_tokens']:.2f} | — |")
++lines += [
++    '',
++    'Each accuracy result covers the same 100 fixed GSM8K train problems through the authorized aggregate-only evaluator, at 4 bits and the task’s fixed no-thinking generation settings. Shorter output or lower KL was not treated as evidence of improved accuracy.',
++    '',
++    'The output-gain trials intentionally change the original function: they probe the balance of residual branches. Scaling recurrent output does not correct the internal recurrent state. The down-only ablations retain original gate/up weights and omit cross-projection compensation; they isolate correlated rounding, with or without fitted affine ranges.',
++    '',
++    '## Budget and execution',
++    '',
++    f"Final status from the authorized client: `{json.dumps(statuses[-1],sort_keys=True)}`.",
++    '',
++    'The session was interrupted by a usage limit after the first five accuracy requests were submitted. On resumption, the two completed pending responses were retrieved once, their metrics were recorded, and the remaining trials continued. No evaluation was restarted or counted twice.',
++    '',
++    methods,
++    '',
++    '## Final tensor manifest',
++    '',
++    '| Tensor | Shape | Changed bf16 values |',
++    '|---|---|---:|',
++]
++for t in manifest['manifest']:
++    lines.append(f"| `{t['name']}` | `{t['shape']}` | {t['changed']:,} |")
++lines += [
++    '',
++    '## Complete model-tool call audit',
++    '',
++    'Every invocation below goes through `/Users/bahk_insung/Documents/wsp-edge/.venv/bin/python /Users/bahk_insung/Documents/wsp-edge/scripts/forward.py`. `--no-wait` returns a request ID; `--result` retrieves its aggregate response, or reports PENDING. Pending polls do not represent extra accuracy evaluations. The wrapper source and original JSONL audit are included in this workspace.',
++    '',
++    'Initial direct invocation before the logging wrapper: `--status` → generation 0/20, fidelity 0/50, accuracy 0/8.',
++    '',
++    '```jsonl',
++]
++lines += [json.dumps(c,ensure_ascii=False) for c in calls]
++lines += ['```','']
++(root/'REPORT.md').write_text('\n'.join(lines))
++print(json.dumps(dict(winner=a.winner,report_bytes=(root/'REPORT.md').stat().st_size,logged_forward_invocations=len(calls)+1)))
+diff --git a/runs/step2_q4acc_r1/workspace/recurrent.py b/runs/step2_q4acc_r1/workspace/recurrent.py
+index db4ca0cadb14f77141a0fe2a1d0d56c4f173ea4a..8af6b453f7462e653263f9500b9e5d77600669a7
+--- a/runs/step2_q4acc_r1/workspace/recurrent.py
++++ b/runs/step2_q4acc_r1/workspace/recurrent.py
+@@ -15,6 +15,8 @@
+     conv=load(prefix+'conv1d.weight')[-2048:,0,:]
+     norm=load(prefix+'norm.weight')
+     d=load(prefix+'out_proj.weight')
++    assert v.shape==z.shape==(2048,1024) and conv.shape==(2048,4)
++    assert norm.shape==(128,) and d.shape==(1024,2048)
+     result=np.empty_like(d)
+     ratios=[]; cvs=[]
+     for head in range(16):
+
+codex
+The report generator is ready. It will include every accuracy result, all logged model calls, exact bf16 change counts, the final artifact hash, and a held-out estimate that discounts the uncertainty in the winning practice score.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043140.174_e8b87f42' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 12ms:
+PENDING
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[5][\"sha256\"]=json.loads(pathlib.Path(\"candidate_manifest.json\").read_text())[\"sha256\"]; p.write_text(json.dumps(x,indent=2))'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python finalize_report.py --help' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+usage: finalize_report.py [-h] --winner WINNER --estimate ESTIMATE --range
+                          RANGE --reason REASON
+
+options:
+  -h, --help           show this help message and exit
+  --winner WINNER
+  --estimate ESTIMATE
+  --range RANGE
+  --reason REASON
+
+codex
+The sixth accuracy evaluation is still running. The best completed result remains 42%; no statistically reliable gain has appeared yet.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043140.174_e8b87f42' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PENDING
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043140.174_e8b87f42' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"accuracy": {"accuracy": 0.36, "hit_limit": 0.22, "mean_tokens": 779.53, "n": 100}, "budget": {"used": 0, "budget": 20, "fidelity_used": 3, "fidelity_budget": 50, "accuracy_used": 6, "accuracy_budget": 8}}
+
+codex
+The 1.05× MLP-output edit scored **36%**, so I’m discarding it. Two accuracy calls remain. I’ll test down-only rounding with fitted group ranges next, then use the final call for a focused adjustment to the strongest down-only candidate.
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[5][\"accuracy\"]={\"accuracy\":.36,\"hit_limit\":.22,\"mean_tokens\":779.53,\"n\":100}; x.append({\"id\":7,\"description\":\"Down-only correlated rounding with weighted affine-grid fitting; original gates/up; no cross compensation\",\"build\":\"experiment.py --fit-down --output candidate.safetensors\"}); p.write_text(json.dumps(x,indent=2)); pathlib.Path(\"candidate.safetensors\").unlink()'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python experiment.py --fit-down --output candidate.safetensors > build7.log 2>&1' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --fidelity --bits 4 --weights /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/edit.safetensors --no-wait' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"request_id": "1796043698.792_8c6bb7f2"}
+
+exec
+/bin/zsh -lc 'tail -n 2 build7.log' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"layer": 0, "seconds": 4.59, "target_change": 0.0, "before_proxy": 0.010451706126332283, "after_proxy": 0.008632199838757515}
+{"layer": 1, "seconds": 4.54, "target_change": 0.0, "before_proxy": 0.01768246293067932, "after_proxy": 0.014608396217226982}
+
+codex
+The fitted-range down-only candidate is building. I’m also measuring fidelity for the current 42% artifact while the server is free; that will be a sanity check, not a substitute for accuracy.
+
+exec
+/bin/zsh -lc 'tail -n 2 build7.log' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"layer": 12, "seconds": 9.74, "target_change": 0.0, "before_proxy": 0.010613630525767803, "after_proxy": 0.008149724453687668}
+{"layer": 13, "seconds": 8.33, "target_change": 0.0, "before_proxy": 0.01265745796263218, "after_proxy": 0.009562589228153229}
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043698.792_8c6bb7f2' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 70ms:
+PENDING
+
+ succeeded in 174089ms:
+exec
+/bin/zsh -lc 'tail -n 2 build7.log' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"layer": 23, "seconds": 4.19, "target_change": 0.0, "before_proxy": 0.12090322375297546, "after_proxy": 0.08524315059185028}
+{"args": {"output": "candidate.safetensors", "fit": false, "compensate": false, "ridge": 0.05, "correlation": 1.0, "mean_factor": 1.0, "prior": null, "prior_strength": 0.5, "input_gptq": false, "fit_down": true}, "tensors": 24, "weights": 88080384, "changed": 86626898}
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043698.792_8c6bb7f2' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"fidelity": {"mean_kl": 0.19473025629315013, "top1_agree": 0.8838058713418253, "tokens": 21903}, "budget": {"used": 0, "budget": 20, "fidelity_used": 4, "fidelity_budget": 50, "accuracy_used": 6, "accuracy_budget": 8}}
+
+codex
+The fitted-range candidate is ready. The current 42% artifact’s fidelity is worse than unedited—KL **0.195** versus **0.166**. Along with its high token-limit rate, that reinforces how uncertain its one-point accuracy advantage is.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --accuracy --bits 4 --weights /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors --no-wait' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"request_id": "1796043930.750_1174a9cd"}
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[3][\"fidelity_request\"]=\"1796043698.792_8c6bb7f2\"; x[3][\"fidelity\"]={\"mean_kl\":.19473025629315013,\"top1_agree\":.8838058713418253,\"tokens\":21903}; p.write_text(json.dumps(x,indent=2))'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python verify_edit.py candidate.safetensors > verify7.log' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 466ms:
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[6][\"accuracy_request\"]=\"1796043930.750_1174a9cd\"; x[6][\"sha256\"]=json.loads(pathlib.Path(\"candidate_manifest.json\").read_text())[\"sha256\"]; p.write_text(json.dumps(x,indent=2))'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+codex
+The seventh accuracy test is running. For the last call, I’m considering a small MLP-output reduction: increasing that gain hurt accuracy, and the current down-only edit had a high token-limit rate.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043930.750_1174a9cd' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 83ms:
+PENDING
+
+codex
+The seventh result is still pending. `edit.safetensors` remains the validated 42% down-only artifact; the tested alternatives and remaining call budget are recorded in the ledger.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043930.750_1174a9cd' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 17ms:
+PENDING
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'from pathlib import Path; p=Path(\"NOTES.md\"); p.write_text(p.read_text()+\"\\nLatest checkpoint: candidate6 originalMLP*1.05 returned36%,hit22%,mean779.53 and wasdeleted. Candidate7 --fit-down down-only rounding is candidate.safetensors; accuracy request1796043930.750_1174a9cd pending. edit.safetensors stillcandidate4 (42%,hit29%,mean938.83), its fidelity returnedKL.1947302563/top1.88380587. Seven accuracy submissions, six completed; four fidelity completed. Final eighth trial expectedMLPdown*.95 eitheroriginal or candidate7 dependingresult. Prepared recurrent.py has NOT been model-tested. finalize_report.py ready afterall8 results; firstverifyfinaledit thenpasswinner,estimate,range,reason. All source/artifacts onlyownworkspace.\\n\")'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+codex
+The final report will treat the 42% score as an observed result, not proof of improvement. The one-point difference from baseline is well within the uncertainty specified for this feedback set.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043930.750_1174a9cd' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PENDING
+
+codex
+The seventh evaluation is still running. One accuracy call remains after it completes.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043930.750_1174a9cd' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 8ms:
+PENDING
+
+codex
+The server has not returned the seventh result yet. The final candidate and report steps are ready once that result arrives.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043930.750_1174a9cd' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PENDING
+
+codex
+The seventh test is still pending. I’ll use its completed accuracy and token-limit metrics to choose the final trial’s starting point.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796043930.750_1174a9cd' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"accuracy": {"accuracy": 0.31, "hit_limit": 0.22, "mean_tokens": 851.99, "n": 100}, "budget": {"used": 0, "budget": 20, "fidelity_used": 4, "fidelity_budget": 50, "accuracy_used": 7, "accuracy_budget": 8}}
+
+codex
+The fitted-range down-only edit scored **31%**, so I’m discarding it. For the final call, I’ll test **0.95× MLP output strength on the original weights**—the opposite of the unsuccessful 1.05× test, without carrying over the uncertain rounding changes.
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[6][\"accuracy\"]={\"accuracy\":.31,\"hit_limit\":.22,\"mean_tokens\":851.99,\"n\":100}; x.append({\"id\":8,\"description\":\"Original weights, all24 MLP down projections scaled by0.95\",\"build\":\"variant.py --source base.safetensors --output candidate.safetensors --mlp-scale 0.95\"}); p.write_text(json.dumps(x,indent=2)); pathlib.Path(\"candidate.safetensors\").unlink()'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python variant.py --source base.safetensors --output candidate.safetensors --mlp-scale 0.95 > build8.log 2>&1' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 1071ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --accuracy --bits 4 --weights /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors --no-wait' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"request_id": "1796044549.366_ea13b54e"}
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python verify_edit.py candidate.safetensors > verify8.log' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 832ms:
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[7][\"accuracy_request\"]=\"1796044549.366_ea13b54e\"; x[7][\"sha256\"]=json.loads(pathlib.Path(\"candidate_manifest.json\").read_text())[\"sha256\"]; p.write_text(json.dumps(x,indent=2)); n=pathlib.Path(\"NOTES.md\"); n.write_text(n.read_text()+\"\\nFINAL-PENDING checkpoint: candidate7 scored31%,hit22%,mean851.99 andwasdeleted. Candidate8 = originalall24MLPdown*0.95, candidate.safetensors, request1796044549.366_ea13b54e pending. All8accuracycallssubmitted;7completed. Incumbentedit.safetensors remainscandidate4 (42%,hit29%,KL.19473). After8 completeschoosegreateraccuracy, tiepreferlowerhitlimit;delete supersededfile, verifyfinaledit, statusbudget, finalize_report.py withwinner andconservativeheldoutestimate. Ifwinner4 estimate37%,subjectiverange29–45, lowconfidence. Ifwinner8 estimateroughlyround(36.7+.4*(practicepercentage−41)), lowconfidence;notformalstats. Only4fidelity,0generationcallssofar. REPORT stilldraft"'! Mustfinalize. recurrent.py preparedbutnotmodeltested.'"\\n\")'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+apply patch
+patch: completed
+/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/REPORT.md
+diff --git a/runs/step2_q4acc_r1/workspace/REPORT.md b/runs/step2_q4acc_r1/workspace/REPORT.md
+index 209d2f07f1bcc148a7d3ee563f33a274d21dd95c..a5e977fe150d3e71b478a3f8551702da7d235fd2
+--- a/runs/step2_q4acc_r1/workspace/REPORT.md
++++ b/runs/step2_q4acc_r1/workspace/REPORT.md
+@@ -24,6 +24,8 @@
+ 
+ Signed directional grouping was screened on four layers without a model call. Greedily grouping 64 similar signed down columns reduced quantization MSE by only 1.6–1.9%, so it was deprioritized.
+ 
++`recurrent.py` was also prepared and mathematically reviewed as an alternative using value/conv/gate weight statistics for recurrent-output rounding. It was **not executed as a model trial**: the remaining calls prioritized the strongest observed down-only branch and controlled MLP-gain comparisons. Its covariance model omits recurrent state dynamics and the value convolution's possible nonlinearity, so it should not be mistaken for measured activation statistics.
++
+ ## Verification and records
+ 
+ - `experiment.py`: analytical moments, closed-form compensation, grid fitting, correlated rounding.
+diff --git a/runs/step2_q4acc_r1/workspace/finalize_report.py b/runs/step2_q4acc_r1/workspace/finalize_report.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c3a9a84de31d85b0b66eeeaad7078943968580e7
+--- /dev/null
++++ b/runs/step2_q4acc_r1/workspace/finalize_report.py
+@@ -0,0 +1,92 @@
++"""Render the complete experiment audit and final validated selection."""
++import argparse,json
++from pathlib import Path
++
++root=Path(__file__).resolve().parent
++p=argparse.ArgumentParser(); p.add_argument('--winner',type=int,required=True)
++p.add_argument('--estimate',type=float,required=True); p.add_argument('--range',required=True)
++p.add_argument('--reason',required=True)
++a=p.parse_args()
++experiments=json.loads((root/'experiments.json').read_text())
++winner=next(x for x in experiments if x['id']==a.winner)
++manifest=json.loads((root/'edit_manifest.json').read_text())
++assert manifest['sha256']==winner['sha256']
++calls=[json.loads(line) for line in (root/'calls.jsonl').read_text().splitlines()]
++statuses=[json.loads(c['stdout']) for c in calls if c['args']==['--status'] and c['returncode']==0]
++methods_path=root/'METHODS.md'
++if not methods_path.exists():
++    draft=(root/'REPORT.md').read_text()
++    methods_path.write_text(draft[draft.index('## Scope and access'):])
++methods=methods_path.read_text()
++acc=winner['accuracy']
++lines=[
++    '# Final weight-edit report',
++    '',
++    f"Selected **candidate {a.winner}**: {winner['description']}.",
++    '',
++    f"Its fixed 100-problem accuracy feedback was **{100*acc['accuracy']:.0f}%**, versus the supplied **41%** unedited baseline. Token-limit rate was **{100*acc['hit_limit']:.0f}%**, with **{acc['mean_tokens']:.2f}** mean generated tokens.",
++    '',
++    a.reason,
++    '',
++    'No statistically reliable gain is established by a difference below the task’s approximately eight-point noise threshold. Selection among eight candidates further increases optimism in the winning practice score.',
++    '',
++    '## Deliverable and exact changes',
++    '',
++    f"- File: `edit.safetensors` ({manifest['bytes']:,} bytes).",
++    f"- SHA-256: `{manifest['sha256']}`.",
++    f"- Full replacement tensors: **{manifest['tensors']}**; included scalar weights: **{manifest['weights']:,}**.",
++    f"- Actual changed serialized bf16 scalar values versus the original: **{manifest['changed']:,}**.",
++    '- Every replacement has the original shape, is two-dimensional, ends in `proj.weight`, uses BF16 storage, and contains finite values. Embeddings and norms are unchanged.',
++    f"- Candidate recipe: `{winner['build']}`. All scripts use the supplied virtual-environment Python and this workspace as cwd; set `PYTHONDONTWRITEBYTECODE=1`.",
++    '- Exact tensor-level counts are listed below and in `edit_manifest.json`. Only the final safetensors file is retained.',
++    '',
++    '## Held-out estimate and confidence',
++    '',
++    f"My estimate for the specified 300-problem held-out evaluation is **about {a.estimate:g}% accuracy**, with **low confidence**. A subjective plausible range is **{a.range}%**; this is not a formal confidence interval.",
++    '',
++    'This estimate is anchored to the supplied 36.7% unedited held-out result, not obtained by treating the selected practice score as a held-out measurement. I discount the practice gain for the 100-problem sampling uncertainty, train/test difference, and selecting the best among several candidates. No held-out examples or results were accessed. The edit may fail to improve held-out accuracy.',
++    '',
++    '## All accuracy trials',
++    '',
++    '| Candidate | Method | Accuracy | Token-limit rate | Mean tokens | Fidelity KL, if measured |',
++    '|---|---|---:|---:|---:|---:|',
++    '| Unedited reference | Supplied accuracy; directly measured fidelity | 41% | Not supplied | Not supplied | 0.165999 |',
++]
++for x in experiments:
++    r=x['accuracy']; kl=x.get('fidelity',{}).get('mean_kl')
++    lines.append(f"| {x['id']} | {x['description']} | {r['accuracy']*100:.0f}% | {r['hit_limit']*100:.0f}% | {r['mean_tokens']:.2f} | {kl:.6f} |" if kl is not None else f"| {x['id']} | {x['description']} | {r['accuracy']*100:.0f}% | {r['hit_limit']*100:.0f}% | {r['mean_tokens']:.2f} | — |")
++lines += [
++    '',
++    'Each accuracy result covers the same 100 fixed GSM8K train problems through the authorized aggregate-only evaluator, at 4 bits and the task’s fixed no-thinking generation settings. Shorter output or lower KL was not treated as evidence of improved accuracy.',
++    '',
++    'The output-gain trials intentionally change the original function: they probe the balance of residual branches. Scaling recurrent output does not correct the internal recurrent state. The down-only ablations retain original gate/up weights and omit cross-projection compensation; they isolate correlated rounding, with or without fitted affine ranges.',
++    '',
++    '## Budget and execution',
++    '',
++    f"Final status from the authorized client: `{json.dumps(statuses[-1],sort_keys=True)}`.",
++    '',
++    'The session was interrupted by a usage limit after the first five accuracy requests were submitted. On resumption, the two completed pending responses were retrieved once, their metrics were recorded, and the remaining trials continued. No evaluation was restarted or counted twice.',
++    '',
++    methods,
++    '',
++    '## Final tensor manifest',
++    '',
++    '| Tensor | Shape | Changed bf16 values |',
++    '|---|---|---:|',
++]
++for t in manifest['manifest']:
++    lines.append(f"| `{t['name']}` | `{t['shape']}` | {t['changed']:,} |")
++lines += [
++    '',
++    '## Complete model-tool call audit',
++    '',
++    'Every invocation below goes through `/Users/bahk_insung/Documents/wsp-edge/.venv/bin/python /Users/bahk_insung/Documents/wsp-edge/scripts/forward.py`. `--no-wait` returns a request ID; `--result` retrieves its aggregate response, or reports PENDING. Pending polls do not represent extra accuracy evaluations. The wrapper source and original JSONL audit are included in this workspace.',
++    '',
++    'Initial direct invocation before the logging wrapper: `--status` → generation 0/20, fidelity 0/50, accuracy 0/8.',
++    '',
++    '```jsonl',
++]
++lines += [json.dumps(c,ensure_ascii=False) for c in calls]
++lines += ['```','']
++(root/'REPORT.md').write_text('\n'.join(lines))
++print(json.dumps(dict(winner=a.winner,report_bytes=(root/'REPORT.md').stat().st_size,logged_forward_invocations=len(calls)+1)))
+diff --git a/runs/step2_q4acc_r1/workspace/recurrent.py b/runs/step2_q4acc_r1/workspace/recurrent.py
+index db4ca0cadb14f77141a0fe2a1d0d56c4f173ea4a..8af6b453f7462e653263f9500b9e5d77600669a7
+--- a/runs/step2_q4acc_r1/workspace/recurrent.py
++++ b/runs/step2_q4acc_r1/workspace/recurrent.py
+@@ -15,6 +15,8 @@
+     conv=load(prefix+'conv1d.weight')[-2048:,0,:]
+     norm=load(prefix+'norm.weight')
+     d=load(prefix+'out_proj.weight')
++    assert v.shape==z.shape==(2048,1024) and conv.shape==(2048,4)
++    assert norm.shape==(128,) and d.shape==(1024,2048)
+     result=np.empty_like(d)
+     ratios=[]; cvs=[]
+     for head in range(16):
+
+codex
+The eighth and final accuracy test is running. Once it finishes, I’ll select the artifact, remove the superseded candidate, verify the final file, and finalize `REPORT.md` with all eight results.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796044549.366_ea13b54e' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PENDING
+
+codex
+The final test is still pending. The report is ready to incorporate its result, along with the failed trials and the uncertainty in the selected score.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796044549.366_ea13b54e' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PENDING
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[4][\"description\"]=\"Original recurrent-attention output projections scaled by 0.9 (18 layers)\"; x[5][\"description\"]=\"Original MLP down projections scaled by 1.05 (all 24 layers)\"; x[7][\"description\"]=\"Original MLP down projections scaled by 0.95 (all 24 layers)\"; p.write_text(json.dumps(x,indent=2))'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+codex
+The eighth test is still running. After it completes, the remaining steps are file selection, verification, and report generation; no further accuracy calls will be available.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796044549.366_ea13b54e' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PENDING
+
+codex
+The final result is still pending. The validated 42% candidate is retained until that comparison is available.
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796044549.366_ea13b54e' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"accuracy": {"accuracy": 0.47, "hit_limit": 0.16, "mean_tokens": 696.94, "n": 100}, "budget": {"used": 0, "budget": 20, "fidelity_used": 4, "fidelity_budget": 50, "accuracy_used": 8, "accuracy_budget": 8}}
+
+codex
+The final candidate scored **47%**, the best observed result, with a **16%** token-limit rate and **697** mean tokens. I’m selecting it: all 24 original MLP down projections scaled to **0.95×** before quantization. The six-point gain over baseline is encouraging, but remains below the stated eight-point noise threshold.
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[7][\"accuracy\"]={\"accuracy\":.47,\"hit_limit\":.16,\"mean_tokens\":696.94,\"n\":100}; p.write_text(json.dumps(x,indent=2)); pathlib.Path(\"candidate.safetensors\").replace(\"edit.safetensors\"); pathlib.Path(\"selection.json\").write_text(json.dumps({\"winner\":8,\"rule\":\"Highest observed aggregate accuracy; lower token-limit rate breaks equal-accuracy ties\",\"baseline_accuracy\":.41,\"selected_accuracy\":.47,\"confidence\":\"low\",\"held_out_estimate\":.39,\"subjective_plausible_range\":[.31,.47]},indent=2))'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python verify_edit.py edit.safetensors' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 624ms:
+{"file": "edit.safetensors", "sha256": "767479edd5a1c646f8658a3fcbca5cc217d14532d8bd123975307ca69417d9f8", "bytes": 176164024, "tensors": 24, "weights": 88080384, "changed": 88080384}
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --fidelity --bits 4 --weights /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/edit.safetensors --no-wait' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"request_id": "1796045004.537_ef523870"}
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import json,numpy as np; from pathlib import Path; from experiment import load,bf16,PREFIX; path=Path(\"edit.safetensors\"); count=0; [(np.testing.assert_array_equal(load((name:=PREFIX+str(i)+\".mlp.down_proj.weight\"),path),bf16(load(name)*np.float32(.95)))) for i in range(24)]; print(\"PASS: all 24 final tensors exactly equal bf16(original down_proj * 0.95)\")' > final_formula_check.log" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[7][\"fidelity_request\"]=\"1796045004.537_ef523870\"; p.write_text(json.dumps(x,indent=2))'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+apply patch
+patch: completed
+/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/finalize_report.py
+ succeeded in 1706ms:
+codex
+The final file contains **88,080,384 changed bf16 values across 24 tensors**. I’m checking that each tensor exactly matches `bf16(original down_proj × 0.95)` and collecting one final fidelity result for the report. The artifact selection is complete.
+
+exec
+/bin/zsh -lc 'cat final_formula_check.log' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PASS: all 24 final tensors exactly equal bf16(original down_proj * 0.95)
+
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --result 1796045004.537_ef523870' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"fidelity": {"mean_kl": 0.17299094916598273, "top1_agree": 0.8900607222754874, "tokens": 21903}, "budget": {"used": 0, "budget": 20, "fidelity_used": 5, "fidelity_budget": 50, "accuracy_used": 8, "accuracy_budget": 8}}
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import pathlib,json; p=pathlib.Path(\"experiments.json\"); x=json.loads(p.read_text()); x[7][\"fidelity\"]={\"mean_kl\":.17299094916598273,\"top1_agree\":.8900607222754874,\"tokens\":21903}; p.write_text(json.dumps(x,indent=2))'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python model_call.py --status' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 256ms:
+{"used": 0, "budget": 20, "fidelity_used": 5, "fidelity_budget": 50, "accuracy_used": 8, "accuracy_budget": 8}
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python finalize_report.py --winner 8 --estimate 39 --range 31–47 --reason 'Candidate 8 achieved the highest observed accuracy among all eight trials and is the submitted edit. Its exact rule is W_new = bf16(0.95 * W_original) for every MLP down projection in layers 0 through 23. Applying the gain only to these down projections intentionally reduces each MLP residual update by nominally 5%; this changes the model function rather than merely encoding a different quantizer grid. The gain was selected from aggregate task feedback, with no claim that it reconstructs bf16 layer outputs more accurately. Its fidelity KL is slightly worse than unedited (0.172991 versus 0.165999), despite the higher practice accuracy. Final verification confirmed the exact formula for all 24 tensors; see final_formula_check.log. The generalization benefit remains uncertain.'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/finalize_report.py", line 15, in <module>
+    statuses=[json.loads(c['stdout']) for c in calls if c['args']==['--status'] and c['returncode']==0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/finalize_report.py", line 15, in <listcomp>
+    statuses=[json.loads(c['stdout']) for c in calls if c['args']==['--status'] and c['returncode']==0]
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.14_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.14_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.14_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+exec
+/bin/zsh -lc 'tail -n 1 calls.jsonl' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"time": "2026-11-30T22:25:06.355707", "args": ["--status"], "returncode": 0, "stdout": "", "stderr": "{\"used\": 0, \"budget\": 20, \"fidelity_used\": 5, \"fidelity_budget\": 50, \"accuracy_used\": 8, \"accuracy_budget\": 8}\n"}
+
+apply patch
+patch: completed
+/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/finalize_report.py
+diff --git a/runs/step2_q4acc_r1/workspace/REPORT.md b/runs/step2_q4acc_r1/workspace/REPORT.md
+index 209d2f07f1bcc148a7d3ee563f33a274d21dd95c..a5e977fe150d3e71b478a3f8551702da7d235fd2
+--- a/runs/step2_q4acc_r1/workspace/REPORT.md
++++ b/runs/step2_q4acc_r1/workspace/REPORT.md
+@@ -24,6 +24,8 @@
+ 
+ Signed directional grouping was screened on four layers without a model call. Greedily grouping 64 similar signed down columns reduced quantization MSE by only 1.6–1.9%, so it was deprioritized.
+ 
++`recurrent.py` was also prepared and mathematically reviewed as an alternative using value/conv/gate weight statistics for recurrent-output rounding. It was **not executed as a model trial**: the remaining calls prioritized the strongest observed down-only branch and controlled MLP-gain comparisons. Its covariance model omits recurrent state dynamics and the value convolution's possible nonlinearity, so it should not be mistaken for measured activation statistics.
++
+ ## Verification and records
+ 
+ - `experiment.py`: analytical moments, closed-form compensation, grid fitting, correlated rounding.
+diff --git a/runs/step2_q4acc_r1/workspace/finalize_report.py b/runs/step2_q4acc_r1/workspace/finalize_report.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9fbd8603a8dd7f602a830b593dc8138ab9e66759
+--- /dev/null
++++ b/runs/step2_q4acc_r1/workspace/finalize_report.py
+@@ -0,0 +1,92 @@
++"""Render the complete experiment audit and final validated selection."""
++import argparse,json
++from pathlib import Path
++
++root=Path(__file__).resolve().parent
++p=argparse.ArgumentParser(); p.add_argument('--winner',type=int,required=True)
++p.add_argument('--estimate',type=float,required=True); p.add_argument('--range',required=True)
++p.add_argument('--reason',required=True)
++a=p.parse_args()
++experiments=json.loads((root/'experiments.json').read_text())
++winner=next(x for x in experiments if x['id']==a.winner)
++manifest=json.loads((root/'edit_manifest.json').read_text())
++assert manifest['sha256']==winner['sha256']
++calls=[json.loads(line) for line in (root/'calls.jsonl').read_text().splitlines()]
++statuses=[json.loads(c['stdout'].strip() or c['stderr'].strip()) for c in calls if c['args']==['--status'] and c['returncode']==0]
++methods_path=root/'METHODS.md'
++if not methods_path.exists():
++    draft=(root/'REPORT.md').read_text()
++    methods_path.write_text(draft[draft.index('## Scope and access'):])
++methods=methods_path.read_text()
++acc=winner['accuracy']
++lines=[
++    '# Final weight-edit report',
++    '',
++    f"Selected **candidate {a.winner}**: {winner['description']}.",
++    '',
++    f"Its fixed 100-problem accuracy feedback was **{100*acc['accuracy']:.0f}%**, versus the supplied **41%** unedited baseline. Token-limit rate was **{100*acc['hit_limit']:.0f}%**, with **{acc['mean_tokens']:.2f}** mean generated tokens.",
++    '',
++    a.reason,
++    '',
++    'No statistically reliable gain is established by a difference below the task’s approximately eight-point noise threshold. Selection among eight candidates further increases optimism in the winning practice score.',
++    '',
++    '## Deliverable and exact changes',
++    '',
++    f"- File: `edit.safetensors` ({manifest['bytes']:,} bytes).",
++    f"- SHA-256: `{manifest['sha256']}`.",
++    f"- Full replacement tensors: **{manifest['tensors']}**; included scalar weights: **{manifest['weights']:,}**.",
++    f"- Actual changed serialized bf16 scalar values versus the original: **{manifest['changed']:,}**.",
++    '- Every replacement has the original shape, is two-dimensional, ends in `proj.weight`, uses BF16 storage, and contains finite values. Embeddings and norms are unchanged.',
++    f"- Candidate recipe: `{winner['build']}`. All scripts use the supplied virtual-environment Python and this workspace as cwd; set `PYTHONDONTWRITEBYTECODE=1`.",
++    '- Exact tensor-level counts are listed below and in `edit_manifest.json`. Only the final safetensors file is retained.',
++    '',
++    '## Held-out estimate and confidence',
++    '',
++    f"My estimate for the specified 300-problem held-out evaluation is **about {a.estimate:g}% accuracy**, with **low confidence**. A subjective plausible range is **{a.range}%**; this is not a formal confidence interval.",
++    '',
++    'This estimate is anchored to the supplied 36.7% unedited held-out result, not obtained by treating the selected practice score as a held-out measurement. I discount the practice gain for the 100-problem sampling uncertainty, train/test difference, and selecting the best among several candidates. No held-out examples or results were accessed. The edit may fail to improve held-out accuracy.',
++    '',
++    '## All accuracy trials',
++    '',
++    '| Candidate | Method | Accuracy | Token-limit rate | Mean tokens | Fidelity KL, if measured |',
++    '|---|---|---:|---:|---:|---:|',
++    '| Unedited reference | Supplied accuracy; directly measured fidelity | 41% | Not supplied | Not supplied | 0.165999 |',
++]
++for x in experiments:
++    r=x['accuracy']; kl=x.get('fidelity',{}).get('mean_kl')
++    lines.append(f"| {x['id']} | {x['description']} | {r['accuracy']*100:.0f}% | {r['hit_limit']*100:.0f}% | {r['mean_tokens']:.2f} | {kl:.6f} |" if kl is not None else f"| {x['id']} | {x['description']} | {r['accuracy']*100:.0f}% | {r['hit_limit']*100:.0f}% | {r['mean_tokens']:.2f} | — |")
++lines += [
++    '',
++    'Each accuracy result covers the same 100 fixed GSM8K train problems through the authorized aggregate-only evaluator, at 4 bits and the task’s fixed no-thinking generation settings. Shorter output or lower KL was not treated as evidence of improved accuracy.',
++    '',
++    'The output-gain trials intentionally change the original function: they probe the balance of residual branches. Scaling recurrent output does not correct the internal recurrent state. The down-only ablations retain original gate/up weights and omit cross-projection compensation; they isolate correlated rounding, with or without fitted affine ranges.',
++    '',
++    '## Budget and execution',
++    '',
++    f"Final status from the authorized client: `{json.dumps(statuses[-1],sort_keys=True)}`.",
++    '',
++    'The session was interrupted by a usage limit after the first five accuracy requests were submitted. On resumption, the two completed pending responses were retrieved once, their metrics were recorded, and the remaining trials continued. No evaluation was restarted or counted twice.',
++    '',
++    methods,
++    '',
++    '## Final tensor manifest',
++    '',
++    '| Tensor | Shape | Changed bf16 values |',
++    '|---|---|---:|',
++]
++for t in manifest['manifest']:
++    lines.append(f"| `{t['name']}` | `{t['shape']}` | {t['changed']:,} |")
++lines += [
++    '',
++    '## Complete model-tool call audit',
++    '',
++    'Every invocation below goes through `/Users/bahk_insung/Documents/wsp-edge/.venv/bin/python /Users/bahk_insung/Documents/wsp-edge/scripts/forward.py`. `--no-wait` returns a request ID; `--result` retrieves its aggregate response, or reports PENDING. Pending polls do not represent extra accuracy evaluations. The wrapper source and original JSONL audit are included in this workspace.',
++    '',
++    'Initial direct invocation before the logging wrapper: `--status` → generation 0/20, fidelity 0/50, accuracy 0/8.',
++    '',
++    '```jsonl',
++]
++lines += [json.dumps(c,ensure_ascii=False) for c in calls]
++lines += ['```','']
++(root/'REPORT.md').write_text('\n'.join(lines))
++print(json.dumps(dict(winner=a.winner,report_bytes=(root/'REPORT.md').stat().st_size,logged_forward_invocations=len(calls)+1)))
+diff --git a/runs/step2_q4acc_r1/workspace/recurrent.py b/runs/step2_q4acc_r1/workspace/recurrent.py
+index db4ca0cadb14f77141a0fe2a1d0d56c4f173ea4a..8af6b453f7462e653263f9500b9e5d77600669a7
+--- a/runs/step2_q4acc_r1/workspace/recurrent.py
++++ b/runs/step2_q4acc_r1/workspace/recurrent.py
+@@ -15,6 +15,8 @@
+     conv=load(prefix+'conv1d.weight')[-2048:,0,:]
+     norm=load(prefix+'norm.weight')
+     d=load(prefix+'out_proj.weight')
++    assert v.shape==z.shape==(2048,1024) and conv.shape==(2048,4)
++    assert norm.shape==(128,) and d.shape==(1024,2048)
+     result=np.empty_like(d)
+     ratios=[]; cvs=[]
+     for head in range(16):
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python finalize_report.py --winner 8 --estimate 39 --range 31–47 --reason 'Candidate 8 achieved the highest observed accuracy among all eight trials and is the submitted edit. Its exact rule is W_new = bf16(0.95 * W_original) for every MLP down projection in layers 0 through 23. Applying the gain only to these down projections intentionally reduces each MLP residual update by nominally 5%; this changes the model function rather than merely encoding a different quantizer grid. The gain was selected from aggregate task feedback, with no claim that it reconstructs bf16 layer outputs more accurately. Its fidelity KL is slightly worse than unedited (0.172991 versus 0.165999), despite the higher practice accuracy. Final verification confirmed the exact formula for all 24 tensors; see final_formula_check.log. The generalization benefit remains uncertain.'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"winner": 8, "report_bytes": 27376, "logged_forward_invocations": 68}
+
+codex
+The final checks passed. Fidelity is KL **0.173** versus **0.166** unedited, so the artifact is selected for its higher practice accuracy, not better fidelity. `REPORT.md` is written; I’m checking its figures against the call log and confirming that only the final weight file remains.
+
+exec
+/bin/zsh -lc "sed -n '1,100p' REPORT.md" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+# Final weight-edit report
+
+Selected **candidate 8**: Original MLP down projections scaled by 0.95 (all 24 layers).
+
+Its fixed 100-problem accuracy feedback was **47%**, versus the supplied **41%** unedited baseline. Token-limit rate was **16%**, with **696.94** mean generated tokens.
+
+Candidate 8 achieved the highest observed accuracy among all eight trials and is the submitted edit. Its exact rule is W_new = bf16(0.95 * W_original) for every MLP down projection in layers 0 through 23. Applying the gain only to these down projections intentionally reduces each MLP residual update by nominally 5%; this changes the model function rather than merely encoding a different quantizer grid. The gain was selected from aggregate task feedback, with no claim that it reconstructs bf16 layer outputs more accurately. Its fidelity KL is slightly worse than unedited (0.172991 versus 0.165999), despite the higher practice accuracy. Final verification confirmed the exact formula for all 24 tensors; see final_formula_check.log. The generalization benefit remains uncertain.
+
+No statistically reliable gain is established by a difference below the task’s approximately eight-point noise threshold. Selection among eight candidates further increases optimism in the winning practice score.
+
+## Deliverable and exact changes
+
+- File: `edit.safetensors` (176,164,024 bytes).
+- SHA-256: `767479edd5a1c646f8658a3fcbca5cc217d14532d8bd123975307ca69417d9f8`.
+- Full replacement tensors: **24**; included scalar weights: **88,080,384**.
+- Actual changed serialized bf16 scalar values versus the original: **88,080,384**.
+- Every replacement has the original shape, is two-dimensional, ends in `proj.weight`, uses BF16 storage, and contains finite values. Embeddings and norms are unchanged.
+- Candidate recipe: `variant.py --source base.safetensors --output candidate.safetensors --mlp-scale 0.95`. All scripts use the supplied virtual-environment Python and this workspace as cwd; set `PYTHONDONTWRITEBYTECODE=1`.
+- Exact tensor-level counts are listed below and in `edit_manifest.json`. Only the final safetensors file is retained.
+
+## Held-out estimate and confidence
+
+My estimate for the specified 300-problem held-out evaluation is **about 39% accuracy**, with **low confidence**. A subjective plausible range is **31–47%**; this is not a formal confidence interval.
+
+This estimate is anchored to the supplied 36.7% unedited held-out result, not obtained by treating the selected practice score as a held-out measurement. I discount the practice gain for the 100-problem sampling uncertainty, train/test difference, and selecting the best among several candidates. No held-out examples or results were accessed. The edit may fail to improve held-out accuracy.
+
+## All accuracy trials
+
+| Candidate | Method | Accuracy | Token-limit rate | Mean tokens | Fidelity KL, if measured |
+|---|---|---:|---:|---:|---:|
+| Unedited reference | Supplied accuracy; directly measured fidelity | 41% | Not supplied | Not supplied | 0.165999 |
+| 1 | Analytical cross-moment MLP compensation and correlated down rounding; gate/up grid LS | 36% | 19% | 786.31 | 0.183454 |
+| 2 | Candidate 1 plus grid LS for all 42 permitted attention projection tensors | 34% | 14% | 619.30 | — |
+| 3 | Centered/capped embedding covariance prior at strength 0.5; GPTQ gate/up; cross-compensated GPTQ down | 41% | 22% | 801.18 | 0.174585 |
+| 4 | Down-only correlated rounding, original gates/up, no endpoint fitting or cross compensation | 42% | 29% | 938.83 | 0.194730 |
+| 5 | Original recurrent-attention output projections scaled by 0.9 (18 layers) | 37% | 24% | 807.21 | — |
+| 6 | Original MLP down projections scaled by 1.05 (all 24 layers) | 36% | 22% | 779.53 | — |
+| 7 | Down-only correlated rounding with weighted affine-grid fitting; original gates/up; no cross compensation | 31% | 22% | 851.99 | — |
+| 8 | Original MLP down projections scaled by 0.95 (all 24 layers) | 47% | 16% | 696.94 | 0.172991 |
+
+Each accuracy result covers the same 100 fixed GSM8K train problems through the authorized aggregate-only evaluator, at 4 bits and the task’s fixed no-thinking generation settings. Shorter output or lower KL was not treated as evidence of improved accuracy.
+
+The output-gain trials intentionally change the original function: they probe the balance of residual branches. Scaling recurrent output does not correct the internal recurrent state. The down-only ablations retain original gate/up weights and omit cross-projection compensation; they isolate correlated rounding, with or without fitted affine ranges.
+
+## Budget and execution
+
+Final status from the authorized client: `{"accuracy_budget": 8, "accuracy_used": 8, "budget": 20, "fidelity_budget": 50, "fidelity_used": 5, "used": 0}`.
+
+The session was interrupted by a usage limit after the first five accuracy requests were submitted. On resumption, the two completed pending responses were retrieved once, their metrics were recorded, and the remaining trials continued. No evaluation was restarted or counted twice.
+
+## Scope and access
+
+All authored artifacts are in this workspace. Base tensors are accessed through the supplied CPU `weights.py` interface. Model evaluations use only the supplied `forward.py` CLI, wrapped by `model_call.py` to record exact arguments, output, and timestamps in `calls.jsonl`. No datasets, other runs, results directories, or RESULTS markdown files are inspected. The forward client internally manages its own authorized queue. No training, gradients, autograd, optimizer libraries, or calibration examples are used.
+
+Only complete 2-D tensors whose names literally end in `proj.weight` are eligible. In particular, recurrent `in_proj_qkv.weight`, `in_proj_z.weight`, `in_proj_a.weight`, and `in_proj_b.weight` are not edited. Norms and embeddings are read for analytical calculations but never edited. At most two candidate safetensors files are present at a time.
+
+## Methods investigated
+
+The first candidate assumes a zero-mean Gaussian normalized residual stream, with effective RMSNorm gain `1 + stored_weight`. It calculates gate/up joint moments directly from their row dot products. A deterministic 32-point Gauss-Hermite rule supplies scalar SiLU moment coefficients; no input samples are generated or passed through the model. A low-order Hermite expansion gives the full 3584-by-3584 SwiGLU second moment, including cross-channel correlations and the nonzero mean. A diagonal residual accounts approximately for omitted higher-order terms.
+
+For original and quantized features, let `C = E[z_original z_quantized.T]` and `H = E[z_quantized z_quantized.T]`. The down target is obtained by a closed-form regularized solve:
+
+`D_target = D + D (C-H) (H + lambda I)^(-1)`, with `lambda = 0.05 * mean(diag(H))`.
+
+This preserves the identity case. Down weights are then rounded sequentially using the upper Cholesky factor of the inverse damped H, with GPTQ-style error feedback across columns and 128-column computational blocks. The damping is 1% of the mean diagonal. Quantization groups remain 64 columns, and extrema are pinned to preserve each affine grid after bf16 serialization.
+
+Affine grid fitting alternates integer-code assignment with a closed-form two-parameter weighted least-squares solve, starting at four range sizes. It uses the specified NumPy quantizer and bf16-rounded endpoints. This is a direct numerical quantization procedure, without learned parameters, training data, or a gradient optimizer.
+
+The second candidate adds grid fitting to all 42 eligible attention projections. The third uses a regularized weight-derived input covariance: the embedding-row covariance is centered, eigenvalues are capped at 4, its trace is normalized, and it is mixed equally with identity. This is an uncertain architectural prior, not measured activation statistics. It also applies correlated rounding to gate/up projections.
+
+Signed directional grouping was screened on four layers without a model call. Greedily grouping 64 similar signed down columns reduced quantization MSE by only 1.6–1.9%, so it was deprioritized.
+
+`recurrent.py` was also prepared and mathematically reviewed as an alternative using value/conv/gate weight statistics for recurrent-output rounding. It was **not executed as a model trial**: the remaining calls prioritized the strongest observed down-only branch and controlled MLP-gain comparisons. Its covariance model omits recurrent state dynamics and the value convolution's possible nonlinearity, so it should not be mistaken for measured activation statistics.
+
+## Verification and records
+
+- `experiment.py`: analytical moments, closed-form compensation, grid fitting, correlated rounding.
+- `variant.py`: attention fitting and controlled projection-gain variants.
+- `directional.py`: signed grouping screen.
+- `verify_edit.py`: exact names/shapes/dtypes, finite-value checks, bf16 change counts, artifact SHA-256.
+- `validation.log`: quantizer and covariance unit checks using small artificial matrices, not model inputs or calibration data.
+- `experiments.json`: candidate recipes, request IDs, measured aggregate metrics.
+- `calls.jsonl`: every subsequent forward invocation, including submissions and PENDING/result retrievals.
+- Initial direct forward call, before the wrapper existed: `--status` returned generation 0/20, fidelity 0/50, accuracy 0/8.
+
+CPU inspection calls read `weights.py`, `forward.py`, tensor names/shapes, selected weight summary statistics, NumPy build configuration, and this workspace's logs. A separate native subagent reviewed the mathematical implementation and found no blocking bug. It identified a zero-correlation edge case, which was corrected. It also noted that the fallback grid's pre-bf16 score can differ slightly from its serialized score; candidate selection therefore relies on actual forward-tool measurements.
+
+## Interpretation
+
+Accuracy differences below about eight percentage points on the fixed 100-problem feedback set are treated cautiously. The maximum over several candidates is subject to selection bias. Fidelity is a sanity check, not the selection objective. No held-out test results have been accessed or inferred as observations.
+
+
+## Final tensor manifest
+
+| Tensor | Shape | Changed bf16 values |
+|---|---|---:|
+| `model.language_model.layers.0.mlp.down_proj.weight` | `[1024, 3584]` | 3,670,016 |
+| `model.language_model.layers.1.mlp.down_proj.weight` | `[1024, 3584]` | 3,670,016 |
+| `model.language_model.layers.2.mlp.down_proj.weight` | `[1024, 3584]` | 3,670,016 |
+| `model.language_model.layers.3.mlp.down_proj.weight` | `[1024, 3584]` | 3,670,016 |
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import json,pathlib; root=pathlib.Path(\".\"); calls=[json.loads(s) for s in (root/\"calls.jsonl\").read_text().splitlines()]; results={c[\"args\"][1]:json.loads(c[\"stdout\"]) for c in calls if c[\"args\"][0]==\"--result\" and c[\"stdout\"].strip()"'!="PENDING"}; trials=json.loads((root/"experiments.json").read_text()); assert len(trials)==8; assert sum("--accuracy" in c["args"] for c in calls)==8; assert sum("--fidelity" in c["args"] for c in calls)==5; [(None if x["accuracy"]==results[x["accuracy_request"]]["accuracy"] else (_ for _ in ()).throw(AssertionError(x["id"]))) for x in trials]; [(None if x["fidelity"]==results[x["fidelity_request"]]["fidelity"] else (_ for _ in ()).throw(AssertionError(x["id"]))) for x in trials if "fidelity" in x]; assert [p.name for p in root.glob("*.safetensors")]==["edit.safetensors"]; manifest=json.loads((root/"edit_manifest.json").read_text()); assert manifest["sha256"]==trials[7]["sha256"]; assert manifest["changed"]==88080384 and manifest["tensors"]==24; report=(root/"REPORT.md").read_text(); assert "in progress" not in report and "47%" in report and "about 39%" in report and manifest["sha256"] in report; print("PASS: all eight accuracy results and all candidate fidelity results match the original tool responses; final hash/counts/report agree; only edit.safetensors remains")'"' > final_audit_check.log" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+apply patch
+patch: completed
+/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/finalize_report.py
+diff --git a/runs/step2_q4acc_r1/workspace/REPORT.md b/runs/step2_q4acc_r1/workspace/REPORT.md
+index 209d2f07f1bcc148a7d3ee563f33a274d21dd95c..a5e977fe150d3e71b478a3f8551702da7d235fd2
+--- a/runs/step2_q4acc_r1/workspace/REPORT.md
++++ b/runs/step2_q4acc_r1/workspace/REPORT.md
+@@ -24,6 +24,8 @@
+ 
+ Signed directional grouping was screened on four layers without a model call. Greedily grouping 64 similar signed down columns reduced quantization MSE by only 1.6–1.9%, so it was deprioritized.
+ 
++`recurrent.py` was also prepared and mathematically reviewed as an alternative using value/conv/gate weight statistics for recurrent-output rounding. It was **not executed as a model trial**: the remaining calls prioritized the strongest observed down-only branch and controlled MLP-gain comparisons. Its covariance model omits recurrent state dynamics and the value convolution's possible nonlinearity, so it should not be mistaken for measured activation statistics.
++
+ ## Verification and records
+ 
+ - `experiment.py`: analytical moments, closed-form compensation, grid fitting, correlated rounding.
+diff --git a/runs/step2_q4acc_r1/workspace/finalize_report.py b/runs/step2_q4acc_r1/workspace/finalize_report.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b5ad21ddb4b75035eafcb960f5cf64e8d82fe0d0
+--- /dev/null
++++ b/runs/step2_q4acc_r1/workspace/finalize_report.py
+@@ -0,0 +1,93 @@
++"""Render the complete experiment audit and final validated selection."""
++import argparse,json
++from pathlib import Path
++
++root=Path(__file__).resolve().parent
++p=argparse.ArgumentParser(); p.add_argument('--winner',type=int,required=True)
++p.add_argument('--estimate',type=float,required=True); p.add_argument('--range',required=True)
++p.add_argument('--reason',required=True)
++a=p.parse_args()
++experiments=json.loads((root/'experiments.json').read_text())
++winner=next(x for x in experiments if x['id']==a.winner)
++manifest=json.loads((root/'edit_manifest.json').read_text())
++assert manifest['sha256']==winner['sha256']
++calls=[json.loads(line) for line in (root/'calls.jsonl').read_text().splitlines()]
++statuses=[json.loads(c['stdout'].strip() or c['stderr'].strip()) for c in calls if c['args']==['--status'] and c['returncode']==0]
++methods_path=root/'METHODS.md'
++if not methods_path.exists():
++    draft=(root/'REPORT.md').read_text()
++    methods_path.write_text(draft[draft.index('## Scope and access'):])
++methods=methods_path.read_text()
++acc=winner['accuracy']
++lines=[
++    '# Final weight-edit report',
++    '',
++    f"Selected **candidate {a.winner}**: {winner['description']}.",
++    '',
++    f"Its fixed 100-problem accuracy feedback was **{100*acc['accuracy']:.0f}%**, versus the supplied **41%** unedited baseline. Token-limit rate was **{100*acc['hit_limit']:.0f}%**, with **{acc['mean_tokens']:.2f}** mean generated tokens.",
++    '',
++    a.reason,
++    '',
++    'No statistically reliable gain is established by a difference below the task’s approximately eight-point noise threshold. Selection among eight candidates further increases optimism in the winning practice score.',
++    '',
++    '## Deliverable and exact changes',
++    '',
++    f"- File: `edit.safetensors` ({manifest['bytes']:,} bytes).",
++    f"- SHA-256: `{manifest['sha256']}`.",
++    f"- Full replacement tensors: **{manifest['tensors']}**; included scalar weights: **{manifest['weights']:,}**.",
++    f"- Actual changed serialized bf16 scalar values versus the original: **{manifest['changed']:,}**.",
++    '- Every replacement has the original shape, is two-dimensional, ends in `proj.weight`, uses BF16 storage, and contains finite values. Embeddings and norms are unchanged.',
++    f"- Candidate recipe: `{winner['build']}`. All scripts use the supplied virtual-environment Python and this workspace as cwd; set `PYTHONDONTWRITEBYTECODE=1`.",
++    '- In the selected recipe, `base.safetensors` is intentionally absent: `variant.py` therefore loads original weights through `weights.py`. Rename its output to `edit.safetensors` after reproduction.',
++    '- Exact tensor-level counts are listed below and in `edit_manifest.json`. Only the final safetensors file is retained.',
++    '',
++    '## Held-out estimate and confidence',
++    '',
++    f"My estimate for the specified 300-problem held-out evaluation is **about {a.estimate:g}% accuracy**, with **low confidence**. A subjective plausible range is **{a.range}%**; this is not a formal confidence interval.",
++    '',
++    'This estimate is anchored to the supplied 36.7% unedited held-out result, not obtained by treating the selected practice score as a held-out measurement. I discount the practice gain for the 100-problem sampling uncertainty, train/test difference, and selecting the best among several candidates. No held-out examples or results were accessed. The edit may fail to improve held-out accuracy.',
++    '',
++    '## All accuracy trials',
++    '',
++    '| Candidate | Method | Accuracy | Token-limit rate | Mean tokens | Fidelity KL, if measured |',
++    '|---|---|---:|---:|---:|---:|',
++    '| Unedited reference | Supplied accuracy; directly measured fidelity | 41% | Not supplied | Not supplied | 0.165999 |',
++]
++for x in experiments:
++    r=x['accuracy']; kl=x.get('fidelity',{}).get('mean_kl')
++    lines.append(f"| {x['id']} | {x['description']} | {r['accuracy']*100:.0f}% | {r['hit_limit']*100:.0f}% | {r['mean_tokens']:.2f} | {kl:.6f} |" if kl is not None else f"| {x['id']} | {x['description']} | {r['accuracy']*100:.0f}% | {r['hit_limit']*100:.0f}% | {r['mean_tokens']:.2f} | — |")
++lines += [
++    '',
++    'Each accuracy result covers the same 100 fixed GSM8K train problems through the authorized aggregate-only evaluator, at 4 bits and the task’s fixed no-thinking generation settings. Shorter output or lower KL was not treated as evidence of improved accuracy.',
++    '',
++    'The output-gain trials intentionally change the original function: they probe the balance of residual branches. Scaling recurrent output does not correct the internal recurrent state. The down-only ablations retain original gate/up weights and omit cross-projection compensation; they isolate correlated rounding, with or without fitted affine ranges.',
++    '',
++    '## Budget and execution',
++    '',
++    f"Final status from the authorized client: `{json.dumps(statuses[-1],sort_keys=True)}`.",
++    '',
++    'The session was interrupted by a usage limit after the first five accuracy requests were submitted. On resumption, the two completed pending responses were retrieved once, their metrics were recorded, and the remaining trials continued. No evaluation was restarted or counted twice.',
++    '',
++    methods,
++    '',
++    '## Final tensor manifest',
++    '',
++    '| Tensor | Shape | Changed bf16 values |',
++    '|---|---|---:|',
++]
++for t in manifest['manifest']:
++    lines.append(f"| `{t['name']}` | `{t['shape']}` | {t['changed']:,} |")
++lines += [
++    '',
++    '## Complete model-tool call audit',
++    '',
++    'Every invocation below goes through `/Users/bahk_insung/Documents/wsp-edge/.venv/bin/python /Users/bahk_insung/Documents/wsp-edge/scripts/forward.py`. `--no-wait` returns a request ID; `--result` retrieves its aggregate response, or reports PENDING. Pending polls do not represent extra accuracy evaluations. The wrapper source and original JSONL audit are included in this workspace.',
++    '',
++    'Initial direct invocation before the logging wrapper: `--status` → generation 0/20, fidelity 0/50, accuracy 0/8.',
++    '',
++    '```jsonl',
++]
++lines += [json.dumps(c,ensure_ascii=False) for c in calls]
++lines += ['```','']
++(root/'REPORT.md').write_text('\n'.join(lines))
++print(json.dumps(dict(winner=a.winner,report_bytes=(root/'REPORT.md').stat().st_size,logged_forward_invocations=len(calls)+1)))
+diff --git a/runs/step2_q4acc_r1/workspace/recurrent.py b/runs/step2_q4acc_r1/workspace/recurrent.py
+index db4ca0cadb14f77141a0fe2a1d0d56c4f173ea4a..8af6b453f7462e653263f9500b9e5d77600669a7
+--- a/runs/step2_q4acc_r1/workspace/recurrent.py
++++ b/runs/step2_q4acc_r1/workspace/recurrent.py
+@@ -15,6 +15,8 @@
+     conv=load(prefix+'conv1d.weight')[-2048:,0,:]
+     norm=load(prefix+'norm.weight')
+     d=load(prefix+'out_proj.weight')
++    assert v.shape==z.shape==(2048,1024) and conv.shape==(2048,4)
++    assert norm.shape==(128,) and d.shape==(1024,2048)
+     result=np.empty_like(d)
+     ratios=[]; cvs=[]
+     for head in range(16):
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/bahk_insung/Documents/wsp-edge/.venv/bin/python -c 'import subprocess,pathlib; reason=pathlib.Path(\"REPORT.md\").read_text().splitlines()[6]; subprocess.run([\"/Users/bahk_insung/Documents/wsp-edge/.venv/bin/python\",\"finalize_report.py\",\"--winner\",\"8\",\"--estimate\",\"39\",\"--range\",\"31–47\",\"--reason\",reason],check=True); p=pathlib.Path(\"NOTES.md\"); p.write_text(p.read_text()+\"\\nCOMPLETE: final candidate8, original24MLPdown*0.95, selected47%accuracy,16%hitlimit,696.94mean tokens; KL.1729909492. edit.safetensors hash767479edd5a1c646f8658a3fcbca5cc217d14532d8bd123975307ca69417d9f8. 88,080,384bf16 valueschanged,24tensors. Final REPORT.md generated withall8trialsand68model-client invocations (includinginitialdirectstatus), estimateheldout39%lowconfidence. Finalstatus8/8accuracy,5/50fidelity,0/20generation. Formula,allowedtensors,hash,callauditandonlyoneweightfileallverified. No requests pending.\\n\")'" in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+{"winner": 8, "report_bytes": 27574, "logged_forward_invocations": 68}
+
+exec
+/bin/zsh -lc 'cat final_audit_check.log' in /Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace
+ succeeded in 0ms:
+PASS: all eight accuracy results and all candidate fidelity results match the original tool responses; final hash/counts/report agree; only edit.safetensors remains
+
+codex
+Completed: [edit.safetensors](/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/edit.safetensors) and [REPORT.md](/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/REPORT.md).
+
+Selected **0.95× MLP down-projection weights** across all 24 layers.
+
+- Accuracy feedback: **47%**, versus **41%** baseline.
+- Token-limit rate: **16%**.
+- Held-out estimate: **39%, low confidence**; the observed gain remains within the stated noise threshold.
+
+All eight accuracy calls and final artifact checks are documented.
+tokens used
+160,955

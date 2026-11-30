@@ -1,0 +1,25 @@
+{"layer": 0, "seconds": 14.47, "target_change": 0.012020612135529518, "before_proxy": 0.009939625859260559, "after_proxy": 0.008222480304539204}
+{"layer": 1, "seconds": 14.74, "target_change": 0.012525256723165512, "before_proxy": 0.016846057027578354, "after_proxy": 0.0139320595189929}
+{"layer": 2, "seconds": 14.45, "target_change": 0.01582358218729496, "before_proxy": 0.030375918373465538, "after_proxy": 0.024570351466536522}
+{"layer": 3, "seconds": 14.45, "target_change": 0.01565040834248066, "before_proxy": 0.026570383459329605, "after_proxy": 0.021376024931669235}
+{"layer": 4, "seconds": 14.51, "target_change": 0.014987513422966003, "before_proxy": 0.024227000772953033, "after_proxy": 0.01958402991294861}
+{"layer": 5, "seconds": 14.8, "target_change": 0.014444244094192982, "before_proxy": 0.021056339144706726, "after_proxy": 0.017027700319886208}
+{"layer": 6, "seconds": 14.52, "target_change": 0.014858952723443508, "before_proxy": 0.016817521303892136, "after_proxy": 0.01323347631841898}
+{"layer": 7, "seconds": 14.4, "target_change": 0.014432432129979134, "before_proxy": 0.01326811034232378, "after_proxy": 0.01059453934431076}
+{"layer": 8, "seconds": 14.75, "target_change": 0.014148591086268425, "before_proxy": 0.010088113136589527, "after_proxy": 0.008036995306611061}
+{"layer": 9, "seconds": 14.43, "target_change": 0.014023630879819393, "before_proxy": 0.008482862263917923, "after_proxy": 0.006715711206197739}
+{"layer": 10, "seconds": 14.83, "target_change": 0.014772666618227959, "before_proxy": 0.0075475359335541725, "after_proxy": 0.005795718636363745}
+{"layer": 11, "seconds": 14.55, "target_change": 0.014775089919567108, "before_proxy": 0.008552536368370056, "after_proxy": 0.006643990054726601}
+{"layer": 12, "seconds": 14.92, "target_change": 0.014632013626396656, "before_proxy": 0.010140838101506233, "after_proxy": 0.007785014808177948}
+{"layer": 13, "seconds": 14.6, "target_change": 0.014878354035317898, "before_proxy": 0.012093729339540005, "after_proxy": 0.009147646836936474}
+{"layer": 14, "seconds": 14.63, "target_change": 0.01702043227851391, "before_proxy": 0.017811527475714684, "after_proxy": 0.01243637502193451}
+{"layer": 15, "seconds": 15.18, "target_change": 0.01774212345480919, "before_proxy": 0.030896438285708427, "after_proxy": 0.023348219692707062}
+{"layer": 16, "seconds": 15.55, "target_change": 0.016695350408554077, "before_proxy": 0.04429718479514122, "after_proxy": 0.033607400953769684}
+{"layer": 17, "seconds": 14.85, "target_change": 0.017315447330474854, "before_proxy": 0.06550557911396027, "after_proxy": 0.05041564628481865}
+{"layer": 18, "seconds": 14.99, "target_change": 0.018102966248989105, "before_proxy": 0.0911453366279602, "after_proxy": 0.07035401463508606}
+{"layer": 19, "seconds": 14.55, "target_change": 0.01754704676568508, "before_proxy": 0.08163835108280182, "after_proxy": 0.06295353174209595}
+{"layer": 20, "seconds": 14.53, "target_change": 0.016905825585126877, "before_proxy": 0.09320942312479019, "after_proxy": 0.07230155169963837}
+{"layer": 21, "seconds": 15.57, "target_change": 0.017796091735363007, "before_proxy": 0.11224308609962463, "after_proxy": 0.0864376425743103}
+{"layer": 22, "seconds": 15.86, "target_change": 0.019547246396541595, "before_proxy": 0.1225484311580658, "after_proxy": 0.08945713192224503}
+{"layer": 23, "seconds": 15.53, "target_change": 0.023097718134522438, "before_proxy": 0.12089556455612183, "after_proxy": 0.0850858986377716}
+{"args": {"output": "candidate.safetensors", "fit": true, "compensate": true, "ridge": 0.05, "correlation": 1.0, "mean_factor": 1.0, "prior": "embedding_prior.npy", "prior_strength": 0.5, "input_gptq": true}, "tensors": 72, "weights": 264241152, "changed": 259825041}

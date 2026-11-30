@@ -29,7 +29,8 @@ quant:
 # forward.py budget (used by agent-facing steps)
 forward:
   budget: 20            # generation prompts per agent run
-  fidelity_budget: 100  # --fidelity calls per agent run
+  fidelity_budget: 50   # --fidelity calls per agent run
+  accuracy_budget: 8    # --accuracy calls (100 train problems each) per agent run
   log: results/forward_calls.jsonl
 
 eval:
