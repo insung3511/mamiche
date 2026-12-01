@@ -155,3 +155,8 @@ New tool: `forward.py --accuracy` (100 GSM8K train problems per call, ~7 min, bu
 ### Step 2-q4acc held-out results
 
 On the 300-problem test with two sampling seeds: original 37.5%, Astra 36.8% (−0.7 points, CI −5.1 to +3.8), GPTQ-MLP 44.7% (+7.2, p = 0.002). The practice gain was selection bias. Under data-free rules, Astra has not improved 4-bit accuracy; measured activation statistics look like the missing ingredient. Results: [Step 2-q4acc](../experiments/exp1_step2_q4acc/RESULTS.md).
+
+### Consolidated review of all results
+
+All accuracy comparisons were recomputed from the per-problem outputs (`code/scripts/stats_all.py`, exact sign tests, Holm correction over 19 accuracy tests, problem-level permutation test for the two-seed pool). Holding up: the public edit survives 4/8-bit; 8-bit ≫ 4-bit at n=300; GPTQ-MLP +7.2 pts over two seeds (p = 0.003); Astra's edits give no accuracy gain. Not holding up: every n=50 Astra gain; the n=200 drop in runaway answers (did not replicate at n=300); GPTQ-MLP's single-seed p = 0.012 after correction. Astra's 22% held-out KL cut is probably real but has no CI yet (only mean KL was saved). Also corrected the q4acc held-out KL statement (the edit is ~5% worse, not unchanged). Details: [Findings](FINDINGS.md).
+
