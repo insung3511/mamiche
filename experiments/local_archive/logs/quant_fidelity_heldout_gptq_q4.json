@@ -1,0 +1,6 @@
+{
+ "method": "gptq",
+ "mean_kl": 16.451109,
+ "top1_agree": 0.0,
+ "tokens": 20376
+}

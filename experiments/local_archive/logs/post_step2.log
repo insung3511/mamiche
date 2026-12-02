@@ -1,0 +1,56 @@
+random permutation control, layers [10, 11, 12, 13, 14, 15]
+### eval --variant base --bits 8 --no-think --max-tokens 2048 --weights ../runs/step2_edge_r1/workspace/edit.safetensors --tag _astra
+[INFO] Quantized model with 8.505 bits per weight.
+[base_q8_nothink_2048_astra] 16/50 acc=0.688 73s
+[base_q8_nothink_2048_astra] 32/50 acc=0.719 136s
+[base_q8_nothink_2048_astra] 48/50 acc=0.646 212s
+[base_q8_nothink_2048_astra] 50/50 acc=0.660 219s
+{'condition': 'base_q8_nothink_2048_astra', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 8, 'thinking': False, 'max_tokens': 2048, 'n': 50, 'acc_at_budget': {1024: 0.64, 2048: 0.66}, 'finished_within': {1024: 0.84, 2048: 0.86}, 'acc': 0.66, 'hit_limit': 0.14, 'no_answer': 0.14, 'mean_tokens': 701.2, 'seconds': 219, 'tok_per_s': 159.9, 'peak_mem_gb': 2.07, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 8 --no-think --max-tokens 2048 --weights ../runs/step2_edge_r1/workspace/random_control.safetensors --tag _astra_random
+[INFO] Quantized model with 8.505 bits per weight.
+[base_q8_nothink_2048_astra_random] 16/50 acc=0.625 71s
+[base_q8_nothink_2048_astra_random] 32/50 acc=0.625 141s
+[base_q8_nothink_2048_astra_random] 48/50 acc=0.625 217s
+[base_q8_nothink_2048_astra_random] 50/50 acc=0.600 227s
+{'condition': 'base_q8_nothink_2048_astra_random', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 8, 'thinking': False, 'max_tokens': 2048, 'n': 50, 'acc_at_budget': {1024: 0.52, 2048: 0.6}, 'finished_within': {1024: 0.78, 2048: 0.88}, 'acc': 0.6, 'hit_limit': 0.12, 'no_answer': 0.1, 'mean_tokens': 733.0, 'seconds': 227, 'tok_per_s': 161.4, 'peak_mem_gb': 2.07, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 8 --no-think --max-tokens 2048 --tag _ref
+[INFO] Quantized model with 8.505 bits per weight.
+[base_q8_nothink_2048_ref] 16/50 acc=0.562 71s
+[base_q8_nothink_2048_ref] 32/50 acc=0.562 151s
+[base_q8_nothink_2048_ref] 48/50 acc=0.542 229s
+[base_q8_nothink_2048_ref] 50/50 acc=0.560 235s
+{'condition': 'base_q8_nothink_2048_ref', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 8, 'thinking': False, 'max_tokens': 2048, 'n': 50, 'acc_at_budget': {1024: 0.48, 2048: 0.56}, 'finished_within': {1024: 0.68, 2048: 0.84}, 'acc': 0.56, 'hit_limit': 0.16, 'no_answer': 0.16, 'mean_tokens': 848.1, 'seconds': 235, 'tok_per_s': 180.3, 'peak_mem_gb': 2.07, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 4 --no-think --max-tokens 2048 --weights ../runs/step2_edge_r1/workspace/edit.safetensors --tag _astra
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_astra] 16/50 acc=0.312 59s
+[base_q4_nothink_2048_astra] 32/50 acc=0.406 122s
+[base_q4_nothink_2048_astra] 48/50 acc=0.438 176s
+[base_q4_nothink_2048_astra] 50/50 acc=0.420 196s
+{'condition': 'base_q4_nothink_2048_astra', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 50, 'acc_at_budget': {1024: 0.42, 2048: 0.42}, 'finished_within': {1024: 0.8, 2048: 0.88}, 'acc': 0.42, 'hit_limit': 0.12, 'no_answer': 0.12, 'mean_tokens': 693.5, 'seconds': 196, 'tok_per_s': 176.5, 'peak_mem_gb': 1.77, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 4 --no-think --max-tokens 2048 --weights ../runs/step2_edge_r1/workspace/random_control.safetensors --tag _astra_random
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_astra_random] 16/50 acc=0.375 64s
+[base_q4_nothink_2048_astra_random] 32/50 acc=0.281 141s
+[base_q4_nothink_2048_astra_random] 48/50 acc=0.292 216s
+[base_q4_nothink_2048_astra_random] 50/50 acc=0.300 223s
+{'condition': 'base_q4_nothink_2048_astra_random', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 50, 'acc_at_budget': {1024: 0.26, 2048: 0.3}, 'finished_within': {1024: 0.66, 2048: 0.72}, 'acc': 0.3, 'hit_limit': 0.28, 'no_answer': 0.28, 'mean_tokens': 936.5, 'seconds': 223, 'tok_per_s': 210.4, 'peak_mem_gb': 1.77, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 4 --no-think --max-tokens 2048 --tag _ref
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_ref] 16/50 acc=0.438 73s
+[base_q4_nothink_2048_ref] 32/50 acc=0.250 150s
+[base_q4_nothink_2048_ref] 48/50 acc=0.271 241s
+[base_q4_nothink_2048_ref] 50/50 acc=0.260 275s
+{'condition': 'base_q4_nothink_2048_ref', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 50, 'acc_at_budget': {1024: 0.24, 2048: 0.26}, 'finished_within': {1024: 0.64, 2048: 0.66}, 'acc': 0.26, 'hit_limit': 0.34, 'no_answer': 0.34, 'mean_tokens': 992.0, 'seconds': 275, 'tok_per_s': 180.5, 'peak_mem_gb': 1.77, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### quant fidelity
+[INFO] Quantized model with 8.505 bits per weight.
+[INFO] Quantized model with 8.505 bits per weight.
+[INFO] Quantized model with 8.505 bits per weight.
+[INFO] Quantized model with 4.508 bits per weight.
+[INFO] Quantized model with 4.508 bits per weight.
+[INFO] Quantized model with 4.508 bits per weight.
+Traceback (most recent call last):
+  File "/Users/bahk_insung/Documents/wsp-edge/scripts/quant_fidelity.py", line 37, in <module>
+    lp_ref = mx.log_softmax(ref(x)[0].astype(mx.float32), axis=-1)
+             ^^^^^^^^^^^^^^
+AttributeError: module 'mlx.core' has no attribute 'log_softmax'
+ALL_DONE

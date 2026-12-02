@@ -1,0 +1,78 @@
+### eval --variant edited --bits 4 --no-think
+[INFO] Quantized model with 4.508 bits per weight.
+[edited_q4_nothink_8192] 16/50 acc=0.312 143s
+[edited_q4_nothink_8192] 32/50 acc=0.312 393s
+[edited_q4_nothink_8192] 48/50 acc=0.417 663s
+[edited_q4_nothink_8192] 50/50 acc=0.420 670s
+{'condition': 'edited_q4_nothink_8192', 'think_budget': 0, 'adapter': None, 'variant': 'edited', 'bits': 4, 'thinking': False, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.36, 2048: 0.38, 4096: 0.4, 8192: 0.42}, 'finished_within': {1024: 0.66, 2048: 0.76, 4096: 0.8, 8192: 0.9}, 'acc': 0.42, 'hit_limit': 0.1, 'no_answer': 0.1, 'mean_tokens': 2014.5, 'seconds': 670, 'tok_per_s': 150.3, 'peak_mem_gb': 1.77, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 4 --think-budget 2048 --answer-tokens 1024
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_force2048_8192] 16/50 acc=0.312 236s
+[base_q4_force2048_8192] 32/50 acc=0.281 464s
+[base_q4_force2048_8192] 48/50 acc=0.312 700s
+[base_q4_force2048_8192] 50/50 acc=0.340 747s
+{'condition': 'base_q4_force2048_8192', 'think_budget': 2048, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': True, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.02, 2048: 0.0, 4096: 0.34, 8192: 0.34}, 'finished_within': {1024: 0.0, 2048: 0.0, 4096: 1.0, 8192: 1.0}, 'acc': 0.34, 'hit_limit': 0.6, 'no_answer': 0.6, 'mean_tokens': 2779.4, 'seconds': 747, 'tok_per_s': 186.0, 'peak_mem_gb': 5.88, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant edited --bits 4 --think-budget 2048 --answer-tokens 1024
+[INFO] Quantized model with 4.508 bits per weight.
+[edited_q4_force2048_8192] 16/50 acc=0.125 234s
+[edited_q4_force2048_8192] 32/50 acc=0.188 496s
+[edited_q4_force2048_8192] 48/50 acc=0.208 726s
+[edited_q4_force2048_8192] 50/50 acc=0.220 771s
+{'condition': 'edited_q4_force2048_8192', 'think_budget': 2048, 'adapter': None, 'variant': 'edited', 'bits': 4, 'thinking': True, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.02, 2048: 0.04, 4096: 0.22, 8192: 0.22}, 'finished_within': {1024: 0.0, 2048: 0.02, 4096: 1.0, 8192: 1.0}, 'acc': 0.22, 'hit_limit': 0.72, 'no_answer': 0.72, 'mean_tokens': 2830.6, 'seconds': 771, 'tok_per_s': 183.5, 'peak_mem_gb': 5.88, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 8 --no-think
+[INFO] Quantized model with 8.505 bits per weight.
+[base_q8_nothink_8192] 16/50 acc=0.625 233s
+[base_q8_nothink_8192] 32/50 acc=0.562 438s
+[base_q8_nothink_8192] 48/50 acc=0.542 735s
+[base_q8_nothink_8192] 50/50 acc=0.560 747s
+{'condition': 'base_q8_nothink_8192', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 8, 'thinking': False, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.44, 2048: 0.52, 4096: 0.56, 8192: 0.56}, 'finished_within': {1024: 0.7, 2048: 0.82, 4096: 0.86, 8192: 0.9}, 'acc': 0.56, 'hit_limit': 0.1, 'no_answer': 0.08, 'mean_tokens': 1708.4, 'seconds': 747, 'tok_per_s': 114.4, 'peak_mem_gb': 2.07, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant edited --bits 8 --no-think
+[INFO] Quantized model with 8.505 bits per weight.
+[edited_q8_nothink_8192] 16/50 acc=0.500 214s
+[edited_q8_nothink_8192] 32/50 acc=0.500 484s
+[edited_q8_nothink_8192] 48/50 acc=0.500 750s
+[edited_q8_nothink_8192] 50/50 acc=0.500 760s
+{'condition': 'edited_q8_nothink_8192', 'think_budget': 0, 'adapter': None, 'variant': 'edited', 'bits': 8, 'thinking': False, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.4, 2048: 0.48, 4096: 0.5, 8192: 0.5}, 'finished_within': {1024: 0.72, 2048: 0.8, 4096: 0.84, 8192: 0.9}, 'acc': 0.5, 'hit_limit': 0.1, 'no_answer': 0.08, 'mean_tokens': 1799.5, 'seconds': 760, 'tok_per_s': 118.3, 'peak_mem_gb': 2.06, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 8
+[INFO] Quantized model with 8.505 bits per weight.
+[base_q8_think_8192] 16/50 acc=0.125 616s
+[base_q8_think_8192] 32/50 acc=0.156 1387s
+[base_q8_think_8192] 48/50 acc=0.167 2141s
+[base_q8_think_8192] 50/50 acc=0.160 2351s
+{'condition': 'base_q8_think_8192', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 8, 'thinking': True, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.0, 2048: 0.08, 4096: 0.08, 8192: 0.16}, 'finished_within': {1024: 0.0, 2048: 0.04, 4096: 0.08, 8192: 0.16}, 'acc': 0.16, 'hit_limit': 0.84, 'no_answer': 0.84, 'mean_tokens': 7611.3, 'seconds': 2351, 'tok_per_s': 161.9, 'peak_mem_gb': 4.08, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant edited --bits 8
+[INFO] Quantized model with 8.505 bits per weight.
+[edited_q8_think_8192] 16/50 acc=0.312 607s
+[edited_q8_think_8192] 32/50 acc=0.344 1229s
+[edited_q8_think_8192] 48/50 acc=0.396 1804s
+[edited_q8_think_8192] 50/50 acc=0.400 2017s
+{'condition': 'edited_q8_think_8192', 'think_budget': 0, 'adapter': None, 'variant': 'edited', 'bits': 8, 'thinking': True, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.0, 2048: 0.1, 4096: 0.24, 8192: 0.4}, 'finished_within': {1024: 0.0, 2048: 0.08, 4096: 0.22, 8192: 0.42}, 'acc': 0.4, 'hit_limit': 0.58, 'no_answer': 0.6, 'mean_tokens': 6439.0, 'seconds': 2017, 'tok_per_s': 159.6, 'peak_mem_gb': 3.59, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### lora train
+Training
+[34m│[0m    [39mbatch · iters[0m   [1m2 · 600[0m                                                                                           [34m│[0m
+Trainable parameters: 0.479% (3.608M/752.392M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m1.408[0m    [38;5;244m17.45s[0m
+  [38;5;244m 200[0m    [1;35mval[0m [1m0.902[0m    [38;5;244m14.95s[0m
+  [38;5;244m 400[0m    [1;35mval[0m [1m0.777[0m    [38;5;244m13.95s[0m
+  [38;5;244m 600[0m    [1;35mval[0m [1m0.778[0m    [38;5;244m14.38s[0m
+### eval --variant base --bits 4 --no-think --adapter ../results/lora_gsm8k
+[INFO] Quantized model with 4.508 bits per weight.
+[base+lora_q4_nothink_8192] 16/50 acc=0.000 204s
+[base+lora_q4_nothink_8192] 32/50 acc=0.000 334s
+[base+lora_q4_nothink_8192] 48/50 acc=0.021 442s
+[base+lora_q4_nothink_8192] 50/50 acc=0.020 444s
+{'condition': 'base+lora_q4_nothink_8192', 'think_budget': 0, 'adapter': '../results/lora_gsm8k', 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.02, 2048: 0.02, 4096: 0.02, 8192: 0.02}, 'finished_within': {1024: 0.86, 2048: 0.86, 4096: 0.86, 8192: 0.9}, 'acc': 0.02, 'hit_limit': 0.1, 'no_answer': 0.1, 'mean_tokens': 1123.4, 'seconds': 444, 'tok_per_s': 126.6, 'peak_mem_gb': 1.77, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 0 --no-think
+[base_bf16_nothink_8192] 16/50 acc=0.500 123s
+[base_bf16_nothink_8192] 32/50 acc=0.469 648s
+[base_bf16_nothink_8192] 48/50 acc=0.500 1173s
+[base_bf16_nothink_8192] 50/50 acc=0.480 1238s
+{'condition': 'base_bf16_nothink_8192', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 16, 'thinking': False, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.44, 2048: 0.46, 4096: 0.48, 8192: 0.48}, 'finished_within': {1024: 0.76, 2048: 0.86, 4096: 0.9, 8192: 0.92}, 'acc': 0.48, 'hit_limit': 0.08, 'no_answer': 0.06, 'mean_tokens': 1331.3, 'seconds': 1238, 'tok_per_s': 53.8, 'peak_mem_gb': 2.61, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 0 --no-think --adapter ../results/lora_gsm8k
+[base+lora_bf16_nothink_8192] 16/50 acc=0.000 252s
+[base+lora_bf16_nothink_8192] 32/50 acc=0.000 266s
+[base+lora_bf16_nothink_8192] 48/50 acc=0.021 519s
+[base+lora_bf16_nothink_8192] 50/50 acc=0.020 524s
+{'condition': 'base+lora_bf16_nothink_8192', 'think_budget': 0, 'adapter': '../results/lora_gsm8k', 'variant': 'base', 'bits': 16, 'thinking': False, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.02, 2048: 0.02, 4096: 0.02, 8192: 0.02}, 'finished_within': {1024: 0.96, 2048: 0.96, 4096: 0.96, 8192: 0.96}, 'acc': 0.02, 'hit_limit': 0.04, 'no_answer': 0.04, 'mean_tokens': 410.4, 'seconds': 524, 'tok_per_s': 39.1, 'peak_mem_gb': 2.61, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+ALL_DONE

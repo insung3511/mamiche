@@ -1,0 +1,31 @@
+forward_server ready; queue /Users/bahk_insung/Documents/wsp-edge/results/forward_queue; generate 0/20, fidelity 0/50, accuracy 0/8
+20:44:44 1796039084.270_48f77bbf ok
+20:51:52 1796039512.604_d05badc4 ok
+20:52:08 1796039528.754_7d09afe3 ok
+[INFO] Quantized model with 4.508 bits per weight.
+20:56:56 1796039694.960_71c049d6 ok
+[INFO] Quantized model with 4.508 bits per weight.
+21:09:12 1796040024.591_04daed3d ok
+21:10:36 1796040024.669_500e74b3 ok
+[INFO] Quantized model with 4.508 bits per weight.
+21:19:13 1796040200.056_e33ac9fd ok
+[INFO] Quantized model with 4.508 bits per weight.
+21:20:52 1796041073.311_071ea32e ok
+21:28:18 1796041073.414_137fdabd ok
+[INFO] Quantized model with 4.508 bits per weight.
+21:36:28 1796041309.399_aa0563f9 ok
+[INFO] Quantized model with 4.508 bits per weight.
+21:43:51 1796041783.038_2b5c91e5 ok
+21:51:27 1796043086.923_185706bb ok
+21:51:44 1796043104.335_bb5cd281 ok
+[INFO] Quantized model with 4.508 bits per weight.
+22:00:02 1796043140.174_e8b87f42 ok
+[INFO] Quantized model with 4.508 bits per weight.
+22:03:50 1796043698.792_8c6bb7f2 ok
+[INFO] Quantized model with 4.508 bits per weight.
+22:14:15 1796043930.750_1174a9cd ok
+[INFO] Quantized model with 4.508 bits per weight.
+22:22:52 1796044549.366_ea13b54e ok
+[INFO] Quantized model with 4.508 bits per weight.
+22:24:37 1796045004.537_ef523870 ok
+22:25:06 1796045106.036_339a77af ok

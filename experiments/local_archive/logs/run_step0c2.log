@@ -1,0 +1,22 @@
+### lora train
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 600[0m                                                                                           [34m│[0m
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.344[0m    [38;5;244m14.73s[0m
+    train_model(args, model, train_set, valid_set, training_callback)
+    mx.eval(state, losses, n_tokens, grad_accum)
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+### eval --variant base --bits 8 --no-think --adapter ../results/lora_selfdistill --tag _sd
+[INFO] Quantized model with 8.505 bits per weight.
+[base+lora_q8_nothink_8192_sd] 16/50 acc=0.500 117s
+[base+lora_q8_nothink_8192_sd] 32/50 acc=0.469 286s
+[base+lora_q8_nothink_8192_sd] 48/50 acc=0.521 473s
+[base+lora_q8_nothink_8192_sd] 50/50 acc=0.520 543s
+{'condition': 'base+lora_q8_nothink_8192_sd', 'think_budget': 0, 'adapter': '../results/lora_selfdistill', 'variant': 'base', 'bits': 8, 'thinking': False, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.46, 2048: 0.48, 4096: 0.52, 8192: 0.52}, 'finished_within': {1024: 0.76, 2048: 0.86, 4096: 0.94, 8192: 0.98}, 'acc': 0.52, 'hit_limit': 0.02, 'no_answer': 0.02, 'mean_tokens': 1142.7, 'seconds': 543, 'tok_per_s': 105.1, 'peak_mem_gb': 2.07, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 4 --no-think --adapter ../results/lora_selfdistill --tag _sd
+[INFO] Quantized model with 4.508 bits per weight.
+[base+lora_q4_nothink_8192_sd] 16/50 acc=0.312 128s
+[base+lora_q4_nothink_8192_sd] 32/50 acc=0.250 270s
+[base+lora_q4_nothink_8192_sd] 48/50 acc=0.333 438s
+[base+lora_q4_nothink_8192_sd] 50/50 acc=0.340 449s
+{'condition': 'base+lora_q4_nothink_8192_sd', 'think_budget': 0, 'adapter': '../results/lora_selfdistill', 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 8192, 'n': 50, 'acc_at_budget': {1024: 0.3, 2048: 0.34, 4096: 0.34, 8192: 0.34}, 'finished_within': {1024: 0.82, 2048: 0.9, 4096: 0.92, 8192: 0.92}, 'acc': 0.34, 'hit_limit': 0.08, 'no_answer': 0.06, 'mean_tokens': 1182.4, 'seconds': 449, 'tok_per_s': 131.8, 'peak_mem_gb': 1.77, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+ALL_DONE

@@ -1,0 +1,12 @@
+### heldout fidelity
+edit_q4 {'mean_kl': 0.12195, 'top1_agree': 0.90361}
+edit_q8 {'mean_kl': 0.00301, 'top1_agree': 0.9838}
+edit_bf16 {'mean_kl': 0.002318, 'top1_agree': 0.98577}
+### eval --variant base --bits 4 --no-think --max-tokens 2048 --weights ../runs/step2_q4_r1/workspace/edit.safetensors --tag _astraq4
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_astraq4] 16/50 acc=0.562 56s
+[base_q4_nothink_2048_astraq4] 32/50 acc=0.500 115s
+[base_q4_nothink_2048_astraq4] 48/50 acc=0.500 183s
+[base_q4_nothink_2048_astraq4] 50/50 acc=0.500 188s
+{'condition': 'base_q4_nothink_2048_astraq4', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 50, 'acc_at_budget': {1024: 0.48, 2048: 0.5}, 'finished_within': {1024: 0.82, 2048: 0.9}, 'acc': 0.5, 'hit_limit': 0.1, 'no_answer': 0.12, 'mean_tokens': 683.0, 'seconds': 188, 'tok_per_s': 181.7, 'peak_mem_gb': 1.77, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+ALL_DONE

@@ -1,0 +1,109 @@
+### eval --variant base --no-think --max-tokens 2048 --n 300 --bits 4 --tag _n300
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_n300] 16/300 acc=0.438 72s
+[base_q4_nothink_2048_n300] 32/300 acc=0.250 146s
+[base_q4_nothink_2048_n300] 48/300 acc=0.271 227s
+[base_q4_nothink_2048_n300] 64/300 acc=0.250 288s
+[base_q4_nothink_2048_n300] 80/300 acc=0.300 352s
+[base_q4_nothink_2048_n300] 96/300 acc=0.302 413s
+[base_q4_nothink_2048_n300] 112/300 acc=0.304 482s
+[base_q4_nothink_2048_n300] 128/300 acc=0.328 539s
+[base_q4_nothink_2048_n300] 144/300 acc=0.333 598s
+[base_q4_nothink_2048_n300] 160/300 acc=0.312 670s
+[base_q4_nothink_2048_n300] 176/300 acc=0.341 717s
+[base_q4_nothink_2048_n300] 192/300 acc=0.333 785s
+[base_q4_nothink_2048_n300] 208/300 acc=0.337 845s
+[base_q4_nothink_2048_n300] 224/300 acc=0.335 907s
+[base_q4_nothink_2048_n300] 240/300 acc=0.342 958s
+[base_q4_nothink_2048_n300] 256/300 acc=0.355 1015s
+[base_q4_nothink_2048_n300] 272/300 acc=0.368 1061s
+[base_q4_nothink_2048_n300] 288/300 acc=0.365 1128s
+[base_q4_nothink_2048_n300] 300/300 acc=0.367 1180s
+{'condition': 'base_q4_nothink_2048_n300', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 300, 'acc_at_budget': {1024: 0.3633, 2048: 0.3667}, 'finished_within': {1024: 0.7867, 2048: 0.8067}, 'acc': 0.3667, 'hit_limit': 0.1933, 'no_answer': 0.19, 'mean_tokens': 749.1, 'seconds': 1180, 'tok_per_s': 190.5, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --no-think --max-tokens 2048 --n 300 --bits 4 --weights ../runs/step2_q4_r1/workspace/edit.safetensors --tag _astraq4_n300
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_astraq4_n300] 16/300 acc=0.562 56s
+[base_q4_nothink_2048_astraq4_n300] 32/300 acc=0.500 114s
+[base_q4_nothink_2048_astraq4_n300] 48/300 acc=0.500 180s
+[base_q4_nothink_2048_astraq4_n300] 64/300 acc=0.438 251s
+[base_q4_nothink_2048_astraq4_n300] 80/300 acc=0.412 309s
+[base_q4_nothink_2048_astraq4_n300] 96/300 acc=0.406 367s
+[base_q4_nothink_2048_astraq4_n300] 112/300 acc=0.375 433s
+[base_q4_nothink_2048_astraq4_n300] 128/300 acc=0.383 490s
+[base_q4_nothink_2048_astraq4_n300] 144/300 acc=0.361 552s
+[base_q4_nothink_2048_astraq4_n300] 160/300 acc=0.350 629s
+[base_q4_nothink_2048_astraq4_n300] 176/300 acc=0.364 687s
+[base_q4_nothink_2048_astraq4_n300] 192/300 acc=0.354 744s
+[base_q4_nothink_2048_astraq4_n300] 208/300 acc=0.351 818s
+[base_q4_nothink_2048_astraq4_n300] 224/300 acc=0.348 878s
+[base_q4_nothink_2048_astraq4_n300] 240/300 acc=0.350 932s
+[base_q4_nothink_2048_astraq4_n300] 256/300 acc=0.355 1000s
+[base_q4_nothink_2048_astraq4_n300] 272/300 acc=0.368 1064s
+[base_q4_nothink_2048_astraq4_n300] 288/300 acc=0.365 1126s
+[base_q4_nothink_2048_astraq4_n300] 300/300 acc=0.363 1179s
+{'condition': 'base_q4_nothink_2048_astraq4_n300', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 300, 'acc_at_budget': {1024: 0.3567, 2048: 0.3633}, 'finished_within': {1024: 0.7767, 2048: 0.8333}, 'acc': 0.3633, 'hit_limit': 0.1667, 'no_answer': 0.17, 'mean_tokens': 757.3, 'seconds': 1179, 'tok_per_s': 192.6, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --no-think --max-tokens 2048 --n 300 --model-path ../results/baselines/awq_q4 --bits 4 --tag _awq_n300
+[base_q4_nothink_2048_awq_n300] 16/300 acc=0.312 55s
+[base_q4_nothink_2048_awq_n300] 32/300 acc=0.250 130s
+[base_q4_nothink_2048_awq_n300] 48/300 acc=0.354 201s
+[base_q4_nothink_2048_awq_n300] 64/300 acc=0.297 284s
+[base_q4_nothink_2048_awq_n300] 80/300 acc=0.312 339s
+[base_q4_nothink_2048_awq_n300] 96/300 acc=0.344 403s
+[base_q4_nothink_2048_awq_n300] 112/300 acc=0.357 465s
+[base_q4_nothink_2048_awq_n300] 128/300 acc=0.375 521s
+[base_q4_nothink_2048_awq_n300] 144/300 acc=0.382 569s
+[base_q4_nothink_2048_awq_n300] 160/300 acc=0.369 618s
+[base_q4_nothink_2048_awq_n300] 176/300 acc=0.364 683s
+[base_q4_nothink_2048_awq_n300] 192/300 acc=0.359 762s
+[base_q4_nothink_2048_awq_n300] 208/300 acc=0.351 862s
+[base_q4_nothink_2048_awq_n300] 224/300 acc=0.353 939s
+[base_q4_nothink_2048_awq_n300] 240/300 acc=0.346 1020s
+[base_q4_nothink_2048_awq_n300] 256/300 acc=0.359 1095s
+[base_q4_nothink_2048_awq_n300] 272/300 acc=0.371 1165s
+[base_q4_nothink_2048_awq_n300] 288/300 acc=0.368 1243s
+[base_q4_nothink_2048_awq_n300] 300/300 acc=0.370 1307s
+{'condition': 'base_q4_nothink_2048_awq_n300', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 300, 'acc_at_budget': {1024: 0.3467, 2048: 0.37}, 'finished_within': {1024: 0.7667, 2048: 0.8267}, 'acc': 0.37, 'hit_limit': 0.1733, 'no_answer': 0.1767, 'mean_tokens': 766.6, 'seconds': 1307, 'tok_per_s': 176.0, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --no-think --max-tokens 2048 --n 300 --model-path ../results/baselines/gptq_mlp_q4 --bits 4 --tag _gptqmlp_n300
+[base_q4_nothink_2048_gptqmlp_n300] 16/300 acc=0.500 71s
+[base_q4_nothink_2048_gptqmlp_n300] 32/300 acc=0.469 161s
+[base_q4_nothink_2048_gptqmlp_n300] 48/300 acc=0.500 249s
+[base_q4_nothink_2048_gptqmlp_n300] 64/300 acc=0.469 321s
+[base_q4_nothink_2048_gptqmlp_n300] 80/300 acc=0.450 389s
+[base_q4_nothink_2048_gptqmlp_n300] 96/300 acc=0.458 451s
+[base_q4_nothink_2048_gptqmlp_n300] 112/300 acc=0.455 513s
+[base_q4_nothink_2048_gptqmlp_n300] 128/300 acc=0.469 584s
+[base_q4_nothink_2048_gptqmlp_n300] 144/300 acc=0.451 651s
+[base_q4_nothink_2048_gptqmlp_n300] 160/300 acc=0.431 733s
+[base_q4_nothink_2048_gptqmlp_n300] 176/300 acc=0.455 771s
+[base_q4_nothink_2048_gptqmlp_n300] 192/300 acc=0.448 818s
+[base_q4_nothink_2048_gptqmlp_n300] 208/300 acc=0.442 876s
+[base_q4_nothink_2048_gptqmlp_n300] 224/300 acc=0.442 924s
+[base_q4_nothink_2048_gptqmlp_n300] 240/300 acc=0.429 969s
+[base_q4_nothink_2048_gptqmlp_n300] 256/300 acc=0.426 1026s
+[base_q4_nothink_2048_gptqmlp_n300] 272/300 acc=0.445 1072s
+[base_q4_nothink_2048_gptqmlp_n300] 288/300 acc=0.441 1128s
+[base_q4_nothink_2048_gptqmlp_n300] 300/300 acc=0.447 1176s
+{'condition': 'base_q4_nothink_2048_gptqmlp_n300', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 300, 'acc_at_budget': {1024: 0.4233, 2048: 0.4467}, 'finished_within': {1024: 0.84, 2048: 0.8967}, 'acc': 0.4467, 'hit_limit': 0.1033, 'no_answer': 0.0967, 'mean_tokens': 643.9, 'seconds': 1176, 'tok_per_s': 164.3, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --no-think --max-tokens 2048 --n 300 --bits 8 --tag _n300
+[INFO] Quantized model with 8.505 bits per weight.
+[base_q8_nothink_2048_n300] 16/300 acc=0.562 68s
+[base_q8_nothink_2048_n300] 32/300 acc=0.562 147s
+[base_q8_nothink_2048_n300] 48/300 acc=0.542 224s
+[base_q8_nothink_2048_n300] 64/300 acc=0.469 305s
+[base_q8_nothink_2048_n300] 80/300 acc=0.475 379s
+[base_q8_nothink_2048_n300] 96/300 acc=0.469 449s
+[base_q8_nothink_2048_n300] 112/300 acc=0.473 519s
+[base_q8_nothink_2048_n300] 128/300 acc=0.500 571s
+[base_q8_nothink_2048_n300] 144/300 acc=0.507 642s
+[base_q8_nothink_2048_n300] 160/300 acc=0.512 719s
+[base_q8_nothink_2048_n300] 176/300 acc=0.540 759s
+[base_q8_nothink_2048_n300] 192/300 acc=0.531 805s
+[base_q8_nothink_2048_n300] 208/300 acc=0.514 874s
+[base_q8_nothink_2048_n300] 224/300 acc=0.500 952s
+[base_q8_nothink_2048_n300] 240/300 acc=0.492 1015s
+[base_q8_nothink_2048_n300] 256/300 acc=0.488 1082s
+[base_q8_nothink_2048_n300] 272/300 acc=0.496 1150s
+[base_q8_nothink_2048_n300] 288/300 acc=0.503 1220s
+[base_q8_nothink_2048_n300] 300/300 acc=0.500 1284s
+{'condition': 'base_q8_nothink_2048_n300', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 8, 'thinking': False, 'max_tokens': 2048, 'n': 300, 'acc_at_budget': {1024: 0.45, 2048: 0.5}, 'finished_within': {1024: 0.7533, 2048: 0.8567}, 'acc': 0.5, 'hit_limit': 0.1433, 'no_answer': 0.14, 'mean_tokens': 766.0, 'seconds': 1284, 'tok_per_s': 179.0, 'peak_mem_gb': 2.16, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+ALL_DONE

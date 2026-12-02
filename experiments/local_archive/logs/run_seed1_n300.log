@@ -1,0 +1,66 @@
+### eval --variant base --no-think --max-tokens 2048 --n 300 --bits 4 --seed 1 --tag _n300_s1
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_n300_s1] 16/300 acc=0.250 72s
+[base_q4_nothink_2048_n300_s1] 32/300 acc=0.219 146s
+[base_q4_nothink_2048_n300_s1] 48/300 acc=0.292 215s
+[base_q4_nothink_2048_n300_s1] 64/300 acc=0.297 261s
+[base_q4_nothink_2048_n300_s1] 80/300 acc=0.325 312s
+[base_q4_nothink_2048_n300_s1] 96/300 acc=0.312 363s
+[base_q4_nothink_2048_n300_s1] 112/300 acc=0.330 423s
+[base_q4_nothink_2048_n300_s1] 128/300 acc=0.352 489s
+[base_q4_nothink_2048_n300_s1] 144/300 acc=0.368 556s
+[base_q4_nothink_2048_n300_s1] 160/300 acc=0.369 624s
+[base_q4_nothink_2048_n300_s1] 176/300 acc=0.386 675s
+[base_q4_nothink_2048_n300_s1] 192/300 acc=0.380 745s
+[base_q4_nothink_2048_n300_s1] 208/300 acc=0.365 823s
+[base_q4_nothink_2048_n300_s1] 224/300 acc=0.366 886s
+[base_q4_nothink_2048_n300_s1] 240/300 acc=0.375 930s
+[base_q4_nothink_2048_n300_s1] 256/300 acc=0.383 994s
+[base_q4_nothink_2048_n300_s1] 272/300 acc=0.397 1052s
+[base_q4_nothink_2048_n300_s1] 288/300 acc=0.389 1124s
+[base_q4_nothink_2048_n300_s1] 300/300 acc=0.383 1182s
+{'condition': 'base_q4_nothink_2048_n300_s1', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 300, 'acc_at_budget': {1024: 0.37, 2048: 0.3833}, 'finished_within': {1024: 0.7433, 2048: 0.7833}, 'acc': 0.3833, 'hit_limit': 0.2167, 'no_answer': 0.2133, 'mean_tokens': 791.9, 'seconds': 1182, 'tok_per_s': 201.0, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 1}
+### eval --variant base --no-think --max-tokens 2048 --n 300 --bits 4 --seed 1 --weights ../runs/step2_q4acc_r1/workspace/edit.safetensors --tag _astraacc_n300_s1
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_astraacc_n300_s1] 16/300 acc=0.250 59s
+[base_q4_nothink_2048_astraacc_n300_s1] 32/300 acc=0.281 123s
+[base_q4_nothink_2048_astraacc_n300_s1] 48/300 acc=0.312 197s
+[base_q4_nothink_2048_astraacc_n300_s1] 64/300 acc=0.312 265s
+[base_q4_nothink_2048_astraacc_n300_s1] 80/300 acc=0.287 330s
+[base_q4_nothink_2048_astraacc_n300_s1] 96/300 acc=0.292 391s
+[base_q4_nothink_2048_astraacc_n300_s1] 112/300 acc=0.304 452s
+[base_q4_nothink_2048_astraacc_n300_s1] 128/300 acc=0.344 504s
+[base_q4_nothink_2048_astraacc_n300_s1] 144/300 acc=0.312 565s
+[base_q4_nothink_2048_astraacc_n300_s1] 160/300 acc=0.300 626s
+[base_q4_nothink_2048_astraacc_n300_s1] 176/300 acc=0.330 685s
+[base_q4_nothink_2048_astraacc_n300_s1] 192/300 acc=0.328 745s
+[base_q4_nothink_2048_astraacc_n300_s1] 208/300 acc=0.317 852s
+[base_q4_nothink_2048_astraacc_n300_s1] 224/300 acc=0.312 926s
+[base_q4_nothink_2048_astraacc_n300_s1] 240/300 acc=0.312 978s
+[base_q4_nothink_2048_astraacc_n300_s1] 256/300 acc=0.324 1047s
+[base_q4_nothink_2048_astraacc_n300_s1] 272/300 acc=0.342 1105s
+[base_q4_nothink_2048_astraacc_n300_s1] 288/300 acc=0.337 1175s
+[base_q4_nothink_2048_astraacc_n300_s1] 300/300 acc=0.333 1232s
+{'condition': 'base_q4_nothink_2048_astraacc_n300_s1', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 300, 'acc_at_budget': {1024: 0.3133, 2048: 0.3333}, 'finished_within': {1024: 0.7367, 2048: 0.7967}, 'acc': 0.3333, 'hit_limit': 0.2033, 'no_answer': 0.2, 'mean_tokens': 819.7, 'seconds': 1232, 'tok_per_s': 199.7, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 1}
+### eval --variant base --no-think --max-tokens 2048 --n 300 --bits 4 --seed 1 --model-path ../results/baselines/gptq_mlp_q4 --tag _gptqmlp_n300_s1
+[base_q4_nothink_2048_gptqmlp_n300_s1] 16/300 acc=0.438 48s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 32/300 acc=0.375 109s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 48/300 acc=0.438 171s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 64/300 acc=0.453 201s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 80/300 acc=0.438 254s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 96/300 acc=0.427 314s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 112/300 acc=0.438 391s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 128/300 acc=0.445 450s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 144/300 acc=0.458 481s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 160/300 acc=0.450 545s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 176/300 acc=0.460 599s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 192/300 acc=0.448 656s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 208/300 acc=0.438 716s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 224/300 acc=0.433 777s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 240/300 acc=0.429 832s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 256/300 acc=0.422 899s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 272/300 acc=0.441 947s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 288/300 acc=0.441 1014s
+[base_q4_nothink_2048_gptqmlp_n300_s1] 300/300 acc=0.447 1042s
+{'condition': 'base_q4_nothink_2048_gptqmlp_n300_s1', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 300, 'acc_at_budget': {1024: 0.4233, 2048: 0.4467}, 'finished_within': {1024: 0.82, 2048: 0.88}, 'acc': 0.4467, 'hit_limit': 0.12, 'no_answer': 0.1167, 'mean_tokens': 682.0, 'seconds': 1042, 'tok_per_s': 196.4, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 1}
+ALL_DONE

@@ -1,0 +1,49 @@
+### eval --variant base --bits 4 --no-think --max-tokens 2048 --n 200 --tag _n200
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_n200] 16/200 acc=0.438 71s
+[base_q4_nothink_2048_n200] 32/200 acc=0.250 143s
+[base_q4_nothink_2048_n200] 48/200 acc=0.271 224s
+[base_q4_nothink_2048_n200] 64/200 acc=0.250 284s
+[base_q4_nothink_2048_n200] 80/200 acc=0.300 357s
+[base_q4_nothink_2048_n200] 96/200 acc=0.302 442s
+[base_q4_nothink_2048_n200] 112/200 acc=0.304 519s
+[base_q4_nothink_2048_n200] 128/200 acc=0.328 580s
+[base_q4_nothink_2048_n200] 144/200 acc=0.333 637s
+[base_q4_nothink_2048_n200] 160/200 acc=0.312 709s
+[base_q4_nothink_2048_n200] 176/200 acc=0.341 757s
+[base_q4_nothink_2048_n200] 192/200 acc=0.333 828s
+[base_q4_nothink_2048_n200] 200/200 acc=0.330 867s
+{'condition': 'base_q4_nothink_2048_n200', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 200, 'acc_at_budget': {1024: 0.325, 2048: 0.33}, 'finished_within': {1024: 0.75, 2048: 0.775}, 'acc': 0.33, 'hit_limit': 0.225, 'no_answer': 0.22, 'mean_tokens': 802.3, 'seconds': 867, 'tok_per_s': 185.0, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 4 --no-think --max-tokens 2048 --n 200 --weights ../runs/step2_q4_r1/workspace/edit.safetensors --tag _astraq4_n200
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_astraq4_n200] 16/200 acc=0.562 55s
+[base_q4_nothink_2048_astraq4_n200] 32/200 acc=0.500 114s
+[base_q4_nothink_2048_astraq4_n200] 48/200 acc=0.500 180s
+[base_q4_nothink_2048_astraq4_n200] 64/200 acc=0.438 251s
+[base_q4_nothink_2048_astraq4_n200] 80/200 acc=0.412 311s
+[base_q4_nothink_2048_astraq4_n200] 96/200 acc=0.406 369s
+[base_q4_nothink_2048_astraq4_n200] 112/200 acc=0.375 437s
+[base_q4_nothink_2048_astraq4_n200] 128/200 acc=0.383 495s
+[base_q4_nothink_2048_astraq4_n200] 144/200 acc=0.361 555s
+[base_q4_nothink_2048_astraq4_n200] 160/200 acc=0.350 629s
+[base_q4_nothink_2048_astraq4_n200] 176/200 acc=0.364 688s
+[base_q4_nothink_2048_astraq4_n200] 192/200 acc=0.354 747s
+[base_q4_nothink_2048_astraq4_n200] 200/200 acc=0.345 790s
+{'condition': 'base_q4_nothink_2048_astraq4_n200', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 200, 'acc_at_budget': {1024: 0.34, 2048: 0.345}, 'finished_within': {1024: 0.79, 2048: 0.86}, 'acc': 0.345, 'hit_limit': 0.14, 'no_answer': 0.145, 'mean_tokens': 742.8, 'seconds': 790, 'tok_per_s': 188.0, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+### eval --variant base --bits 8 --no-think --max-tokens 2048 --n 200 --tag _n200
+[INFO] Quantized model with 8.505 bits per weight.
+[base_q8_nothink_2048_n200] 16/200 acc=0.562 72s
+[base_q8_nothink_2048_n200] 32/200 acc=0.562 156s
+[base_q8_nothink_2048_n200] 48/200 acc=0.542 238s
+[base_q8_nothink_2048_n200] 64/200 acc=0.469 327s
+[base_q8_nothink_2048_n200] 80/200 acc=0.475 405s
+[base_q8_nothink_2048_n200] 96/200 acc=0.469 481s
+[base_q8_nothink_2048_n200] 112/200 acc=0.473 555s
+[base_q8_nothink_2048_n200] 128/200 acc=0.500 608s
+[base_q8_nothink_2048_n200] 144/200 acc=0.507 679s
+[base_q8_nothink_2048_n200] 160/200 acc=0.512 760s
+[base_q8_nothink_2048_n200] 176/200 acc=0.540 801s
+[base_q8_nothink_2048_n200] 192/200 acc=0.531 859s
+[base_q8_nothink_2048_n200] 200/200 acc=0.525 932s
+{'condition': 'base_q8_nothink_2048_n200', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 8, 'thinking': False, 'max_tokens': 2048, 'n': 200, 'acc_at_budget': {1024: 0.475, 2048: 0.525}, 'finished_within': {1024: 0.735, 2048: 0.86}, 'acc': 0.525, 'hit_limit': 0.14, 'no_answer': 0.13, 'mean_tokens': 778.1, 'seconds': 932, 'tok_per_s': 166.9, 'peak_mem_gb': 2.13, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+ALL_DONE

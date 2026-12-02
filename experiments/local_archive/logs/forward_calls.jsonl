@@ -1,0 +1,13 @@
+{"t": 1796039694.9850829, "n": 1, "kind": "fidelity", "variant": "base", "bits": 4, "weights": null}
+{"t": 1796040024.858679, "n": 1, "kind": "accuracy", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors"}
+{"t": 1796040552.873068, "n": 1, "kind": "fidelity", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors"}
+{"t": 1796040637.054664, "n": 1, "kind": "accuracy", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate2.safetensors"}
+{"t": 1796041153.9971771, "n": 1, "kind": "fidelity", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors"}
+{"t": 1796041252.447807, "n": 1, "kind": "accuracy", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors"}
+{"t": 1796041698.7972212, "n": 1, "kind": "accuracy", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate2.safetensors"}
+{"t": 1796042188.877739, "n": 1, "kind": "accuracy", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors"}
+{"t": 1796043140.2911518, "n": 1, "kind": "accuracy", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors"}
+{"t": 1796043698.811566, "n": 1, "kind": "fidelity", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/edit.safetensors"}
+{"t": 1796043930.86411, "n": 1, "kind": "accuracy", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors"}
+{"t": 1796044549.4947789, "n": 1, "kind": "accuracy", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/candidate.safetensors"}
+{"t": 1796045004.760521, "n": 1, "kind": "fidelity", "variant": "base", "bits": 4, "weights": "/Users/bahk_insung/Documents/wsp-edge/runs/step2_q4acc_r1/workspace/edit.safetensors"}

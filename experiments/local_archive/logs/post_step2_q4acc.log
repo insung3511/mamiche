@@ -1,0 +1,27 @@
+### heldout fidelity
+edit_q4 {'mean_kl': 0.165878, 'top1_agree': 0.89753}
+edit_q8 {'mean_kl': 0.004758, 'top1_agree': 0.98003}
+edit_bf16 {'mean_kl': 0.004021, 'top1_agree': 0.98155}
+### eval
+[INFO] Quantized model with 4.508 bits per weight.
+[base_q4_nothink_2048_astraacc_n300] 16/300 acc=0.375 54s
+[base_q4_nothink_2048_astraacc_n300] 32/300 acc=0.406 119s
+[base_q4_nothink_2048_astraacc_n300] 48/300 acc=0.417 197s
+[base_q4_nothink_2048_astraacc_n300] 64/300 acc=0.359 272s
+[base_q4_nothink_2048_astraacc_n300] 80/300 acc=0.375 343s
+[base_q4_nothink_2048_astraacc_n300] 96/300 acc=0.365 418s
+[base_q4_nothink_2048_astraacc_n300] 112/300 acc=0.375 499s
+[base_q4_nothink_2048_astraacc_n300] 128/300 acc=0.391 592s
+[base_q4_nothink_2048_astraacc_n300] 144/300 acc=0.389 657s
+[base_q4_nothink_2048_astraacc_n300] 160/300 acc=0.381 744s
+[base_q4_nothink_2048_astraacc_n300] 176/300 acc=0.392 828s
+[base_q4_nothink_2048_astraacc_n300] 192/300 acc=0.396 929s
+[base_q4_nothink_2048_astraacc_n300] 208/300 acc=0.404 1023s
+[base_q4_nothink_2048_astraacc_n300] 224/300 acc=0.411 1098s
+[base_q4_nothink_2048_astraacc_n300] 240/300 acc=0.400 1171s
+[base_q4_nothink_2048_astraacc_n300] 256/300 acc=0.395 1256s
+[base_q4_nothink_2048_astraacc_n300] 272/300 acc=0.397 1320s
+[base_q4_nothink_2048_astraacc_n300] 288/300 acc=0.399 1395s
+[base_q4_nothink_2048_astraacc_n300] 300/300 acc=0.403 1456s
+{'condition': 'base_q4_nothink_2048_astraacc_n300', 'think_budget': 0, 'adapter': None, 'variant': 'base', 'bits': 4, 'thinking': False, 'max_tokens': 2048, 'n': 300, 'acc_at_budget': {1024: 0.3833, 2048: 0.4033}, 'finished_within': {1024: 0.7733, 2048: 0.86}, 'acc': 0.4033, 'hit_limit': 0.14, 'no_answer': 0.14, 'mean_tokens': 739.7, 'seconds': 1456, 'tok_per_s': 152.4, 'peak_mem_gb': 1.83, 'sampling': {'temperature': 0.6, 'top_p': 0.95, 'top_k': 20, 'presence_penalty': 1.5}, 'seed': 0}
+ALL_DONE

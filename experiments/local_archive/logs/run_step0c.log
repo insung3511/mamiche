@@ -1,0 +1,128 @@
+### gen
+[INFO] Quantized model with 8.505 bits per weight.
+16/1000 79s
+32/1000 145s
+48/1000 211s
+64/1000 290s
+80/1000 360s
+96/1000 437s
+112/1000 509s
+128/1000 584s
+144/1000 661s
+160/1000 715s
+176/1000 804s
+192/1000 876s
+208/1000 964s
+224/1000 1058s
+240/1000 1150s
+256/1000 1247s
+272/1000 1329s
+288/1000 1407s
+304/1000 1502s
+320/1000 1588s
+336/1000 1663s
+352/1000 1741s
+368/1000 1820s
+384/1000 1907s
+400/1000 1950s
+416/1000 2050s
+432/1000 2135s
+448/1000 2244s
+464/1000 2334s
+480/1000 2431s
+496/1000 2488s
+512/1000 2565s
+528/1000 2649s
+544/1000 2728s
+560/1000 2803s
+576/1000 2900s
+592/1000 3000s
+608/1000 3081s
+624/1000 3161s
+640/1000 3271s
+656/1000 3355s
+672/1000 3443s
+688/1000 3536s
+704/1000 3626s
+720/1000 3697s
+736/1000 3778s
+752/1000 3850s
+768/1000 3952s
+784/1000 4051s
+800/1000 4142s
+816/1000 4239s
+832/1000 4304s
+848/1000 4368s
+864/1000 4437s
+880/1000 4509s
+896/1000 4568s
+912/1000 4640s
+928/1000 4727s
+944/1000 4802s
+960/1000 4882s
+976/1000 4952s
+992/1000 5013s
+1000/1000 5064s
+kept 520/1000 correct; train 494, valid 26
+### lora train
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 600[0m                                                                                           [34m│[0m
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.371[0m    [38;5;244m14.63s[0m
+    train_model(args, model, train_set, valid_set, training_callback)
+    mx.eval(state, losses, n_tokens, grad_accum)
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+### eval --variant base --bits 8 --no-think --adapter ../results/lora_selfdistill --tag _sd
+Traceback (most recent call last):
+  File "/Users/bahk_insung/Documents/wsp-edge/scripts/eval_gsm8k.py", line 60, in <module>
+    model, tok = load_variant(a.variant, a.bits or None, seed=a.seed, adapter=a.adapter)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/scripts/wsp.py", line 58, in load_variant
+    model, tok, config = load(CFG["base_model"], return_config=True,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/.venv/lib/python3.11/site-packages/mlx_lm/utils.py", line 697, in load
+    model = load_adapters(model, adapter_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/.venv/lib/python3.11/site-packages/mlx_lm/utils.py", line 610, in load_adapters
+    return _load_adapters(model, adapter_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/.venv/lib/python3.11/site-packages/mlx_lm/tuner/utils.py", line 147, in load_adapters
+    weights = mx.load(str(adapter_path / "adapters.safetensors"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [load_safetensors] Failed to open file ../results/lora_selfdistill/adapters.safetensors
+### eval --variant base --bits 4 --no-think --adapter ../results/lora_selfdistill --tag _sd
+Traceback (most recent call last):
+  File "/Users/bahk_insung/Documents/wsp-edge/scripts/eval_gsm8k.py", line 60, in <module>
+    model, tok = load_variant(a.variant, a.bits or None, seed=a.seed, adapter=a.adapter)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/scripts/wsp.py", line 58, in load_variant
+    model, tok, config = load(CFG["base_model"], return_config=True,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/.venv/lib/python3.11/site-packages/mlx_lm/utils.py", line 697, in load
+    model = load_adapters(model, adapter_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/.venv/lib/python3.11/site-packages/mlx_lm/utils.py", line 610, in load_adapters
+    return _load_adapters(model, adapter_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/.venv/lib/python3.11/site-packages/mlx_lm/tuner/utils.py", line 147, in load_adapters
+    weights = mx.load(str(adapter_path / "adapters.safetensors"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [load_safetensors] Failed to open file ../results/lora_selfdistill/adapters.safetensors
+### eval --variant edited --bits 8 --adapter ../results/lora_selfdistill --tag _sd
+Traceback (most recent call last):
+  File "/Users/bahk_insung/Documents/wsp-edge/scripts/eval_gsm8k.py", line 60, in <module>
+    model, tok = load_variant(a.variant, a.bits or None, seed=a.seed, adapter=a.adapter)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/scripts/wsp.py", line 58, in load_variant
+    model, tok, config = load(CFG["base_model"], return_config=True,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/.venv/lib/python3.11/site-packages/mlx_lm/utils.py", line 697, in load
+    model = load_adapters(model, adapter_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/.venv/lib/python3.11/site-packages/mlx_lm/utils.py", line 610, in load_adapters
+    return _load_adapters(model, adapter_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bahk_insung/Documents/wsp-edge/.venv/lib/python3.11/site-packages/mlx_lm/tuner/utils.py", line 147, in load_adapters
+    weights = mx.load(str(adapter_path / "adapters.safetensors"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [load_safetensors] Failed to open file ../results/lora_selfdistill/adapters.safetensors
+ALL_DONE
