@@ -30,6 +30,7 @@ Weight-space programming itself was introduced by Takehi et al. (MIT CSAIL, 2026
 | 2026-11-29 17:47 | **Step 2-q4: Astra's data-free, gradient-free edit cuts held-out 4-bit quantization error by 22%** | [Exp 1 Step 2-q4](experiments/exp1_step2_q4/RESULTS.md) |
 | 2026-11-30 20:17 | Baselines: AWQ/GPTQ beat Astra on KL; on 300 problems only GPTQ-MLP raises 4-bit accuracy (p = 0.012) | [Step 2 baselines](experiments/exp1_step2_baselines/RESULTS.md) |
 | 2026-12-01 | Step 2-q4acc: Astra scored by accuracy; no held-out gain (36.8% vs 37.5%), GPTQ-MLP +7.2 pts | [Step 2-q4acc](experiments/exp1_step2_q4acc/RESULTS.md) |
+| 2026-12-01 | Consolidated findings and statistical review of all Experiment 1 results: which claims hold up and which do not | [Findings](docs/FINDINGS.md) |
 
 ## Core idea
 
@@ -67,12 +68,17 @@ The full tables and analysis are in [Experiment 1 Step 0 results](experiments/ex
 - **Step 2 baselines ([results](experiments/exp1_step2_baselines/RESULTS.md)):** with in-domain calibration data, AWQ (KL −56%) and GPTQ-MLP (−37%) beat Astra on fidelity. On 300 GSM8K problems only GPTQ-MLP raises 4-bit accuracy (44.7% vs 36.7%, p = 0.012); AWQ and Astra do not. Teacher-forced KL did not predict accuracy.
 - **Step 2-q4acc ([results](experiments/exp1_step2_q4acc/RESULTS.md)):** scored by practice accuracy instead, Astra (270k tokens) tried data-free imitations of GPTQ and picked "MLP `down_proj` × 0.95". Held-out (600 samples): 36.8% vs 37.5% original, no effect; GPTQ-MLP +7.2 points (p = 0.002). Measured activation statistics appear to be the missing ingredient.
 
+## Which results hold up
+
+A statistical review of every Experiment 1 result (recomputed from per-problem outputs, with multiple-comparison correction) is in [docs/FINDINGS.md](docs/FINDINGS.md). In short: the public edit survives 4/8-bit quantization (p ≤ 0.002); Astra's data-free edit cut held-out 4-bit KL by 22% but has no confidence interval yet and did not change accuracy (CI −5.1 to +3.8 pts); GPTQ-MLP's +7.2 pts holds over two seeds (p = 0.003); several small-sample gains in earlier steps were noise.
+
 ## Repository layout
 
 ```
 README.md                      this file
 docs/RESEARCH_LOG.md           dated research log
 docs/DESIGN.md                 research design v1 summary (2026-11-27)
+docs/FINDINGS.md               consolidated findings + statistical review (2026-12-01)
 experiments/exp1_step0/        Exp 1 Step 0 results, summaries, per-question outputs
 experiments/exp1_step0b/       short budgets, 8-bit, LoRA baselines (Step 0b/0c)
 experiments/exp1_step2_edge/   Astra edit #1 (8-bit accuracy target) + Astra's own run record
@@ -80,6 +86,7 @@ experiments/exp1_step2_q4/     Astra edit #2 (4-bit fidelity target) + Astra's o
 experiments/exp1_step2_baselines/  AWQ / GPTQ comparison, 300-problem GSM8K with statistics
 experiments/exp1_step2_q4acc/  Astra edit #3 (4-bit accuracy target, data-free) + run record
 experiments/programmer_calls.json  token usage of every Astra call
+experiments/stats_all.json     all paired tests, recomputed by code/scripts/stats_all.py
 code/                          experiment code (config.yaml, scripts/, prompts/)
 ```
 

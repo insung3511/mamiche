@@ -1,0 +1,552 @@
+{
+ "pairwise": [
+  {
+   "n": 50,
+   "acc_a": 0.26,
+   "acc_b": 0.06,
+   "only_a": 10,
+   "only_b": 0,
+   "p_sign": 0.00195,
+   "diff_pts": 20.0,
+   "ci95_pts": [
+    8.8,
+    31.2
+   ],
+   "label": "Step0: edited vs original, 4-bit thinking, n=50",
+   "family": "step0",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.039
+  },
+  {
+   "n": 50,
+   "acc_a": 0.36,
+   "acc_b": 0.18,
+   "only_a": 10,
+   "only_b": 1,
+   "p_sign": 0.01172,
+   "diff_pts": 18.0,
+   "ci95_pts": [
+    5.9,
+    30.1
+   ],
+   "label": "Step0: edited vs original, bf16 thinking, n=50",
+   "family": "step0",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.20934
+  },
+  {
+   "n": 50,
+   "acc_a": 0.26,
+   "acc_b": 0.02,
+   "only_a": 12,
+   "only_b": 0,
+   "p_sign": 0.00049,
+   "diff_pts": 24.0,
+   "ci95_pts": [
+    12.0,
+    36.0
+   ],
+   "label": "Step0: edited vs random edit, 4-bit thinking, n=50",
+   "family": "step0",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.01078
+  },
+  {
+   "n": 50,
+   "acc_a": 0.4,
+   "acc_b": 0.26,
+   "only_a": 12,
+   "only_b": 5,
+   "p_sign": 0.14346,
+   "diff_pts": 14.0,
+   "ci95_pts": [
+    -1.8,
+    29.8
+   ],
+   "label": "Step0: original no-think vs edited thinking, 4-bit, n=50",
+   "family": "step0",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 50,
+   "acc_a": 0.4,
+   "acc_b": 0.16,
+   "only_a": 12,
+   "only_b": 0,
+   "p_sign": 0.00049,
+   "diff_pts": 24.0,
+   "ci95_pts": [
+    12.0,
+    36.0
+   ],
+   "label": "Step0b: edited vs original, 8-bit thinking, n=50",
+   "family": "step0b",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.01078
+  },
+  {
+   "n": 50,
+   "acc_a": 0.42,
+   "acc_b": 0.4,
+   "only_a": 8,
+   "only_b": 7,
+   "p_sign": 1.0,
+   "diff_pts": 2.0,
+   "ci95_pts": [
+    -13.3,
+    17.3
+   ],
+   "label": "Step0b: edited vs original, 4-bit no-think, n=50",
+   "family": "step0b",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 50,
+   "acc_a": 0.5,
+   "acc_b": 0.56,
+   "only_a": 9,
+   "only_b": 12,
+   "p_sign": 0.66362,
+   "diff_pts": -6.0,
+   "ci95_pts": [
+    -24.1,
+    12.1
+   ],
+   "label": "Step0b: edited vs original, 8-bit no-think, n=50",
+   "family": "step0b",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 50,
+   "acc_a": 0.56,
+   "acc_b": 0.4,
+   "only_a": 12,
+   "only_b": 4,
+   "p_sign": 0.07681,
+   "diff_pts": 16.0,
+   "ci95_pts": [
+    0.8,
+    31.2
+   ],
+   "label": "Step0b: original 8-bit vs 4-bit, no-think, n=50",
+   "family": "step0b",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 50,
+   "acc_a": 0.22,
+   "acc_b": 0.34,
+   "only_a": 5,
+   "only_b": 11,
+   "p_sign": 0.21011,
+   "diff_pts": -12.0,
+   "ci95_pts": [
+    -27.5,
+    3.5
+   ],
+   "label": "Step0b: edited vs original, 4-bit force2048, n=50",
+   "family": "step0b",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 50,
+   "acc_a": 0.02,
+   "acc_b": 0.4,
+   "only_a": 0,
+   "only_b": 19,
+   "p_sign": 0.0,
+   "diff_pts": -38.0,
+   "ci95_pts": [
+    -51.6,
+    -24.4
+   ],
+   "label": "Step0b: naive LoRA vs original, 4-bit no-think, n=50",
+   "family": "step0b",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.0
+  },
+  {
+   "n": 50,
+   "acc_a": 0.52,
+   "acc_b": 0.56,
+   "only_a": 8,
+   "only_b": 10,
+   "p_sign": 0.81453,
+   "diff_pts": -4.0,
+   "ci95_pts": [
+    -20.8,
+    12.8
+   ],
+   "label": "Step0c: self-distill LoRA vs original, 8-bit no-think, n=50",
+   "family": "step0b",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 50,
+   "acc_a": 0.42,
+   "acc_b": 0.26,
+   "only_a": 11,
+   "only_b": 3,
+   "p_sign": 0.05737,
+   "diff_pts": 16.0,
+   "ci95_pts": [
+    1.9,
+    30.1
+   ],
+   "label": "Step2-edge: Astra perm vs original, 4-bit, n=50",
+   "family": "step2_edge",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.86055
+  },
+  {
+   "n": 50,
+   "acc_a": 0.42,
+   "acc_b": 0.3,
+   "only_a": 12,
+   "only_b": 6,
+   "p_sign": 0.23788,
+   "diff_pts": 12.0,
+   "ci95_pts": [
+    -4.5,
+    28.5
+   ],
+   "label": "Step2-edge: Astra perm vs random perm, 4-bit, n=50",
+   "family": "step2_edge",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 50,
+   "acc_a": 0.66,
+   "acc_b": 0.56,
+   "only_a": 7,
+   "only_b": 2,
+   "p_sign": 0.17969,
+   "diff_pts": 10.0,
+   "ci95_pts": [
+    -1.5,
+    21.5
+   ],
+   "label": "Step2-edge: Astra perm vs original, 8-bit, n=50",
+   "family": "step2_edge",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 50,
+   "acc_a": 0.5,
+   "acc_b": 0.26,
+   "only_a": 14,
+   "only_b": 2,
+   "p_sign": 0.00418,
+   "diff_pts": 24.0,
+   "ci95_pts": [
+    9.7,
+    38.3
+   ],
+   "label": "Step2-q4: Astra KL edit vs original, 4-bit, n=50",
+   "family": "step2_q4",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.07942
+  },
+  {
+   "n": 200,
+   "acc_a": 0.345,
+   "acc_b": 0.33,
+   "only_a": 30,
+   "only_b": 27,
+   "p_sign": 0.79137,
+   "diff_pts": 1.5,
+   "ci95_pts": [
+    -5.9,
+    8.9
+   ],
+   "label": "Step2-q4: Astra KL edit vs original, 4-bit, n=200",
+   "family": "step2_q4",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 200,
+   "acc_a": 0.14,
+   "acc_b": 0.225,
+   "only_a": 18,
+   "only_b": 35,
+   "p_sign": 0.02701,
+   "diff_pts": -8.5,
+   "ci95_pts": [
+    -15.6,
+    -1.4
+   ],
+   "label": "Step2-q4: token-limit hits, Astra KL edit vs original, n=200",
+   "family": "step2_q4",
+   "metric": "hit_limit"
+  },
+  {
+   "n": 300,
+   "acc_a": 0.3633,
+   "acc_b": 0.3667,
+   "only_a": 43,
+   "only_b": 44,
+   "p_sign": 1.0,
+   "diff_pts": -0.3,
+   "ci95_pts": [
+    -6.4,
+    5.8
+   ],
+   "label": "Baselines: Astra KL edit vs original 4-bit, n=300",
+   "family": "baselines",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 300,
+   "acc_a": 0.37,
+   "acc_b": 0.3667,
+   "only_a": 46,
+   "only_b": 45,
+   "p_sign": 1.0,
+   "diff_pts": 0.3,
+   "ci95_pts": [
+    -5.9,
+    6.6
+   ],
+   "label": "Baselines: AWQ vs original 4-bit, n=300",
+   "family": "baselines",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 300,
+   "acc_a": 0.4467,
+   "acc_b": 0.3667,
+   "only_a": 54,
+   "only_b": 30,
+   "p_sign": 0.01163,
+   "diff_pts": 8.0,
+   "ci95_pts": [
+    2.1,
+    13.9
+   ],
+   "label": "Baselines: GPTQ-MLP vs original 4-bit, n=300",
+   "family": "baselines",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.20934
+  },
+  {
+   "n": 300,
+   "acc_a": 0.5,
+   "acc_b": 0.3667,
+   "only_a": 66,
+   "only_b": 26,
+   "p_sign": 4e-05,
+   "diff_pts": 13.3,
+   "ci95_pts": [
+    7.2,
+    19.4
+   ],
+   "label": "Baselines: original 8-bit vs 4-bit, n=300",
+   "family": "baselines",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.00092
+  },
+  {
+   "n": 300,
+   "acc_a": 0.1667,
+   "acc_b": 0.1933,
+   "only_a": 33,
+   "only_b": 41,
+   "p_sign": 0.41599,
+   "diff_pts": -2.7,
+   "ci95_pts": [
+    -8.3,
+    3.0
+   ],
+   "label": "Baselines: token-limit hits, Astra KL edit vs original, n=300",
+   "family": "baselines",
+   "metric": "hit_limit"
+  },
+  {
+   "n": 300,
+   "acc_a": 0.1033,
+   "acc_b": 0.1933,
+   "only_a": 19,
+   "only_b": 46,
+   "p_sign": 0.00109,
+   "diff_pts": -9.0,
+   "ci95_pts": [
+    -14.2,
+    -3.8
+   ],
+   "label": "Baselines: token-limit hits, GPTQ-MLP vs original, n=300",
+   "family": "baselines",
+   "metric": "hit_limit"
+  },
+  {
+   "n": 300,
+   "acc_a": 0.4033,
+   "acc_b": 0.3667,
+   "only_a": 54,
+   "only_b": 43,
+   "p_sign": 0.30993,
+   "diff_pts": 3.7,
+   "ci95_pts": [
+    -2.8,
+    10.1
+   ],
+   "label": "q4acc: Astra acc edit vs original, seed 0, n=300",
+   "family": "q4acc",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 300,
+   "acc_a": 0.3333,
+   "acc_b": 0.3833,
+   "only_a": 37,
+   "only_b": 52,
+   "p_sign": 0.13737,
+   "diff_pts": -5.0,
+   "ci95_pts": [
+    -11.1,
+    1.1
+   ],
+   "label": "q4acc: Astra acc edit vs original, seed 1, n=300",
+   "family": "q4acc",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 300,
+   "acc_a": 0.4467,
+   "acc_b": 0.3833,
+   "only_a": 51,
+   "only_b": 32,
+   "p_sign": 0.04752,
+   "diff_pts": 6.3,
+   "ci95_pts": [
+    0.4,
+    12.3
+   ],
+   "label": "q4acc: GPTQ-MLP vs original, seed 1, n=300",
+   "family": "q4acc",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 0.76032
+  },
+  {
+   "n": 300,
+   "acc_a": 0.4967,
+   "acc_b": 0.5,
+   "only_a": 33,
+   "only_b": 34,
+   "p_sign": 1.0,
+   "diff_pts": -0.3,
+   "ci95_pts": [
+    -5.7,
+    5.0
+   ],
+   "label": "q4acc: Astra acc edit vs original, 8-bit, n=300",
+   "family": "q4acc",
+   "metric": "correct",
+   "p_holm_all_accuracy_tests": 1.0
+  },
+  {
+   "n": 300,
+   "acc_a": 0.3667,
+   "acc_b": 0.3833,
+   "only_a": 42,
+   "only_b": 47,
+   "p_sign": 0.67181,
+   "diff_pts": -1.7,
+   "ci95_pts": [
+    -7.8,
+    4.5
+   ],
+   "label": "Same model, seed 0 vs seed 1: original 4-bit",
+   "family": "seed_noise",
+   "metric": "correct"
+  },
+  {
+   "n": 300,
+   "acc_a": 0.4033,
+   "acc_b": 0.3333,
+   "only_a": 58,
+   "only_b": 37,
+   "p_sign": 0.03961,
+   "diff_pts": 7.0,
+   "ci95_pts": [
+    0.7,
+    13.3
+   ],
+   "label": "Same model, seed 0 vs seed 1: Astra acc edit",
+   "family": "seed_noise",
+   "metric": "correct"
+  },
+  {
+   "n": 300,
+   "acc_a": 0.4467,
+   "acc_b": 0.4467,
+   "only_a": 33,
+   "only_b": 33,
+   "p_sign": 1.0,
+   "diff_pts": 0.0,
+   "ci95_pts": [
+    -5.3,
+    5.3
+   ],
+   "label": "Same model, seed 0 vs seed 1: GPTQ-MLP",
+   "family": "seed_noise",
+   "metric": "correct"
+  }
+ ],
+ "pooled_two_seeds": {
+  "astra_acc_vs_original": {
+   "n": 600,
+   "acc_a": 0.3683,
+   "acc_b": 0.375,
+   "only_a": 91,
+   "only_b": 95,
+   "p_sign": 0.82597,
+   "diff_pts": -0.7,
+   "ci95_pts_problem_level": [
+    -5.1,
+    3.8
+   ],
+   "p_permutation_problem_level": 0.8233
+  },
+  "gptq_mlp_vs_original": {
+   "n": 600,
+   "acc_a": 0.4467,
+   "acc_b": 0.375,
+   "only_a": 105,
+   "only_b": 62,
+   "p_sign": 0.00109,
+   "diff_pts": 7.2,
+   "ci95_pts_problem_level": [
+    2.6,
+    11.7
+   ],
+   "p_permutation_problem_level": 0.0028
+  },
+  "gptq_mlp_vs_astra_acc": {
+   "n": 600,
+   "acc_a": 0.4467,
+   "acc_b": 0.3683,
+   "only_a": 103,
+   "only_b": 56,
+   "p_sign": 0.00024,
+   "diff_pts": 7.8,
+   "ci95_pts_problem_level": [
+    3.8,
+    11.9
+   ],
+   "p_permutation_problem_level": 0.0002
+  }
+ }
+}

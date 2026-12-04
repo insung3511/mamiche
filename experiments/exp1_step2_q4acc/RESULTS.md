@@ -49,7 +49,7 @@ Note how much a single 300-problem sample moves: Astra's edit scored 40.3% with 
 
 ### Other checks
 
-- Held-out KL vs bf16 (4-bit): 0.1659, unchanged from the original 0.157–0.166 range. Top-1 agreement 89.75%.
+- Held-out KL vs bf16 (4-bit): 0.1659 vs 0.157 for the original, about 5% worse. Top-1 agreement 89.75%, the same as the original. (Corrected 2026-12-01: an earlier version compared this to the feedback-text value 0.166 and called it unchanged.)
 - Same edit at 8-bit: 49.7% vs 50.0% for the original 8-bit (seed 0). It neither helps nor hurts there.
 
 ## Interpretation
